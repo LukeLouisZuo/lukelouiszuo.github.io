@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 摄影板块“敬请期待”跳转页容器 */
+    .photo-coming-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 58px 26px 120px;
+    }
+
+    .photo-kicker {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: #8c8b84;
+      margin-bottom: 12px;
+    }
+
+    .photo-page-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #161615;
+      margin: 0 0 28px 0;
+      letter-spacing: 0.01em;
+    }
+
+    /* 封面图展示框 */
+    .photo-cover-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #f4f2ec;
+      border: 1px solid #e4e1d8;
+      overflow: hidden;
+      margin-bottom: 34px;
+    }
+    .photo-cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 敬请期待说明区 */
+    .photo-notice-box {
+      border-top: 1px solid #e6e4dd;
+      border-bottom: 1px solid #e6e4dd;
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .photo-status-tag {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+    }
+    .photo-notice-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #161615;
+      margin: 2px 0 4px 0;
+    }
+    .photo-notice-copy {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #464540;
+      margin: 0;
+    }
+
+    .photo-bottom-bar {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+    .photo-bottom-bar a {
+      color: #1c1c1a;
+      text-decoration: none;
+    }
+    .photo-bottom-bar a:hover {
+      color: #2b463c;
+    }
+
+    @media (max-width: 640px) {
+      .photo-coming-shell {
+        padding: 40px 20px 84px;
+      }
+      .photo-page-title {
+        font-size: 30px;
+      }
+      .photo-cover-frame {
+        aspect-ratio: 4 / 3;
+      }
+      .photo-notice-copy {
+        font-size: 17px;
+      }
+      .photo-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / VISUAL ARCHIVE</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html">ESSAYS</a>
+      <a href="photography.html" class="active-link">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <main class="photo-coming-shell">
+    <div class="photo-kicker">04 · VISUAL ARCHIVE</div>
+    <h1 class="photo-page-title">Photography</h1>
+
+    <div class="photo-cover-frame">
+      <img src="photography-cover.jpg" alt="Photography Cover">
+    </div>
+
+    <section class="photo-notice-box">
+      <span class="photo-status-tag">COMING SOON · ARCHIVE IN PREPARATION</span>
+      <h2 class="photo-notice-heading">Coming Soon — Updates in Progress</h2>
+      <p class="photo-notice-copy">
+        Selected photographs and visual notes are currently being curated and will be added here in a future update. Please check back later.
+      </p>
+    </section>
+
+    <div class="photo-bottom-bar">
+      <span>BY LUKE ZUO</span>
+      <a href="index.html">← BACK TO HOME</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
