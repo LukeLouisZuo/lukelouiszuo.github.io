@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FICTION — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 小说总览目录容器 */
+    .fiction-archive {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 64px 28px 110px;
+    }
+
+    .archive-header {
+      margin-bottom: 52px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #e4e2da;
+    }
+
+    .archive-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: #2b463c;
+      margin-bottom: 14px;
+    }
+
+    .archive-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: #161615;
+      margin-bottom: 14px;
+    }
+
+    .archive-intro {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #6a6964;
+      max-width: 640px;
+    }
+
+    /* 分类小标题 */
+    .genre-divider {
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: #8c8b84;
+      margin: 48px 0 16px;
+    }
+
+    /* 作品目录条目列表 */
+    .work-list {
+      border-top: 1px solid #e4e2da;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 72px 1fr 168px;
+      gap: 24px;
+      align-items: baseline;
+      padding: 28px 8px;
+      border-bottom: 1px solid #e4e2da;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .work-item:hover {
+      background-color: #faf9f6;
+      padding-left: 14px;
+    }
+
+    .work-index {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: #8c8b84;
+    }
+
+    .work-main {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .work-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #161615;
+      line-height: 1.32;
+      transition: color 0.25s ease;
+    }
+
+    .work-item:hover .work-title {
+      color: #2b463c;
+    }
+
+    .work-synopsis {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: #63625d;
+    }
+
+    .work-meta {
+      text-align: right;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: #8c8b84;
+      line-height: 1.85;
+    }
+
+    .work-read-cue {
+      display: block;
+      margin-top: 6px;
+      color: #2b463c;
+      font-weight: 400;
+    }
+
+    @media (max-width: 680px) {
+      .fiction-archive {
+        padding: 44px 20px 80px;
+      }
+      .work-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 22px 4px;
+      }
+      .work-item:hover {
+        padding-left: 4px;
+      }
+      .work-meta {
+        text-align: left;
+        margin-top: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NARRATIVE</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 小说总览目录区 -->
+  <main class="fiction-archive">
+    <header class="archive-header">
+      <span class="archive-kicker">02 · NARRATIVE &amp; PROSE ARCHIVE</span>
+      <h1 class="archive-title">Fiction</h1>
+      <p class="archive-intro">Selected novellas and short fiction exploring somatic memory, speculative temporalities, maternal inheritance, and quiet urban solitude.</p>
+    </header>
+
+    <!-- 分类一：中篇小说 Novella -->
+    <div class="genre-divider">NOVELLA</div>
+    <div class="work-list">
+      <!-- 01 吞吐考 -->
+      <a href="fiction-01.html" class="work-item">
+        <span class="work-index">No. 01</span>
+        <div class="work-main">
+          <h2 class="work-title">An Inquiry into Swallowing and Utterance</h2>
+          <p class="work-synopsis">A restrained novella tracing speech, bodily memory, and damp southern alleyways—navigating the quiet tension between what is swallowed in silence and what is finally spoken across generations.</p>
+        </div>
+        <div class="work-meta">
+          <span>NOVELLA · 2026</span><br>
+          <span>31,000 WORDS</span>
+          <span class="work-read-cue">READ TEXT →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- 分类二：短篇小说 Short Fiction -->
+    <div class="genre-divider">SHORT FICTION</div>
+    <div class="work-list">
+      <!-- 02 流光轻越 -->
+      <a href="fiction-02.html" class="work-item">
+        <span class="work-index">No. 02</span>
+        <div class="work-main">
+          <h2 class="work-title">Lightly Across Passing Time</h2>
+          <p class="work-synopsis">A tender speculative romance written for a friend, meditating on temporality, devotion, and how two lives bend the weight of passing hours toward a luminous, hopeful convergence.</p>
+        </div>
+        <div class="work-meta">
+          <span>SPECULATIVE · 2026</span><br>
+          <span>SHORT STORY</span>
+          <span class="work-read-cue">READ TEXT →</span>
+        </div>
+      </a>
+
+      <!-- 03 房间的迟疑 -->
+      <a href="fiction-03.html" class="work-item">
+        <span class="work-index">No. 03</span>
+        <div class="work-main">
+          <h2 class="work-title">The Hesitation of the Room</h2>
+          <p class="work-synopsis">An intimate study of female corporeality, enclosed domestic space, and the quiet, intergenerational inheritance of maternal endurance passed down between mothers and daughters.</p>
+        </div>
+        <div class="work-meta">
+          <span>LITERARY · 2026</span><br>
+          <span>SHORT STORY</span>
+          <span class="work-read-cue">READ TEXT →</span>
+        </div>
+      </a>
+
+      <!-- 04 华彩乐段 -->
+      <a href="fiction-04.html" class="work-item">
+        <span class="work-index">No. 04</span>
+        <div class="work-main">
+          <h2 class="work-title">Cadenza</h2>
+          <p class="work-synopsis">A fantastical urban fable: an exhausted office worker borrows an upright piano from a young man on Douban, seeking brief refuge from reality’s crushing weight just as the youth begins to vanish before his eyes.</p>
+        </div>
+        <div class="work-meta">
+          <span>FANTASTICAL · 2026</span><br>
+          <span>SHORT STORY</span>
+          <span class="work-read-cue">READ TEXT →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
