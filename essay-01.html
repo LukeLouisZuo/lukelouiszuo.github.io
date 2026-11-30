@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pneumothorax — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 诗行与断章引文块 */
+    .verse-callout {
+      margin: 30px 0;
+      padding: 20px 26px;
+      background-color: #faf9f6;
+      border-left: 2px solid #2b463c;
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #343430;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .verse-callout {
+        padding: 16px 20px;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY I · MEMOIR &amp; BODY · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">PERSONAL ESSAY</span>
+      <h1 class="essay-title">Pneumothorax</h1>
+      <p class="essay-deck">Notes on breath, somatic rupture, and growing up</p>
+      <div class="essay-byline">BY LANGCHENG ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">I carried the two suitcases inside, walking behind them while a pair of hands reached forward to take the weight off mine, leaving me abruptly light.</p>
+
+      <p>"Are you still wearing disposable underwear?" my mother asked. Ever since I came home, she had returned to this topic endlessly, convinced that daily throwaway briefs were spun from synthetic polyester-cotton and bad for the skin. Each time I heard her from upstairs, I merely shrugged. <em>What’s wrong with them? They’re convenient—they save me time</em>, I replied, turning toward the leather laundry hamper in front of me. Warped at the rim from years of use and frequent splashes of water, its peeling edge looked like skin on a fingertip swollen from soaking too long in the bath. I picked at a small loose flake; immediately a larger patch tore away, a vague sting rising across my retina. <em>Convenient how? Are you really that short on time?</em> Her unyielding voice floated up from downstairs. That vague ache sharpened into something unreasonable, a pale mist spreading across my vision like the permanent white cataract in my maternal grandmother’s eye, as if I too had grown old.</p>
+
+      <p>In childhood our family lived in the most unremarkable building in the city center. Looking back now over those worn, crumbling streets with a geography textbook open in my lap, I heard my teacher explaining what an <em>urban sub-center</em> meant. I located vague, unnamed districts—grid squares even satellites seemed to refuse—and viewed the city from above: one pocket here, another there, two swollen rivers cutting ignobly between them like blood vessels sprouting without my permission, or like the tangled overhead power lines blotting out the sky in the alley beside our house. I had never imagined they would grow so vast; only when I looked from afar on my phone’s map at that administrative district shaped like a horse or a donkey, crisscrossed by latitude lines, runoff channels, and power cables, did I begin to grasp what all that unruly overgrowth meant.</p>
+
+      <p>Returning here now and gazing at it with the eyes of a bystander amounted to an invisible violence against myself. I had set off for the capital full of smug pride over an exam admission concession, only to come back carrying a thread of quiet embarrassment, with one aborted escape in between. It was hard to describe what sort of blank space that left behind—a sense of proportion like the flyers our teacher handed out in primary school bearing bold characters: <em>Building a Civilized Urban District</em>. Walking to art class with my head bowed, memorizing the slogans printed on the sheet, I would look up to see nearly identical banners strung overhead—banners our teacher proudly compared in class to the scales of a coiling dragon. Even before leaving, I had snorted inwardly at the metaphor, yet everything unfolded so swiftly that vast tracts of bewildered blankness opened up inside me. I remained someone who could never quite see clearly what had happened within them; when a similar sensation washed over me later, lying in a villa attic chatting on the phone with Xinyu, I told her, <em>Finishing exams feels like I’ve suddenly been handed heaps of time to squander—it’s so unreal I don’t even know what to do with myself.</em></p>
+
+      <p>Xinyu agreed on the other end of the line. That summer, eighteen-year-old youths across the city simultaneously lost a certain collective rite of passage, while I seemed to be missing even more—like a building without a foundation whose door swung open to release fragmented phrases and scenes: accidentally striking my grandmother’s eye corner with a toy; riding on my grandfather’s back listening to gossip from the workers’ village, where a fellow machinist had described the taste of narcotics as <em>clean and bitter</em>; sideways glances cast at me before leaving school—all of it ordinary cosmic dust that needed only a single breath to make me collapse.</p>
+
+      <p>Coming back from Beijing and stepping back into normal family life proved far from simple. My father’s job wasn’t overly demanding, though he still left at dawn and returned at dusk; my mother remained at home as if nothing had changed. Awkward and self-conscious, I didn’t know into which crevice of time I was supposed to fit myself, sitting before a glowing screen rating books one star at a time on Douban.</p>
+
+      <p>Everything I read fell under what my father called <em>idle books</em>. During the final six months of senior year I hadn’t opened any of them—Faulkner, Salinger, Tokarczuk, old friends with whom I had long lost touch. More than once I pictured myself drifting along a sea lane bound for Northern Europe, the gray sea of Northern Ireland burying my dreams like a thick quilt while in the distance Patti waved gently beneath the sign of a dream inn.</p>
+
+      <div class="verse-callout">
+        Patti, fragments of love; Werther, fragments of love.<br>
+        In the middle of the night in my Beijing dorm, I murmured those words even in my sleep.
+      </div>
+
+      <p>At times guilt made me go downstairs at my mother’s request to pluck a few white hairs from the crown of her head with tweezers. I hadn’t looked at her so closely in years. Born perhaps in calmer times, my mother always possessed a steady composure in handling life—a skill I had never mastered. Back in tenth grade, after my phone was confiscated in class and the grade-wide disciplinary notice went out, my English teacher wrote me a letter quoting Rousseau—<em>Man is born free, and everywhere he is in chains</em>—whose words still consoled me today. Yet freedom had struck me too abruptly, much like a prisoner newly released at the end of a sentence, as I joked to Xinyu while kicking the mosquito net off my bed to the sound of her giggling over the phone. Suddenly I remembered visiting Three Gorges Square as a child: crossing endless traffic lights past utility poles plastered with flyers advertising cures for venereal disease and quick-cash loan sharks, their ink blurred by rain into gaunt, desperate hands reaching up from underground for help. Passing by again last year, I saw a railway station built beside the tracks, bathed in amber streetlights beside a twenty-four-hour convenience store. Still, I remembered those old scenes wrapped in flyers and the screech of iron rails—just like the knee-jerk reflex of shoving my phone into the sofa cushions whenever I heard my parents’ footsteps on the stairs. <em>Xinyu, it’s not just us—even this city is our dowry, serving time together like Stockholm Syndrome prisoners, wedged in the cracks of sofas, the cracks between old and new, the cracks of time.</em> Often a sharp pain flared in my chest—rising perhaps from deep within the heart, enduring a futile torment.</p>
+
+      <p>Later I learned from friends in Beijing how universal such patterns were. I spent my final year of high school in a relatively underdeveloped district where elderly locals rummaged through dumpsters at midnight for discarded cardboard delivery boxes. There were no shopping malls—only a rare Costa Coffee nearby where I spent my hours. During my very first month there, a classmate falsely accused me of harassing a girl. The rumor clamped down like a judge’s claw onto the tail I had always kept tucked so carefully; as gossip spread across the grade, unable to clear my name, I began making frequent trips to the hospital, using medical appointments as an excuse on weekend nights to sit alone in the café tending my wounds.</p>
+
+      <p>Ordering an Americano, I took my usual corner seat against the floor-to-ceiling window facing the street, where rain-slicked asphalt reflected muted streaks of neon. With the indoor heat cranked high, I shed my down jacket and slumped drowsily over the counter, diuretic coffee waking me intermittently to walk down long escalators to the mall restroom—passing countless eyes that surely recognized me as a clumsy outsider, whether from the sharp angles of my shadow or the flustered pride in my expression, rare amid the yellow dust of winter and spring when everyone went about gray-faced, every open mouth tasting of dry, gagging grit.</p>
+
+      <p>Only when the shop closed and a clerk pronounced the final syllable in an odd falling tone did I jolt back to where I was, hastily unplugging chargers from multiple outlets and bundling up my dusty coat. Out on the street, rain had washed the city wet without washing away the absurdity in my chest. Elderly scavengers were still leaning halfway into trash bins in the wind and dust, swaying slightly; standing beneath a dilapidated KFC sign watching them, my nostrils filled with sour bile—just as when I returned to the dorm to find roommates laughing together while I watched silently from my bunk: <em>Ah, finally back—slept all day at the café, felt amazing</em>, I would say.</p>
+
+      <p>In truth my roommates treated me kindly, especially Zhe. Sleeping in the top bunk gave me an ideal vantage point to inspect the brands of their backpacks and clothes and gauge their prejudices toward this place, building up my own defenses. Mild-tempered by nature and terrified of aggressive tongues and swinging fists, I had carried the nickname <em>sissy</em> since childhood. Yet in Beijing everything was suddenly reinterpreted: everyone attributed my differences to my southern roots. My deskmate mimicked the upward curl of my tongue whenever I stumbled over northern retroflex endings; boys crowded into our dorm room around me, some bare-chested, others wearing nothing but cartoon-printed briefs, steam and sweat nearly engulfing me—yet instead of disgust, I felt pure elation: so I too could talk freely among a roomful of boys without prejudice. I recalled a magazine story from childhood titled <em>Shirley’s Perfume</em>—wondering if one day I might sever my delicate tail and learn to shout on the basketball court over an unfair foul like everyone else, or whether I would never shed that persistent scent of perfume, standing out pale and incongruous amid sun-darkened skin, dislocated as if yanked prematurely into a new stage of life—dislocated, quite literally, at the joint. Once, brushing my teeth in the corner, I overheard my deskmate and another boy arguing passionately over a video-game character; finishing before I had even rinsed my mouth, they walked over, slung an arm around my shoulder, and invited me to join them next time. Back on my bunk afterward, I struggled to take it in: if external assimilation meant redefining and rediscovering my foundations, why did I linger over it so wistfully, flustered amid an erratic heartbeat?</p>
+
+      <p>That was when I began revisiting old ground, retracing familiar paths to measure a continuous existence by my own yardstick. Often I thought of Little Wu, and of the volume of Haizi’s poems I never managed to give him. Once I had imagined all our friendships—with Xinyu and the others—as <em>"having traveled a long road, the horse lying beside a haystack, moonlight shining on the palm."</em> Now I preferred reading Haizi’s other line: <em>"Return to our mountains, the fires of the gods upon the desolate plateau."</em> Aloud to those boys I recited Zhang Zao’s <em>Coming and Going</em>: <em>"If you see something vanishing / I will tell you / which one you are."</em> One must draw from tradition, I told them—knowing full well they didn’t even know what tradition meant, merely watching my lips move in astonished admiration of all that strangeness. I refused to admit it was a self-staged enchantment, stubbornly refusing to bow my head before those blank white phrases. Fortunately they never called my bluff, allowing me to go on living in borrowed elegance.</p>
+
+      <p>Little Wu, meanwhile, stopped contacting me. Once inseparable, we had never truly lost each other, yet we had never been together either. On my final Saturday before leaving Chongqing, staying in a rented room across from the school, he called to ask if I could buy him a book right outside the campus gate. Without hesitation I agreed, brushing past his roommates along the way amid shy denials. Long afterward I remembered that dusk—hurrying past shopfronts with cash in hand as twilight settled on my eyelids in wispy tenderness, blurred by Chongqing’s blazing July heat. Because guards forbade boarding students from leaving campus, we talked through a tall iron fence, leaning our bodies against the bars as he handed me a bottle of water in silence, both of us knowing what that day meant.</p>
+
+      <p>Once I had written a story for him titled <em>Perihelion</em>, delighting in transmuting cerebral euphoria into words that brought fiction alive. We had leaned close in those days—he in the accelerated science track next door, I in humanities. Many remarked on the resemblance around our eyes and brows; more than once I studied myself in a mirror, superimposing his expression onto mine as memories flashed past of us repeatedly deleting each other’s contacts only to sulk like lovers—before shaking my head and smashing the glass, each shard reflecting not one whole person, but dozens of fractured selves. <em>Why won’t you answer my messages? Why does every word I say leave you insecure and flustered? Did you ever consider that I too have been anxious all along, tormenting each other for so long?</em></p>
+
+      <p>The mirror gave no answer, lying shattered like a river flat reflecting dozens of bewildered profiles.</p>
+
+      <div class="verse-callout">
+        Patti, fragments of love; Werther, fragments of love.
+      </div>
+
+      <p>On an afternoon before holiday break, the entire school gathered in the auditorium for class performances. Seated many rows behind him—he surrounded by boys in the center, I flanked by girls who already assumed we were a couple and teased us relentlessly—I saw him turn around in the dark to look at me during the host’s opening remarks, even though the night before we had cursed each other over text and sworn never to speak again. Unsure whether he could see my slightly angled gaze in the dimness, we locked eyes in absolute silence while the hall erupted in cheers—a long instant I remember still. We never slept together or kissed; far too proud for our own good, we missed countless precious things, though during military training we had embraced openly before two classes of boys, resting our heads on each other’s shoulders. Together we exchanged thirty-one letters, knowing our stubborn pride would otherwise trap us in endless circles of misunderstanding. Perhaps those letters were our bond; perhaps in some sense we had made love dozens of times and even irresponsibly conceived a child—yet we kept striding down diverging roads, shooting up too fast in height while neglecting the substance of growth, inhaling too much unnecessary exhaust until an endless pale fog filled our chests, leaving behind only a bewildered ache transmitted straight to our nerve endings. Injured by it, we nevertheless swore it good forever. Fond of <em>The Sorrows of Young Werther</em>, I called him Werther affectionately—yes, Werther, forever good.</p>
+
+      <p>Once I arrived in Beijing, our contact dwindled. Our rift had begun with his absence during the harassment accusation; in every quarrel afterward I hurled that betrayal viciously at him, knowing even then we were merely two misfit souls tormenting each other. Once I read him a poem claiming love existed because the human world was too cold, allowing two people to huddle for warmth. Seeing his look of disdain, I dismantled the line further: <em>"Yet as you know, we’re both hedgehogs."</em></p>
+
+      <p>This time he looked at me almost in fear, all disdain gone. <em>"Hedgehogs can still—you know—hedgehogs have a soft side too,"</em> he said. Tears spilled uncontrollably down my cheeks; startled, he hurried to promise, <em>"All right, all right—after washing up I won’t go next door anymore, I’ll come straight to your dorm first,"</em> pulling my head against his chest so my roommates wouldn’t see me crying.</p>
+
+      <p>Recalling that gesture years later, I thought of lying in bed with Zhe, resting my head against his chest in the exact same way. Hard as it was to define how the two feelings differed, I knew unmistakably how worlds apart they were. Zhe was far gentler, accommodating nearly all my moods; across countless nights and afternoons we leaned our heads together, or he lay shirtless holding his phone in one hand while letting me pillow my head on his other arm. I had spent many summers with others, yet never one with him. Waking cranky, I would climb off my bunk in a huff and bury my head against his chest like a pitiful young animal; good-naturedly he would coax me awake before going to wash up alone. Still, I knew I had little destiny with that city. Before leaving I told him, <em>I never want to come back here</em>—knowing our bond too would be washed clean in that bitterness. We had been pushed too swiftly into an unnameable space; he had once told me I was sure to win first place someday, calling me <em>the best person in his life</em>. He gave me the companionship I craved when I needed it most, and I accepted it pragmatically—love included.</p>
+
+      <p>And what would you say all of it meant?</p>
+
+      <p>A considerable portion of myself remains deposited in your hands—the part set against calculation, worldliness, and affected elegance; the part set against arrogance, indifference, and unspoken hesitation. We locked all of it inside Beijing’s yellow sand with duplicate keys forged from uncalculating sincerity and courage. Leaving Beijing, I imagined clutching your key tightly in my fist, while yours had likely long been ground smooth by wind and grit. As Li Juan wrote, people are never worn down by time—we are worn down by all the different kinds of farewell.</p>
+
+      <p>I felt reduced to nothing more than whimpering ash.</p>
+
+      <p>Retelling these stories now feels like an unreasonable betrayal, much like a modern optical drive unable to read an old vinyl record; dragging a tired, downy body, I realize I can no longer decipher that younger heart. Leaving Beijing, I took one of the pair of seashell turtles Zhe and I had bought together; lying again on my attic bed back home, I wondered what became of its twin—given to someone he loved, perhaps, or swept away by the elderly dorm custodian. In the dark I faintly heard time tearing into shreds, glinting like scattered feathers in my palm, bygone days never to return.</p>
+
+      <p>Memory is a contradictory act: we attempt to reconstruct in order to draw closer to a moral truth before time smooths flat the folds of the brain—a process of excising ourselves from the past even as we try repeatedly to leave ourselves behind. All of us are creatures living inside such tidal gullies.</p>
+
+      <p>On the day I left, my mother and I walked to the bank to open an account—I had finally come of age. All along the way she complained about walking so far under the blazing sun; walking ahead with no good excuse, I stayed silent. Nearing the bank we quarreled, heat fueling pent-up resentments, yet I kept striding forward while she trailed behind. For one instant I longed to turn around—Beijing’s sandstorms blew so fierce, and I had walked so far ahead a single raised hand could blot me out. I knew my mother was following behind, just as she had trudged silently behind men all her life. Through countless quiet nights downtown, she had clamped my restless legs between hers against the summer heat, stroking my eyebrows like an unlocking code as she told me she had loved painting as a child, until my grandfather deemed it a waste of money and made her major in foreign languages instead: <em>Become a teacher—your grandfather thought that was stable.</em> Smiling at me in the dark, she looked deeply sorrowful. Often at midnight I was woken by hurried footsteps—countless nights my mother woke me to ride the elevator from the twenty-second floor down to the garage, climbing stairs to street level as she shone her phone’s flashlight into every stairwell trash bin. Black plastic garbage bags became my childhood nightmare; I knew she was searching for my drunken father, having suspected more than once that someday he would pass out dead drunk, be tossed into a giant dumpster with the lid shut, and lie waiting for my mother to find him. Trash bins, moonlight, eerie stairwells scrawled with graffiti—striding ahead, I wondered angrily whether my mother knew only how to walk far behind a man in silence, recalling her witty metaphor on the phone during high school when she called me a kite flown far away, sending back faint tugs only after long intervals—usually meaning <em>out of money, need food</em>. Standing at the bathroom threshold giggling helplessly at her words, I realized that though seemingly left behind by men all her life, she carried more courage than all of them combined—just as today I could only seethe inwardly, knowing she had no other choice.</p>
+
+      <p>Long ago, a young woman and a young man walked down a street in the city center—the very street the three of us later walked, the street we hurried down past trash bins on panic-stricken nights. On the day my father bought his Porsche, he excitedly let me poke my head out through the sunroof—a warm, gentle afternoon when I was already grown, the last time I was ever permitted to lean out into the soft breeze. I pictured another fluttering night when a young woman ran from home down to an underground garage past row after row of black plastic bins, listening to a busy signal on her phone, perhaps unable to stop herself from crying out my father’s name. By logic I had not yet been born, yet I felt I had reached that street ahead of them, watching from afar as the young man strode in front and the frightened woman hurried behind. I could not explain how our family had suddenly acquired the means to move me away from there—like squeezing white paste from a tube, leaving behind an unnameable flatness. I suspected they too had fallen ill once, had suffered a pneumothorax—for everything had been pulled taut beyond belief, so much so that whenever I remembered, a sharp, terrified pain flared again in my chest, making me want to cry out into the thick dark: <em>Don’t be afraid—it’s me, I’m living through all of this too, it’s me!</em></p>
+
+      <p>Returning home, I temporarily lost all sense of time, everything collapsing like a geological fault line across my perception. Once I had come to these places full of tenderness; yellow dust had clogged my throat and left me hoarse, while abruptly accelerated, warped time carried proliferating people and events forward, trapping me in a crevice between hours. I gave up time zones altogether. On sleepless nights I thought of the rivers bisecting the city, of the railway tracks where a station had suddenly risen—my grandfather lifting me onto his shoulders as the clatter of iron rails rang endlessly, <em>clang-clang, clang-clang</em>, rising and falling above the arc of my growing up. Sooner or later I had to understand that every qualitative shift sprang from a tiny deformation of trapped air inside my lung—from the cold, violent upheaval pulling me headlong toward my own <em>desolate plateau</em>. I would shoot up and grow tall, accepting this present moment into which I had been yanked unready, narrative after narrative; I would sit cross-legged, rolled over once more beneath wheel ruts, enduring the recurring yet eternal ache in my chest—like a wound tearing open and healing endlessly in malignant bloom, amid an expanse of white mist, in this moment sworn good forever.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
