@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The God of Sleep — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 简讯与引文块 */
+    .message-callout {
+      margin: 28px 0;
+      padding: 20px 26px;
+      background-color: #faf9f6;
+      border-left: 2px solid #2b463c;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #343430;
+    }
+    .message-callout p {
+      text-indent: 0;
+      margin-bottom: 10px;
+    }
+    .message-callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .message-callout {
+        padding: 16px 20px;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY IX · MEMOIR &amp; INSOMNIA · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">PERSONAL ESSAY</span>
+      <h1 class="essay-title">The God of Sleep</h1>
+      <p class="essay-deck">Nocturnal vigils from downtown corridors to Tromsø’s snow</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">I didn’t receive her reply until a Thursday last month, right in the middle of my academic English seminar while fighting to keep my mind awake. Seated in the back row of the group farthest from the professor didn’t mean I could vanish smoothly into the crowd: next to me, seven or eight boys crammed around six sets of desks like gnarled fleeceflower roots, leaving an empty cluster right in front of them that nobody dared occupy alone—entangling themselves together to compete for invisible nourishment and avoid my fate of going unnoticed. Their tight huddle drew plenty of eyes, especially when my social app chimed abruptly and every head swiveled in my direction.</p>
+
+      <p>Nodding sheepishly toward the professor, I picked up my vibrating phone with an air of solemn business. The message was from the girl in Tromsø whom I had met through an online language course, our thread of contact stretched long by perpetually belated replies and preserved out of quiet habit—something rooted, I suspected, in the latitude where she grew up. She had sent a photograph of the snow-covered mountains right outside her door, a frozen fjord wedged tightly between camel-humped peaks, looking cramped and urgent. She apologized for seeing my message so late: <em>"I slept too long at dusk and couldn’t sleep at midnight, so I opened the app out of boredom and saw I hadn’t replied."</em> Silent ellipses pulsed slowly across the screen; picturing a girl holding her phone in the snowy dark typing unhurriedly dissolved the frantic palpitations left over from my own sleepless night, steadying my pulse into an even rhythm.</p>
+
+      <p>Similar nights had happened years earlier when we lived downtown—sticky, restless hours with my legs pinned immobile between my mother’s crossed thighs. Before sleep, I would ask timidly if she could stay until I drifted off; exchanging a complicated glance with my father, she always refused. The moment she switched off the overhead reading lamp I had strained to reach, the room turned perilous—even the hot-water bottle placed a short distance from my soles steaming cold sweat out of my arches. Excusing herself to work in the study, she left me in the dark lifting my head off the pillow, clenching my hips invisibly to brace a spine curled tight as a river shrimp until I spotted that warm, merciful sliver of yellow light beneath the door and could finally lie back in relief. More than once I wondered whether those nights were the root of my lifelong inability to sleep. My mother always laughed it off, claiming she had done it to cultivate my independence, slipping back into bed beside me only once I was fast asleep—her explanation sounding just as tenuous as her expression whenever she asked me to pluck white hairs from her crown with tweezers, a belated, feeble repair rippling back years later toward the shore where my younger mother and younger self stood together.</p>
+
+      <p>At forty-six, my mother still hasn’t won complete freedom of sleep. Often I tiptoe down from the attic in apology and tap on her bedroom door because I’ve misplaced something or need her help the next morning. Distinctly I sense that small, undisturbed bundle breathing evenly beside her—where I used to lie—before hearing her rise with mild exasperation, pulling the door shut behind her as she walks out with me: <em>"Your little sister just fell asleep—if you wake her, your dad will lecture you again."</em> Noticing her covert glance toward my father’s room always sparked a familiar resentment in me. In my diary I wrote that I felt like the graph of a multivariable function, unable to tell whether my curve was rising or falling while my parents kept silent out of protective concern—so once my sister was born, I became a coordinate axis of reference: every impulsive scar carved onto me, every past misstep steering my trajectory, needed only to be adjusted in the opposite direction for her. Bleak as that sounded, her brief fluster gave her away. Once my errand was settled, she went back downstairs in her pajamas to lie beside my sister again; in the thick dark I longed to ask why my sister didn’t have to be forced into independence, and who had comforted my own trembling child’s body back then. Through the carved solid-wood door, I pictured her lying down once more, her sigh heavy as sagging breasts, slow and helpless. Something swung open inside me: my mother leading me mysteriously down a long gallery lined with portraits of faces, stopping before the final canvas to tell me it was her maternal grandmother, who had died when my mother was in middle school. Walking hand in hand toward the translucent end of that tunnel, she said her parents’ faces, hers and my father’s, and mine would all be carved there eventually—while my father slept soundly somewhere nearby, though I suspected he too carried midnight sorrows hardened into tossing insomnia, an inevitable inheritance I could already foresee inside my sister’s steady breathing.</p>
+
+      <p>My phone kept buzzing; pressing mute cut off the bubbles of punctuation like a startled goldfish.</p>
+
+      <div class="message-callout">
+        <p>— I heard about it. Even though I’d never read that Nobel laureate before, I’m still happy—after all, he’s Norwegian.</p>
+        <p>— Yes, it snowed here. I still can’t imagine surviving winters without snow—that sounds awful.</p>
+        <p>— Yesterday evening I slept too long, then saw a job rejection email at dawn and got too anxious to fall back asleep. Being home alone in winter is like that—I really need to find work soon. How about you, how have you been lately?</p>
+      </div>
+
+      <p>Messages streamed across the glass, overhead fluorescent light focusing sharply on the word <em>work</em> as if burning a hole straight through the screen. Having stayed awake all night myself, I wanted to ask whether her anxiety felt as pale as the snowdrifts outside her door—like touching the scalding hot-water pipe in the shower as a child, the sudden shock feeling oddly like ice. Whether job-hunting or not, our shared search for a steady tomorrow was tormented equally by sleeplessness beyond any remedy.</p>
+
+      <p>In one sense, however, my insomnia defied standard definitions. When I told Chunning about it later, she gasped aloud over the phone, the sudden volume vibrating against my eardrum. Entering university, I had learned overnight how to become insomniac; both of us lived deeply Salingeresque lives and spent countless terrible nights together. I told her how long I had loved <em>For Esmé—with Love and Squalor</em>, becoming obsessed with long showers as a result—believing bathing, like sleep, severed ties with the past, driving me to live each day with quiet cruelty. Fearing she wouldn’t grasp it, I offered my dieting cycles as example: on nights when I gave up and binged, I punished myself with liquid fasts to inaugurate a fresh chapter, swinging daily between abstinence and excess. My life derailed too easily—an alarm failing to ring, waking fifteen minutes late, morning irritability—any trivial snag shattering midnight vows of reinvention. To prevent that collapse, I simply sacrificed sleep altogether.</p>
+
+      <p>Inevitably I nodded off in class the next day and jolted awake thinking, <em>Ruined again—now I need another new day to sever ties with today’s failure</em>, trapping myself inside an endless paradox born of the very new life I craved.</p>
+
+      <p>I remembered this exact season a year earlier, when both of us fought desperately to escape insomnia. Inside a locked-down hotel, a boy pressed tiny keys on a senior-citizen flip phone while a massive Bluetooth speaker replaced harsh overhead bulbs, lifting our waking minds gently on slow melodies—like my grandfather squatting on kitchen tiles washing rice with measured care, neither drowned by the water nor swept away. Long afterward I remembered Chunning’s heroic feat of going two or three days without sleeping; when I asked if she still remembered, she hesitated before describing in vivid detail her near-schizophrenic state and repeated hospital visits—proving she hadn’t forgotten at all. Her hesitation came from the blurred milestones of the pandemic era, when we anchored memory not by New Year’s Day, but by asking: <em>Was that after lockdown lifted, the time you finished exams and had to haul books back from school?</em> Insomnia fell precisely along our timeline, leaving little doubt what churned our anxious bodies through the night.</p>
+
+      <p>On nights when sleeplessness drove me out the hotel’s back door into the convenience store, Beijing’s icy wind bared fangs ready to grind me to dust, breath steaming through my mask to fog my glasses. Crouching briefly on the pavement, I watched a loose lamp atop the distant guardhouse clatter against sheet metal like an SOS, orange barrier gates reflecting an LED ticker of close-contact counts that somehow felt strangely comforting. Returning through the lobby, I found the receptionist dozing—working solo to cut pandemic costs—lifting her head from folded arms at the dull chime of the sliding doors, looking just like my childhood self forced to nap on a school desk. Recalling the manager’s lecture days earlier—<em>"How can front-desk staff sleep on the lobby sofa? Don’t you want your job?"</em>—and how she had sprung upright like a startled carp when the door chimed before, I smiled inwardly, walked several paces past, then turned back to call out: <em>"Happy New Year."</em> Blinking in surprise at receiving the first greeting of the year, she waited until the elevator doors were nearly shut before her own <em>"Happy New Year"</em> floated up from below. Back in my room, a recorded lecture played a teacher tallying final-exam review schedules—<em>Final exams will be held back on campus, our school alone</em>—wrapping me once more in an unnameable insomnia that no longer felt solitary, like a collective plague.</p>
+
+      <p><em>Dear Esmé, as long as we can still keep feeling sleepy, we can become—whol-ly—in-tact—human beings once again.</em></p>
+
+      <p>I clung devoutly to that line, telling Chunning so while hearing her nod softly in the dark on the other end of our shared-listening screen.</p>
+
+      <p>In truth, our insomnia sprang from stubbornness—staying awake by sheer will until body and mind wore thin. I thought of myself sacrificing sleep just to buy a fresh start, and of the pandemic guard rattling inside his tin booth before his 4:00 AM sample run, yellow light flickering like a curse chanted by the God of Sleep. Yet my insomnia strayed even further from tradition: while everyone else prayed for rest and failed, I forced myself to stay awake in hollow exhaustion—perhaps cursed more deeply still, not for defying the god’s will, but because I hadn’t asked my mother inside that portrait corridor why those dawns kept repeating, clutching her hand as on childhood nights when she clamped my restless legs between hers. Both of us were wide awake: I struggling to break free, she shutting her eyes in feigned sleep—silence and insomnia handed down like an ancestral gene.</p>
+
+      <p>In twelfth grade, my depressed roommate kept his desk lined with amber bottles of prescription sedatives and bright fruit-flavored melatonin gummies. Every morning he lay motionless in bed still wearing his coat and shoes, legs dangling over the bunk rail like a marionette with cut strings, rushing into class half an hour after the rest of us had been machine-gunning classical Chinese passages, gasping as if ready to vomit up the previous night’s melatonin. Worriedly I assumed he would die young, those ominous labels reading like prophecies of early death—though once college entrance exams ended, he seemed fine, and his insomnia presumably vanished with them. Waking breathless on my creaking top bunk to peer down at him, I noticed how identically we slept—often collapsing fully clothed beneath a hidden desk lamp, limbs pinned under workbooks until morning blood rushed back like a stinging daylight serum injecting new life after a sleepless night.</p>
+
+      <p>Looking down at him, through his shut eyelids I felt him looking back. Years later I wished I had understood sooner—not staring curiously at why he hadn’t risen by the bell, but recognizing melatonin’s quiet bargain, knowing that beneath those tiny pills I, he, and all of us were resisting in scientific or mystical ways the stories stealing our peaceful nights. I ought to have held his hand lightly, preserving our mirrored, contorted postures inside that vast narrative as we grew up through cruel, restless dark.</p>
+
+      <p>Later, woken frequently by roommates gaming past midnight during final exam week, urgency forced me to abandon my self-defeating plans: at eight each evening I climbed toward the foot of my bunk like an ancestor following an old map, asking them to wake me at two or three before they turned in, leaving my amber desk lamp glowing over small shadows of review notes. Thoughtfully they lowered their voices and softened their keystrokes, yet any sudden shout still startled me awake into nocturnal dread.</p>
+
+      <p>Often an earbud ended up wedged beneath my hip—not for sleeping, but for pre-dawn cramming. Rarely did I lose sleep affectedly over grand abstractions like social anomie or political disorder; what cornered me gently were looming GPA thresholds and internship deadlines. Would low grades keep me out of a good graduate program and turn me into a burden on family and society? All too likely—loftier anxieties wrapping tightly around my young body, reminding me of my smaller self counting rank shifts on the wall behind the classroom door, cold numbers facing my acne-scarred, sleep-deprived face. Yet eventually I will learn to chant in my mother’s manner, finding my own youthful portrait at the far end of that deep corridor beside my younger kin—praying softly through the night to the God of Sleep as incantations and waking hours sweep cleanly across our lives, granting us grace and shelter inside the crevices of day.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
