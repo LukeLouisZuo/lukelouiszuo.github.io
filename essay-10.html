@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Perfect Day for Bananafish — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY X · CINEMA &amp; CRITIQUE · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">CINEMA &amp; CRITICISM</span>
+      <h1 class="essay-title">A Perfect Day for Bananafish</h1>
+      <p class="essay-deck">Piecing Together Overlapping Family Frames from Private Memory</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">When Chunning called me, I was thinking about seasons—always feeling that the turn of a season poses a philosophical question as vast as life itself: what a given transition truly signifies, and how effortlessly I had dissolved this summer inside cramped, erratic days. Chunning mentioned she was going with a friend to Xiaoxitian to see <em>Aftersun</em>. Momentarily slow to register, I answered with pale filler syllables while jump-cuts kept unspooling inside my head—recalling a stunned childhood second before a screen when a snail inside a glass jar dissolved instantaneously into water under a lab coat’s drop of reagent, a nauseating trace lingering across my forearm like a slimy trail left behind before vanishing.</p>
+
+      <p>The next instant I let out a cry into the receiver as blue waves swept my thoughts wide open. <em>Aftersun</em> is without doubt the finest art-house film I have seen in my twenty years—watched four times in all, the fourth with Haoran inside a private screening room. By three in the morning, green-tinted summer waves crept across the whitewashed walls, water roaring endlessly like heavy rain. Listless and exhausted, we hit pause on the remote, freezing the frame at the exact moment Sophie gazes toward her father where sea meets sky in the distance—as if all of us stood beneath one shared sky. <em>"Should we sleep first and finish it tomorrow morning?"</em> I asked. Pulling the quilt snug, Haoran said yes. Sleeping past ten into cool air-conditioning, I woke to find the room still awash in surf—recalling Olga Tokarczuk’s theories alongside poetic fragments as father and daughter hung suspended in immense summer light, a patch of shadow falling across his jaw—before waking Haoran to watch the remainder through. Everyone claims movies are like people, bound by first impressions, yet <em>Aftersun</em> defied that rule altogether. Once the fourth viewing ended, I told Haoran I had never imagined watching this film with my favorite person—having looked forward to it since the start of summer break until, just as summer was nearly over, the day actually arrived, dropped into place as though answering a summons, planting a pale blue dot onto that square of my calendar. He smiled and asked, <em>"Really?"</em></p>
+
+      <p>I thought back over everything inside the film: a young father, a nine-year-old daughter grasping the adult world too early, a sunset burning down to embers, a summer holiday in Turkey—its cadence the collision of ocean waves, piecing together shards of memory like the streetlights splicing Sophie’s shadow repeatedly as she walks alone toward her hotel at the end. In one scene, taking his daughter’s hand, her father insists earnestly on self-defense, teaching her how to <em>twist it</em>—wringing an attacker’s wrist—the camera lingering over the delicate creases of her turned wrist rising and falling like steady surf. Cinematic grammar speaks through scene allocation: teaching Sophie patiently how to protect herself becomes his quiet parting testament—not a grand parental demand about who she ought to become, merely <em>keep yourself safe</em>. Projecting myself straight into the frame, I remembered my mother’s fussy instructions in the doorway before I left for Beijing—worrying what I would do if I ran out of money or got bullied. Within family space, such admonitions lose the bright ambition of peer encouragement, stripped of hierarchical authority into helpless pleading, a worst-case precaution—much like that steady gaze from the front door following friends striving to become better people. Having picked up that slightly self-conscious habit myself, I ended up inscribing the exact same wish on the flyleaf of Haoran’s book, slipping familial care into conversations with people I cherish whenever I say I hope things go well for them.</p>
+
+      <p>In the film, Sophie follows up with <em>"What if…"</em> before her father cuts her off. Wrapping my quilt tighter, glancing back at countless younger versions of myself who had raised that exact worry, I knew her unfinished question had to be: <em>What if whoever bullies me doesn’t use the move we practiced—what do I do then?</em> Her question leaps straight past his instruction, raising an all-too-real possibility. Unable to say, <em>Then I’ll teach you a counter for every move</em>, acutely aware of his own helplessness, he interrupts that forward-reaching question: we constantly imagine a coordinate plane teeming with positive axes in life, yet who can predict which point along the positive half-axis will mark our end? Teaching her self-defense, he tells Sophie that if his move fails, she must <em>run</em>. Flight is the only strategy he can offer—not the conventional paternal promise of <em>I’ll protect you</em>. His words unmistakably announce a deathbed bequest, a desperate rescue pointing toward a blank future from which he is about to depart—through suicide.</p>
+
+      <p>His divorce stemmed from psychological illness rather than marriage causing depression. When Sophie’s mother calls to ask how her daughter is doing and mentions her ex-husband, Sophie wonders aloud why her father performs those strange movements—scenes showing him alone on the balcony after Sophie falls asleep, waving his arms in slow, tai-chi-like arcs she playfully calls <em>ninja moves</em>. Speaking next with her former husband to ask if Sophie is settling in well, she hears him reply: <em>"Checking up on me?"</em> Clearly he recognizes concern as thinly veiled distrust, a renewed cross-examination of his past—and his ex-wife knows the truth, which is why she feels uneasy letting him take their daughter abroad alone. In a few strokes, the film lays bare the household fault lines before their divorce and the limits of his endurance: he had likely made plenty of mistakes, led wife and daughter down rough detours, a young man crushed beneath the responsibility of sustaining a family whose mental unraveling broke the marriage—so that years later those damp memories still resurface, smelling of sea salt to people from his past even after drying in the sun. Talking with a scuba instructor, he admits he cannot imagine himself at forty and feels surprised even to have reached thirty—half self-deprecation, half self-loathing. For Calum, age is at once privilege and curse, his sensitivity to time frayed to the breaking point.</p>
+
+      <p>All of it is bound up with water. In the film, <em>moves</em> refers not only to his balcony gestures, but to surging seawater—and deeper still, to the unreliability of memory itself, like the low-saturation MiniDV footage Sophie records, drifting amid degraded blocks of color as the two of them dive underwater together to salvage a shared past. Across the entire film, that becomes the test of genuine remembrance: reminding us endlessly that memory is unreliable, a fiction assembled from fragments, yet each time they dive together and meet each other’s eyes beneath the surface, confirming that all of it existed, all of it happened. Water recurs when he saws open the seawater-soaked plaster cast on his arm, face contorted in agony while Sophie, unaware on the other side of the wall, asks innocently what an unfamiliar word means—a visual split between above water and below: the bleeding, grimacing father submerged in the bathroom, the daughter’s holiday surface above; surface recollection versus the adult daughter, now with a family of her own, diving back into that holiday years later to uncover her father’s hidden truth. Like a familial inheritance, he drapes a soaked towel over his head—cut to white silence, leaving only heavy, drowning gasps that make you wonder whether the entire ocean is just a wet towel smothering the world. Hearing waves crash against reef as the shoreline warps into foam, above and below cease to matter: every story fuses one gaze with another in pursuit of a private reckoning, an account belonging solely to oneself.</p>
+
+      <p>Undeniably, <em>Aftersun</em> is a nostalgic meditation on memory—the sole medium capable of bridging chasms of time and space, yet deepening distance and solitude at the exact same moment. Director David Cronenberg once remarked that when you record a moment, you record the death of that moment—a truth that holds equally for Charlotte Wells’s film. An intensely intimate mood piece woven from mists of memory and imagination, its audiovisual grammar speaks a singular language of recollection, lived sensation, fantasy, and latent symbol.</p>
+
+      <p>Through the daughter’s eyes, signs of her father’s quiet humiliation appear everywhere: losing her diving goggles, prompting Sophie’s considerate <em>"I’m sorry, I know they were expensive"</em>; lying stretched out in a daze atop an expensive rug he knows he cannot afford; slipping out without paying at a hotel restaurant rather than handing over his room card. At the film’s emotional climax, when Sophie wants to sing karaoke, unlike his earlier patience during diving, he leaves her stranded onstage in embarrassment without rescuing her—his mounting despair overwhelming him so completely that he lets her bear that small awkwardness alone because what he carries is infinitely heavier. Separated soon after, Sophie undergoes a compressed coming-of-age overnight, kissing a chubby boy her own age—a heterosexual gesture marking a quiet departure from her father—while on the other side, beneath deep midnight blue, waves lick the shore under dim lamps as her father turns and walks straight into the sea, vanishing from sight. At first glance this seems to contradict the ending—where he holds up his MiniDV camcorder filming their airport farewell before turning away—the former offering suicide during the trip, the latter a wider, lingering frame. Yet which ending is "true" no longer matters: inside unreliable narration, possibility and feeling themselves become reliable testimony, allowing us to distill authentic emotional truth out of shifting, rebellious fragments of recall.</p>
+
+      <p>In interviews, Wells noted that the film is inherently queer—that her characters naturally emerged as queer, with queer sensibility forming its deepest undercurrent. Queerness intertwined with the father-daughter bond supplies the film’s emotional ground: at the climax, right after Sophie witnesses two young men kissing passionately at night, the camera cuts in a daze to her father walking slowly into the ocean—pointing toward the quiet roots of his despair, queer identity and the shadow of AIDS. At the close reappears that extravagantly priced rug he bought impulsively, now beneath the feet of adult Sophie living with another woman and raising a child together—Sophie stepping into her father’s role, choosing a woman in adulthood despite having kissed a boy as a child. When Calum turns at the end, camcorder in hand, walking toward the corridor door at the edge of sight as the camera cuts to his grown daughter watching the tape, it enacts a passing of the familial torch—linking her present life seamlessly to everything her father once bore. Clues scattered earlier—mentioning he is starting a business in London with his friend Keith while letting slip that once the flat is renovated she can have her own room painted yellow, all while feigning attraction to the pretty female instructor Sophie teases him about, as well as his charged glances with the male diver—weave queer longing sincerely into the fabric of memory. Buying a high-priced rug woven with a cross further hints at religious conflict bound up with queer identity. Herein lies the power of unreliable recollection: using a non-omniscient, deceptive vantage point to show that even once the truth is uncovered, the emotional current surges stronger underwater, striking us repeatedly years later.</p>
+
+      <p>An uneasy chill hung in the room like Chongqing’s eerie indoor summer air-conditioning as Haoran and I finished the film huddled under our quilt—my fourth viewing. Wondering whether Chunning would feel the same after her screening, picturing her bewildered, sorrowful, shedding tears without quite knowing where the grief began, I knew they would sense tragedy beneath that pale summer light and call to ask what finally happened to her father—whether he truly killed himself, and why. Yet the film plants signposts of his next step throughout: asked by Sophie where her grandmother went, he falls silent; after scuba diving, a young man remarks that after years of traveling the world, becoming a grown man made him miss home and family most, prompting Calum to murmur, <em>"Honestly, I can’t see myself at forty—it’s amazing I made it to thirty."</em> Earlier still, when Sophie says, <em>"You know, we’re kind of together—under the same sky,"</em> her father stays silent because he already knows what comes next.</p>
+
+      <p>"Would you ever move back to Scotland?" Sophie asks.<br>"No."<br>"Why?"<br>"Once you leave where you grew up, you don’t really belong there anymore. Even in Edinburgh, I never felt like I belonged."</p>
+
+      <p>Then comes the close-up of him standing precariously with arms outstretched along the balcony railing. Against his daughter’s uncomprehending questions about his sudden gloom, his recurring silences carry decisive weight—stepping outside convention to illuminate the more probable ending. Unable to spell everything out, he offers the fullest hint he can, while still speaking encouragingly as a father: <em>"You can live wherever you want to live, and be whoever you want to be. You have time."</em></p>
+
+      <p><em>Yes, Sophie—you have time.</em></p>
+
+      <p>The camera lingers on the calm surface of the sea; her father never returns to shore, leaving behind an ominous trail. His walk into the ocean stands as an isolated eye at the heart of the film—left unresolved by the director without neat literary causality right up to the final frame, a transcendent, literary gesture. In the end he leaves this world, reminding me of Seymour Glass in J. D. Salinger’s <em>A Perfect Day for Bananafish</em> from <em>Nine Stories</em>: returning from war in what everyone hails as triumph, Seymour bids farewell to Sybil on the beach, walks back to his hotel room, takes out his pistol, and ends his life.</p>
+
+      <p>Literature exists to help us comprehend a bewildering world: beyond tidy logic, it is often the inexplicable that reflects life’s raw truth—true of a melancholic father taking his own life, and equally true of a daughter stepping into that very same role years later. Trailing the historical tail of past experience and genetic-like threads of family kinship, we can never explain our actions by conventional rules alone; literature renders them visible so we may recognize kindred reflections of ourselves across countless scenes—a thousand lakes mirroring one moon, every small pool of water holding its own obscurity, and its own clear light.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
