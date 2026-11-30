@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paternal Desire, Reconstructed Memory, and Intergenerational Identity — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 批评小节标题 */
+    .section-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #161615;
+      margin: 42px 0 18px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eceae2;
+      letter-spacing: 0.01em;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 26px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY V · LITERARY CRITICISM · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">LITERARY CRITICISM</span>
+      <h1 class="essay-title">Paternal Desire, Reconstructed Memory, and Intergenerational Identity</h1>
+      <p class="essay-deck">On the Father Complex of Desire, Memory, and Time in André Aciman’s Fiction</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">Whether as readers or viewers of <em>Call Me by Your Name</em>, few remain unmoved by its final parting scene: Elio weeping silently beside the hearth while his father sits close by, grasping his son’s queer romance in full with an ache equal parts tender and helpless. That empathetic, intimately accessible father figure has since secured an enduring place in literary and cinematic history. Yet this portrait is merely the hem of a larger garment. Across André Aciman’s subsequent works, the figure of the father continually revolves around the fluidity of desire, the unreliability of memory, and the intricate dynamics of kinship. Whether it is Elio’s father, the father met through an intergenerational encounter aboard a train, or paternal figures detached altogether from that sun-drenched summer setting, fathers serve as pivotal narrative nodes—bearing not only traditional domestic authority, but acting as vessels for the transmission of desire, the reconstruction of memory, and intergenerational identification. By examining <em>Call Me by Your Name</em>, its sequel <em>Find Me</em>, the story collection <em>Enigma Variations</em>, and <em>Harvard Square</em>, this essay explores the constructive logic of Aciman’s paternal figures and their deep entanglement with the "heredity of desire" and the composite figure of "desire–memory–time."</p>
+
+      <h2 class="section-heading">I. Rivals in Desire: Constructing Intergenerational Triangles</h2>
+
+      <p class="no-indent">Within Aciman’s narrative architecture, paternal figures are frequently placed in covert competition with their sons over shared objects of desire—a configuration that dismantles the one-way authority of conventional family narratives.</p>
+
+      <p>In "First Love," collected in <em>Enigma Variations</em>, young Paul’s infatuation with his father’s male friend Clément is revealed at the story’s close to be an unwitting intergenerational triangle viewed through a single perspective: Clément has in fact been his father’s secret lover for years. This revelation not only deconstructs the apparent innocence of Paul’s childhood recollection, but exposes the circulation of desire within the household—a recurring adolescent longing for much older men that originates in the father himself. Paul’s individual desire unfolding toward a middle-aged man functions on a deeper plane as a mirror projection of paternal desire, hinting at how eros spreads contagiously through family structures. Similarly, in <em>Find Me</em>, Samuel Perlman’s train encounter with the young woman Miranda acts as an inverted reflection of his son Elio’s summer romance. Published as a sequel to <em>Call Me by Your Name</em>, <em>Find Me</em> further crystallizes Aciman’s vision of kinship and the broader historical arc of the Perlman household: occupying different stages of life, father and son fall into parallel emotional patterns, underscoring Aciman’s persistent inquiry into the intergenerational recurrence of desire.</p>
+
+      <h2 class="section-heading">II. Accomplices in Memory: Unreliable Narration and Belated Truth</h2>
+
+      <p class="no-indent">By controlling the disclosure of narrative information, Aciman’s fathers become decisive variables in how memory is pieced together.</p>
+
+      <p>In Aciman’s best-known novel, Samuel guides Elio toward accepting emotional heartbreak with the poise of an enlightened sage, yet his own romantic history remains veiled—so much so that in <em>Find Me</em>, writing about his son is largely bypassed altogether, an elliptical strategy repeated throughout the book. Even more famously—and controversially among readers—Oliver’s entanglement with an American couple back in the States is deliberately omitted from the final chapter, "Da Capo," in order to heighten through ironic contrast the absurdity of his long growing pains alongside his idyllic reunion with Elio. The opacity of paternal experience forces the younger generation to assemble truth out of fragmented memories, a process inevitably haunted by misreading. In "First Love," Paul uncovers his father’s bond with Clément only after his father’s death, through a silent sigh and a single photograph—underscoring the belated shock of paternal desire upon the son. Family memory is fundamentally a delayed revelation: the truth of the father’s desire always surfaces outside narrative time, leaving the son’s comprehension perpetually lagging behind the fact itself.</p>
+
+      <h2 class="section-heading">III. Prisoners of Time: The Eternal Recurrence of Intergenerational Impasse</h2>
+
+      <p class="no-indent">Aciman’s shaping of paternal figures is suffused throughout with a profound meditation on temporality, revealing how impoverished desire and historical tragedy form covert chains of transmission across generations.</p>
+
+      <p>In <em>Find Me</em>, the nearly sixty-year-old Samuel’s affair with Miranda confronts head-on the existential anxiety of an age gap, voiced in his self-interrogation: <em>"What could an old man like me mean to her?"</em> Such anxiety transcends personal insecurity, becoming a literary embodiment of the fundamental tension between the permanence of desire and the finitude of the body. Here the father is constructed as a symbolic bearer of temporality—at once the tangible ember of youth and a subject confined by social, and especially temporal, discipline. Ultimately, however, Aciman treats his characters with grace: Samuel’s choice to embrace passion enters into intertextual dialogue with Paul’s father in <em>Enigma Variations</em>, who dies unaccepted and "punished" by mainstream order—together forming Aciman’s literary affirmation that desire outlasts age.</p>
+
+      <p>This temporal anxiety takes on an even more intricate variation in <em>Harvard Square</em>. The narrator’s fraught friendship with Kalaj unfolds essentially as a displaced intergenerational performance of desire: Kalaj assumes the role of a "spiritual father" imparting strategies of immigrant survival, intertwined with the narrator’s struggle to reconstruct identity inside an alien culture. Crucially, the absence of a biological father renders their bond all the more metaphorical: when traditional patriarchy dissolves under the pressures of diaspora, the transmission of desire must be carried out through a non-consanguineous "surrogate father," further sharpening the fluidity and constructed nature of Aciman’s intergenerational ties. Across this dimension of inheritance, Aciman systematically maps a familial mechanism of desire: Samuel’s tolerance toward Elio in <em>Call Me by Your Name</em> is at bottom a projective recognition of his own longing, while Elio’s adult attachments inevitably bear the imprint of his father’s experience; "First Love," by revealing Paul’s fixation on Clément as a mirror of his father’s desire, exposes the family itself as both commonplace ground and eternal site of eros. Such transmission is never crude biological determinism, but an intricate psychological process enacted through literary devices of veiled memory and narrative delay. Unfulfilled paternal desire forever seeks a new host in the life of the child—and tragic figures, whether father or son, endlessly rehearse familiar scripts: familial scripts, historical scripts, queer scripts, and tragic scripts.</p>
+
+      <p>Human patterns of feeling never belong wholly to the isolated individual; they are historical artifacts forged within networks of kinship. In Aciman’s fiction, father and son mirror each other along a single chain of desire, while unreliable narration—whether through paternal concealment or the son’s non-omniscient gaze—ensures that this chain remains suspended forever between legibility and mystery, therein lying the deepest paradox and enduring allure of Aciman’s art.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
