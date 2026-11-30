@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadenza — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 告别私信引文块 */
+    .message-block {
+      margin: 28px 0;
+      padding: 22px 26px;
+      background-color: #faf9f6;
+      border-left: 2px solid #2b463c;
+    }
+    .message-block p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #343430;
+      text-indent: 0;
+      margin: 0;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .message-block {
+        padding: 18px 20px;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 短篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>SHORT FICTION · NO. 04 · 2020–2026</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">FANTASTICAL FICTION</span>
+      <h1 class="story-title">Cadenza</h1>
+      <div class="story-byline">By Luke Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">Just as I was getting ready to head out, my phone rang with a call from Ah Ming. The soft wheeze of a car engine shutting off on the other end told me I needed to hurry. The protective film still hadn’t been peeled from the mirror in front of me, and the dulled light blurred my half-open shirt collar into a pale white butterfly—an uncomfortable way to wear clothes.</p>
+
+      <p>My workplace was an office tower in the central district of City R. After thanking Ah Ming for driving me out of his way, I stepped out into a surging wall of heat and squinted my way into the building. The turnstile beeped sharply beside my ear, as if I were crossing from one world into another, my badge serving as passport. Directional markings ran continuously along the floor into the office zone; as long as you followed them, you could find your desk effortlessly even half-asleep. A sudden blast of air-conditioning jolted me awake, and until noon I remained trapped in a torment woven equally of drowsiness and chill.</p>
+
+      <p>Opening my phone, I saw a new reply on a post of mine inside the <em>Icelandic Culture Enthusiasts</em> group on Douban. I rarely used the app; compared to people holding forth daily in commemorative threads for famous authors’ birthdays, the whole place felt to me like a collective carnival during a plague. Riding the subway home at nine the night before, for instance, I had wondered whether they truly knew which century Flaubert belonged to, or realized how pale the things paraded behind stacks of specialized jargon actually were. I seldom read anymore—since starting work, I had dropped reading almost entirely. It struck me as a sound decision, sparing me heaps of pointless emotional attrition. Practicality was best, as Vincent had remarked approvingly when he agreed to take me on as an intern.</p>
+
+      <p>The reply was to a post I had written half a year earlier, before joining the company, asking whether anyone nearby might be willing to lend me a piano to play during lunch breaks. After months of silence, a miraculous answer had appeared today: <em>"I live in the building right across from your office. Whenever I’m home at noon, you’re welcome to come play."</em></p>
+
+      <p>Unquestionably a scammer—I hadn’t even mentioned my company’s location in the post. Setting my phone aside, I stretched out on the balcony sofa for a short nap. My uniform shirt was already soaked through at the back, the soft roll around my stomach steaming slackly in the heat. Listless, I recalled Rousseau’s amusing quip about summer: <em>"When the temperature outside rises above the temperature of the human body, hasn’t the barbecue already begun?"</em></p>
+
+      <p>Just as sleep was taking hold, the chime of a private message broke through the heavy stupor. Tapping it open, I saw it was from that same user, <em>Oreo</em>; this time he had sent an apartment number and street address. Inside the translucent chat bubble, the dense string of digits seemed to wave its antennae at me. A bead of sweat dropped from my temple onto the glass; smeared roughly away with my tie, the damp streak stayed quietly on the screen, catching the sunlight straight into my eyes until the numbers looked weightless, evaporating with the moisture as if ready to vanish the very next second. Truthfully, I had no wish to go out, and pranks of this sort bored me—yet five minutes later I rode the elevator downstairs, stared across at the opposite tower whose edges shimmered into double images in the glare, and knocked on his door out of sheer aimlessness.</p>
+
+      <p>Before that moment, I had never expected that string of numbers to lead to a real address—still less that Elio would open the door. After I explained why I had come, he laughed and admitted he hadn’t expected anyone to show up right away either, yet insisted quite earnestly that if I wanted, I could come over every noon to play.</p>
+
+      <p>The apartment was dim, even though property prices in this tower were steep. In the past I had enjoyed gazing out from our office balcony—not only watching the straight horizon of the coastline get sliced thinner and thinner by crowding high-rises, but admiring the curtains across this building’s facade. The lower office levels kept to pale gray and umber, while the upper residential floors sported riotous colors and patterns, separated by a faint dividing line like a map of income brackets, their hues bleeding together on the retina into bright dazzling spots. I had never imagined that behind those curtains Elio’s apartment would be so dark. Pulling back a drape to let in a wedge of daylight, he finally came into view.</p>
+
+      <p>While I played we spoke very little; mostly he sat on the sofa listening. Afterward I would ask politely out of embarrassment whether he wanted to play something himself. In the shadowy room I could not read his likes or dislikes, and he rarely applauded. Guessing my lunch break was nearly up, I stood and urged him to play a piece. From the dimness he asked whether I was particularly fond of Merkel’s compositions. Startled—since apart from <em>Butterfly</em> today, I hadn’t yet played anything else by Merkel—I asked how he could tell. Placing a wooden tuning hammer into the compartment beneath the piano bench, he said he didn’t know why, only that several passages carried Merkel’s flavor. That struck me as intriguing, like meeting a teacher younger than myself. Before leaving, I thanked him and promised to play more pieces in a similar vein whenever I had time. His voice lightened playfully as he teased, "No need to be so formal—though you’re a bit different from the person I pictured writing that post." Not knowing how to answer, I assumed he had hoped to lure some local high-school girl rather than having a sweat-drenched office worker turn up at his door.</p>
+
+      <p>Perhaps for lack of a midday nap, my fingers drifted absently across the keyboard all afternoon until I stepped outside into the warm, briny sea breeze and Ah Ming rolled down his window to wave me into his car. Dusk had already fallen; sneezing twice on the passenger seat, I asked why he happened to be there. Turning the wheel while wiping mist from the windshield with his palm, he answered simply, "Just passing by."</p>
+
+      <p>A textbook answer, though riding with him spared me the ordeal of the evening subway—where overtime commuters stood chest to back in stale air, and bad luck parked you directly beneath an overhead vent blasting cold air onto your forehead until you caught a week-long cold.</p>
+
+      <p>I said nothing more to Ah Ming, feeling vacuum-sealed inside while thoughts congealed. Watching the flowing golden river of taillights ahead, I felt myself drifting slowly alongside rows of storefronts, overpasses, and boxy machines. Months earlier, assigned to host visiting executives from headquarters, I remembered the talking points claiming night was the source of this city’s vitality; that evening I had buttoned my cuffs meticulously and gestured grandly toward neon towers, reciting phrases I still hadn’t memorized properly, hoping such words might loosen their purse strings—or mask fatigue the way Elio’s cool, shadowy apartment had.</p>
+
+      <p>"Goodnight," I said at last.</p>
+
+      <p>For several days I did not return to Elio’s apartment. Guilt over breaking my promise mingled with wariness toward so improbable an encounter. Outside office hours, I began reading Peter Handke’s <em>Essay on Tiredness</em>, borrowed from a vending kiosk in a subway transfer hall solely because its crisp hardcover looked untouched, as though no one had ever checked it out before. Its accompanying bookmark slipped between platform and train gap before I could even read the aphorism printed on it, leaving me vaguely uneasy whenever I passed that machine.</p>
+
+      <p>About a month later at noon, <em>Oreo</em> messaged me again. Elio asked why I had stayed away so long, leaving him waiting at home every lunch hour for nothing. Flustered, I pulled down to refresh the chat screen, unsure how to reply; thinking of our upcoming third-quarter performance review, I typed half an excuse, hesitated, deleted it from the input bar, tucked my briefcase under my arm, and went across the street.</p>
+
+      <p>Elio seemed livelier than on my first visit, perhaps more at ease. My fingers felt even more fluent on Chopin’s sonatas than they had in childhood; carried away, I played several pieces in a row. Midway through, he asked why several measures in the variations differed from what he remembered. Continuing to play, I explained during a brief pause that later arrangers had altered the original melodies, simplifying harmonies and rhythms to sound smoother.</p>
+
+      <p>Shaking his head, he disagreed: "I still think the original score is better."</p>
+
+      <p>"All right," I said, pulling out my phone. "Let me look it up and show you how hard the original sheet music is."</p>
+
+      <p>Without glancing at my screen, he went into another room and carried out several stacks of yellowed scores, sitting patiently on the floor to leaf through them before handing me a worn volume. The title was checked off in ballpoint pen beside a tiny date from two or three years earlier.</p>
+
+      <p>"You’ve played this yourself—why ask me to play it?" I looked at him puzzled, feeling teased by a child. Handing over the score quietly, Elio replied, "I haven’t played in ages, and my hands get rusty after three days away. I just wanted to hear how someone else plays it."</p>
+
+      <p>Helpless—having never guessed he could handle pieces of that difficulty, and feeling I had been showing off before a master—I played through the entire work somewhat sheepishly. To my surprise, he clapped like a brief string of firecrackers. "Clearly only this version captures the true feeling of Bach," he declared. Picking at my briefcase zipper, I laughed awkwardly and asked what "the feeling of Bach" meant. Missing the self-mockery in my tone, he stepped forward to drape the cover over the piano and answered, "In any case, not the feeling of those arranged versions you played earlier."</p>
+
+      <p>Over the next few days, I deliberately slipped simplified arrangements among original scores. Inevitably he spotted them before I reached the halfway mark—yet never stopped me immediately, waiting until the final note before shaking his head with mock gravity at the piece’s shortcomings. His quiet stubbornness charmed me, deepening both my respect and curiosity.</p>
+
+      <p>After finishing <em>Essay on Tiredness</em>, on evenings when I had to cram onto the subway, I searched up recordings of those pieces, put on headphones and a mask to dial down my senses, and felt detached from the crowd—less a body of bone than a wobbling mound of jelly swaying inside a sardine-tin carriage, piano notes lingering in my ears with an elegance I rarely allowed myself.</p>
+
+      <p>After work, Ah Ming often invited me out for late-night skewers and drinks, though recent overtime had forced me to stand him up repeatedly. One evening he called, barking in mock anger before I could decline, leaving me no choice but to meet him at a beachside barbecue stall nearly five kilometers from home.</p>
+
+      <p>Seeing me still in my office clothes, Ah Ming frowned and praised my dedication sarcastically. I jabbed the back of his hand with a charred bamboo skewer. "Why so much nonsense?"</p>
+
+      <p>Yelping, he hopped back a meter before waving a hand and sitting down. "Fine, I won’t argue with you—who knows what grand enterprise you’ve been busy with. If I were your boss, I’d give guys like you <em>Employee of the Year</em> every single year."</p>
+
+      <p>Speechless, I stood beside the grill waiting for the meat to cook, nearly choking on a lungful of pale gray smoke. I told him about Elio. At first Ah Ming assumed I was recounting how an online con artist had swindled me; hearing the rest, he stared incredulously, disappointed by the lack of drama. "Are scammers really that easy to reform these days?" he asked, spitting a green-pepper stem onto the sand.</p>
+
+      <p>"I don’t think he’s a scammer," I answered after a pause.</p>
+
+      <p>As the coals died down, Ah Ming waved the vendor over early to clear the grill before smoke ruined the air. Reclining in a beach chair, feeling the sea breeze steadily draw the barbecue’s heat out of my skin, I heard him say from a distance, "Your story sounds completely made up. Lately I’ve run into tons of online scammers pretending to be tea-farm girls—their stories are just about as colorful as yours."</p>
+
+      <p>Too tired to explain, I stayed silent, fighting to keep my eyes open while Ah Ming’s voice droned on about his wife and kids, or how he managed the company his father had handed him. At times he seemed perched at the apex of a pyramid, commanding subordinates at home and work with casual ease; once on the subway home, I had recalled with sudden shock how matter-of-factly he had mentioned hitting his wife while drunk. Around here such things raised no eyebrows—everyone helped stack that pyramid, and from the summit one governed lives not one’s own. A college professor had once called it <em>the derivation of power</em>, a phrase I was only now beginning to understand.</p>
+
+      <p>After a long stretch, Ah Ming walked down to the surf, gathered a few shells, and handed them to me, amused by my rumpled office attire. "Usually you’re rushing me to leave by now—how come you’re in no hurry tonight?"</p>
+
+      <p>"Because the boss is driving me home, obviously. Otherwise I’d have to squeeze onto the subway—and with fares this steep, who dares?"</p>
+
+      <p>Chuckling foolishly, he turned and flung the shells he had kept far out into the dark water without a trace of attachment. Lights from anchored fishing boats traced their arc before silent ripples spread across the bay. I closed my fist tightly around the shells in my palm, planning to wash them at home and keep them inside a tin box.</p>
+
+      <p>I simply couldn’t bear to throw them away.</p>
+
+      <p>The days that followed passed uneventfully. Every noon I went to Elio’s apartment to play, though lately, seemingly occupied with urgent affairs of his own, he often let me in and disappeared into his bedroom. Pausing between pieces, I could hear car horns and street traffic drifting clearly from behind his bedroom door—sounds strangely incongruous in that vast, quiet apartment. One day, after finishing Toussaint’s <em>Starry Night Pianist</em>, curiosity drew me to his doorway, where I found him seated intently before a computer screen. Noticing me, he looked momentarily surprised before inviting warmly, "Want to watch together?"</p>
+
+      <p>Expecting to be reprimanded for intruding, I stepped forward eagerly at his welcome.</p>
+
+      <p>On screen ran a live webcam feed of a European street—pedestrians strolling past, plump local pigeons, an occasional passing car. Elio explained it was a website streaming live street cameras from around the world, something he had only recently discovered.</p>
+
+      <p>Puzzled after watching the unchanging scene for several minutes, I asked, "Don’t you find this boring? It’s just an ordinary street."</p>
+
+      <p>Raising an eyebrow without explaining further, he kept his gaze fixed on the monitor. "Maybe you wouldn’t understand."</p>
+
+      <p>"Where is this?"</p>
+
+      <p>"Rome."</p>
+
+      <p>"Do you know which street?"</p>
+
+      <p>"No. The site doesn’t say."</p>
+
+      <p>"Then why watch it? Have you been to Rome?"</p>
+
+      <p>"When I was very small. Being there gave me the strangest feeling that Rome was my real hometown—which is why I miss it like this."</p>
+
+      <p>"Have you thought about living there? Why not go back?"</p>
+
+      <p>"I have school."</p>
+
+      <p>Dropping my rapid-fire questions, I sat quietly beside him watching the street. However long we stared, I could not grasp the uncanny resonance he described; seeing his earnest concentration, I half-suspected a put-on and asked playfully, "What other streets can you watch on here?"</p>
+
+      <p>Snapping out of his reverie, he closed the Rome tab and gestured across a list of English names. "Which street do you want to see?"</p>
+
+      <p>Caught off guard by his seriousness, I dredged a single word up from deep memory: "Bergen."</p>
+
+      <p><em>"B-e-r-g-e-n,"</em> he spelled aloud as he typed the Norwegian city into the search bar. Surprised he knew the name—yet remembering my lesson—I watched silently as he pulled up five live feeds.</p>
+
+      <p>Clicking one at random, he opened a high-angle view overlooking Bergen’s famous harbor and quiet residential hillsides. Bergen had once been my favorite city; in college I had confessed to Ah Ming my dream of immigrating to Norway, earning only ruthless mockery in return. Ever since, I had buried that city in a small private grave—and seeing Elio air it openly in daylight left me momentarily at a loss.</p>
+
+      <p>Cargo vessels lay moored along the shallow quay while several workers hauled steel rebar forward. Beyond them, rolling green hills seemed to stretch their necks to scatter midsummer green; a crisp sea breeze blew free of the metallic desolation outside our window, fjord tour boats sounded their horns, and the scent of warm waffles drizzled with chocolate seemed to melt into the air. For a moment I wondered whether a hem of fabric sent from afar might ever reach me, whether I could unbend my frozen spine along a ship’s mast—recalling Hans Christian Andersen’s <em>Little Mermaid</em> my mother had read to me in childhood, wondering whether at dawn’s first pale light I too was doomed to dissolve into weightless foam beneath cold waves, and whether even so I might pause within this drifting life to claim one small corner woven of Nordic melancholy and grace.</p>
+
+      <p>It took me a long time to come back to myself. Turning toward Elio, I realized he had been watching me all along, his eyes reminding me of a lamb’s moist gaze. "Can you feel it?" he asked.</p>
+
+      <p>"Yes. It’s strange." Words failed me—like a night vessel tossed long on dark waters sailing home laden with childish, laughable hopes from long ago.</p>
+
+      <p>"Thank you," Elio said. "Knowing you understand—knowing you can feel that too—moves me more than I can say."</p>
+
+      <p>A faint sense of loss settled over me. "Why would anyone mount a useless camera up so high?" Thinking for a moment, he replied, "I don’t know. Maybe they put them up specifically for people like us to watch." Laughing at the absurdity, I said, "How could that be?" "Why not?" he countered with mock gravity. "Someone out there always wants to watch live streets—so those cameras were built for them."</p>
+
+      <p>About to argue, I swallowed the objection in silence.</p>
+
+      <p>Back in the living room he seemed noticeably happier, playing <em>The Fountain</em> and a lively dance before signaling me to play one final piece before my break ended. Afraid he would think I was phoning it in by repeating an earlier tune, I improvised freely through the middle section. Without exaggeration, I had never pulled off so effortless an improvisation: arpeggios climbed like spring morning-glories up a trellis, finishing without a single stumble. Glancing at my watch, I saw ten minutes had slipped past.</p>
+
+      <p>"That one was wonderful—the best piece I’ve heard lately," Elio said as he rose to return my sheet music to the bookcase, raising a puff of dust that clashed oddly with the room’s neat stillness, as if the shelves had gone untouched for years. "Why say that?" I asked. "I thought you hated tampered arrangements—wasn’t that one?"</p>
+
+      <p>He froze, his hand trembling slightly—or perhaps choking on floating dust—before answering after a beat: "That’s different. That was your own cadenza."</p>
+
+      <p>"Cadenza? You mean the part I improvised?"</p>
+
+      <p>"Yes. That passage was brilliantly written—you must have studied composition formally."</p>
+
+      <p>Embarrassed—since my rhythm had wobbled and I hadn’t even known when to release each chord—I joked, "I hadn’t touched a piano in years before this. As for composition, all I know is how to fake a left-hand accompaniment. Does that count?"</p>
+
+      <p>Indifferent to my disclaimer, he looked at me with shimmering pupils in which I seemed to glow inside that dim room as if lit from within—leaving me half-expecting him to reveal a lightning scar on his forehead, draw a wand, and whisper <em>Lumos</em>. Yet the moment passed without spontaneous combustion; as I prepared to leave, he begged me to play that cadenza once more so he could record it.</p>
+
+      <p>Unable to refuse, I sat back down—yet with my mind racing to clock back into the office, my fingers went limp at the crucial passage, unable to recall a single note from minutes earlier. "I can’t do it anymore," I said, spreading my hands honestly. Visibly crestfallen, Elio murmured regretfully, "Maybe it will never come back again."</p>
+
+      <p>Patting his shoulder reassuringly, I said briskly, "Don’t worry—there’ll be plenty of chances later."</p>
+
+      <p>"I hope so. I really hope so," I heard him say as I walked out the door.</p>
+
+      <p>Crossing the wide avenue back toward my office with no overpass or crosswalk for hundreds of meters, distracted and oddly hollow from thinking about that vanished cadenza, I nearly got clipped by a passing van whose driver rolled down his window to hurl colorful curses before speeding off.</p>
+
+      <p>Once safely on the sidewalk, my phone chimed with a message from Elio: <em>"Rome looks so peaceful. I wish I could go too, but I can’t get away."</em></p>
+
+      <p>Before I could reply, another message refreshed on screen: <em>"I just booked a red-eye flight to Italy for early tomorrow morning. Want to come with me? Maybe we could even catch an opera in Milan."</em></p>
+
+      <p>His profile icon blinked between color and gray like a failing monitor in an operating theater, while I pictured his young life as a vibrant, unbroken curve burning bright as summer.</p>
+
+      <p><em>"Think carefully before deciding,"</em> I typed back. <em>"Aren’t you still in school? And I have work. If you’re joking, fine—don’t actually do it, cancellation fees will cost you hundreds."</em></p>
+
+      <p>For a long time, no reply came.</p>
+
+      <p>Back at my desk until dusk, lifting my eyes at last from stacks of check folders toward the building across the street, I saw its glass windows blazing like glazed temple tiles. Just then my phone buzzed with one final message from Elio:</p>
+
+      <div class="message-block">
+        <p>"Honestly, it’s a bit of a shame. I thought you turned me down because you felt I was being selfish—that I should have gone with you to explore that little town in Bergen from the webcam instead of catching tonight’s flight. Still, since your mind is made up, I wish you smooth sailing at work. I feel bad for taking up your lunch naps these past few days—that must have been a real luxury for you. Don’t worry about me; we both have important things to do, just different things. Take good care of what you need to do, and don’t forget to play the piano whenever you have time. Maybe it doesn’t seem useful in your world, but let’s make that our promise—you’re not allowed to forget. Bye-bye."</p>
+      </div>
+
+      <p>That was the last message I ever received from Elio.</p>
+
+      <p>His avatar turned monochrome black and white, and between his words his outline seemed to blur in my memory—yet he left behind an uncanny familiarity, like misplacing a friend known for ages, perhaps as vital as Ah Ming, perhaps not; I could not tell.</p>
+
+      <p>Looking across at the opposite tower, I located his apartment window effortlessly. Perhaps because of the slanting light, the curtains had shifted from clean blue to pale gray bathed in tangerine glow, indistinguishable from countless other sunsets.</p>
+
+      <p>Abruptly exhausted, I wanted to step off the balcony—everything around me felt overwhelmingly familiar: the sun sinking past the mountain ridge, the shoreline licking at coastal reefs, high-rises slicing smooth lines like paper shredders, holding me transfixed until nightfall. Yet quietly I consoled myself, the tight knot inside loosening once more as iridescent twilight filled my vision, melting into soft reassurances. In another second the golden river of traffic would gleam like polished metal to carry me farther away, and Ah Ming would clap my shoulder and tell me not to dwell on trivialities, to keep my priorities straight.</p>
+
+      <p>I rubbed the stubble along my jaw; it had grown back again. Tomorrow, most likely, I would forget once more to peel that thin protective film off the mirror—yet such trifles didn’t matter, even if forgotten.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF STORY · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
