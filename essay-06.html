@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Blade of the Tongue, Language, and the Tangent of the World — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 26px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY VI · MEMOIR &amp; LANGUAGE · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">PERSONAL ESSAY</span>
+      <h1 class="essay-title">The Blade of the Tongue, Language, and the Tangent of the World</h1>
+      <p class="essay-deck">Notes on Spanish trills, Norwegian snow, and the geometry of intimacy</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">Last night I pulled an all-nighter drafting a project proposal defense, and around midnight I video-called him to practice my spoken Norwegian. It had been snowing for a long time where Haadi was; a sprig of green mistletoe drooped along one side of his window frame, pixelated green and white blurring together against the snowfall outside. Turning on a snow filter on my screen, I told him it was snowing here too—<em>Come rescue me quick.</em> On screen he barely managed a smile. <em>"I will,"</em> he said. <em>"I love you very much."</em> It sounded like a consolation, though I had no reason to feel sorry for myself. Hanging up, I assumed I could power straight through the night, only to realize I had overestimated my current stamina; exhausted to the bone by dawn, I collapsed onto a desk in the empty study room next door for a quick nap.</p>
+
+      <p>I was jolted awake first by a chorus reciting cryptic syllables. Once my eyes focused on the projection screen in front of me—accent marks braided atop letters, swinging back and forth like carefree children—I realized I had wandered into a freshman Spanish class. Before I could even check my own schedule, I found myself swept into a paired Q&amp;A drill alongside a roomful of equally bleary-eyed faces. Fortunately, I had kept studying on my own after finishing the course, so A1-level conversation felt effortless. The instructor walked row by row toward the back where we sat. Having once known every member of the university’s Spanish faculty by sight, watching this young, unfamiliar Spanish face encourage students with tireless enthusiasm told me the department had hired a new professor. People grow accustomed to familiar routines; having read Peter Handke’s <em>Essay on Tiredness</em> back in eleventh grade, I already understood the quiet law by which the world keeps turning without pause. So I didn’t bother widening my eyes to mimic a freshman squinting at easily overlooked accent marks—I simply answered by instinct, flattening the blade of my tongue against the alveolar ridge when a rolled <em>r</em> came up, letting air rush out in a clean, gliding flourish to the astonished stares of my classmates.</p>
+
+      <p>Delighted, the freshman instructor praised my pronunciation and moved on to quiz the next group. Quietly I returned my tongue to its resting place—an awkward, dutiful spot that still itched to vibrate. I knew that smug ease came from a full year’s head start: everyone around me was a year younger, having started only a month or two ago, whereas I had lost count of my own repetitions. Through steamy showers where the friction of towel against skin masked endless drills of trills and fricatives; through all-nighters before oral exams where I slammed my cue cards onto the desk in frustration—<em>What on earth is a pinto bean? I memorized it, will it even be on the test?</em>—only to draw that exact prompt the next morning. None of it could be easily dissected, much like my helplessness when a former teacher isolated a single vowel for me to round out, leaving me stranded in an indifferent acoustic space producing an indivisible phoneme that sounded like barnyard poultry. Yet among the tired yet youthful faces encircling me, I sensed a fearless ardor. Under last year’s curriculum, pressed by syllabus deadlines and student shyness, instructors rarely lingered over such minute phonetic details; students mostly opened their tablets to watch shows while I scribbled occasional notes and an aging professor grew visibly winded.</p>
+
+      <p>We have no way of inspecting the exact position of our own tongues; we are simply dropped inside an unnameable linguistic space. Some pass the exam and walk straight ahead without ever looking back—caring only about cold digits on an oral grade sheet, never trapped inside the labyrinth. I, by contrast, am always the one easily imprisoned, a tendency that occasionally turns into a knack, laughable as that may sound. All I can do is stay put. At times language treats me like a Death Eater, yet I know I look wretched myself; still, I hope for eventual reconciliation, knowing that inside this cataract-clouded chamber, whoever walks out first misses the Cape of Good Hope opening onto the world. So I linger shamelessly inside the white mist, waiting for language to find me.</p>
+
+      <p>Learning Norwegian with him felt much the same, though even more bewildering. If Spanish merely adorned letters with seductive little horns, Norwegian turned into a ceaseless dance party where I perpetually felt like a frigid, uninvited guest. Most of the time we spoke English, though I still apologized for sounding overly stiff; complaining to friends, I called language a thick barrier, adding that possibility sprang mostly from what the other person chose to offer, and that communicating through a membrane felt exhausting.</p>
+
+      <p>His older sister’s boyfriend spoke no English, so on video calls we exchanged awkward, polite hellos that Haadi’s efforts to liven the mood could never quite rescue. Later, when he visited the mainland to see me, in the small hours after kissing, lying completely naked with my head resting against his furry chest, his hand would hook around me out of pure instinct while his sleep-talk spilled out in a language I could not understand. Even when we were together—lips and teeth meeting, bodies mingling—I would abruptly spoil the silence: <em>"Sometimes I feel like I have to take such a huge detour through language just to make you understand—and maybe you still don’t."</em> Then he too fell silent. Deep within that hush lay private ciphers neither of us had unsealed, drifting from another, crueler possible world—gestating between our bodies, separating us yet pulling us impossibly close, serving at times as my unreasonable excuse: <em>"You don’t understand at all, because you aren’t me—you aren’t even someone like me."</em> Yet afterward I always wondered whether I had gone too far. Deliberately setting myself apart from people around me, I gradually realized how vast the gaps between human beings truly are: language is one of them, certainly, yet after several one-sided quarrels and bouts of resentment I made my peace—not surrendering my desperate gestures, but discovering that this very gap was what allowed two realities separated by oceans to draw near.</p>
+
+      <p>Just as in countless encounters with my roommates, people are never divided by arguments, but by differences arriving from far-off, unnamed worlds—stark traits revealed the moment we stand face to face. Against those, language barely counts at all; or rather, language becomes the very medium that transforms the shared reality we ought to inhabit into a living possibility.</p>
+
+      <p>Occasionally I wondered whether stray stars from a deeper past were falling across the sky, while where he lived, stepping outside in January or February meant witnessing auroras that would have kept me thrilled for an entire holiday. Within those luminous green ribbons, we kneaded the world with language into supple threads weaving through each other’s bodies; at the moment of intersection, it felt less as though we crossed distance than as though we let the world pass straight through us, making me forget ancient legends of drifting continents. Just like placing the blade of my tongue without thinking in Spanish class—the same tongue with which I had traced his skin—everything seemed given shape by language, even when I hadn’t thought so before: the me exhausted to the brink of tears, the me practicing plosives and trills inside a bathtub, the me tangled in grammatical genders, scattered like random anchor points stretching me from a single dot into a dancing line, a smooth plane, and finally an almost cruelly sharp tangent against the future—like a prophecy pieced together out of many foreign tongues.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
