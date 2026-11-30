@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Daisy — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 52px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 书信称呼与落款排印 */
+    .letter-salutation {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #161615;
+      margin: 0 0 22px 0;
+      text-indent: 0;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 书信结尾署名与日期 */
+    .letter-signoff {
+      margin-top: 38px;
+      text-align: right;
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 17.5px;
+      line-height: 1.7;
+      color: #343430;
+    }
+    .letter-date {
+      font-family: "Montserrat", sans-serif;
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY IV · LETTERS &amp; TRIBUTES · 2024</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">EPISTOLARY ESSAY</span>
+      <h1 class="essay-title">For Daisy</h1>
+      <p class="essay-deck">The Eye of Day — A birthday letter for my closest friend and mentor</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <div class="letter-salutation">Dear Daisy,</div>
+
+      <p class="no-indent">Happy birthday.</p>
+
+      <p>A few days ago in my academic English seminar, the instructor mentioned that whenever we write immature essays or scattered, fragmentary prose, there is no need to crown them with grandiloquent titles—we need only lay the words along invisible parallel lines and let them flow freely. That gave me a neat enough excuse to follow the map of chance in search of an unscripted fate: how every day of March arrives unannounced, flipping open like a cat’s-cradle string the mere fact that we still exist in this present moment; how you, at an age when you still had to feign maturity, stood in some doorway while the evening breeze rose right on cue, handing me freshly written truths time and again. Those improbable yet natural arrivals feel like tongue-twisting syllables held in a child’s mouth—yielding new resonance every time they are recited.</p>
+
+      <p>In one sense, a long time has passed since the day I stepped out of my role as your "student," yet that thought rarely lights up in my mind. Occasionally I glance at a countdown app and see how many days have elapsed since some trivial midterm exam—each passing day sliding one more bead down an invisible abacus—yet I have never managed to pin the disappearance of that role to a single exact coordinate. Unlike a math problem with one right answer, crudely severing past from future leaves behind a bewildering vacuum with no "present moment" to stand in, precisely because I viewed that identity with such tangled feeling: eager to take it off, yet reluctant to let it go—until the day I realized I had lost it with no way back. On my very first day arriving in Beijing for university, my mother and I went to a supermarket. Out in Fengtai, everything seemed stranded in an urban time lag: middle-aged women outside the entrance called out warmly urging me to buy bedsheets and duvet covers; a wooden coffee table leaned against a concrete pillar, pocked with dark wormholes like decayed teeth; and right beside it stood a flower stall where my eyes immediately caught sight of daisies. I asked my mother to take my very first photograph as a college student in Beijing. In the frame, a bloated version of me wears a black T-shirt whose sleeves tug slightly tight—dark fabric failing to hide the accumulated flesh beneath, showing awkward creases—holding a bunch of daisies with a somewhat stiff smile. I sent the picture straight to you and wrote: <em>Look, it’s Daisy.</em> Across the wall behind me ran a faded red banner—some campaign for building a civilized district—echoing the bright crimson motivational slogans strung along our old school hallways. First we walked past those together; then I walked past different ones, letting them drift light as air.</p>
+
+      <p>Only much later did I learn the flower language behind the daisy—something you taught me too. I still remember the exact moment I received your message explaining its meaning: I snapped shut my flip-phone disguised as a senior citizen’s handset and held up the school-issued tablet displaying an English vocabulary card for <em>daisy</em>. Raising that glowing poster overhead as though fragrance were blooming straight out of the screen, I proudly announced its meaning to my classmates like someone showing off newly acquired erudition. Even after all this time, I still haven’t escaped the law of your guidance—like shooting up in height too early yet blushing fondly whenever I remember a favorite shirt that no longer fits, hanging limp over my arm, unwilling to put it down even as a comfort toy.</p>
+
+      <p>None of this comes out of thin air. Though I have mentioned it on your past birthdays, I still worry myself into rewriting it again and again. Across days and nights when I couldn’t swallow food and idled away hours on Douban, in those late-night hours when I abruptly sent you affected literary paragraphs, and in the letters signed with your name followed by the word <em>Teacher</em>, every sign seemed to cry out clearly, trying to lead me out of an uncannily familiar impasse. Even though both of us failed—and later I still let you witness me committing reckless, shame-laden mistakes—at least you tried to guide me through. Waking up in the bed of a strange man decades older than myself, sliding down the bright rankings of mock exams, trying to burst through doors of hoarse anxiety: you tasted all of it, and you endured all of it. Carrying that weight, I kept stumbling just as I used to stumble over English attributive clauses, receiving your patient corrections all over again. Once you told me the word <em>voice</em> can also serve as a verb meaning <em>to express</em>—so when you write so beautifully about your own troubles, joys, and nostalgia, are you too longing to shout them aloud into expression, just as I used to intrude upon you? Placing my upper teeth lightly against my lower lip and letting breath rush through, I think of the soft <em>V</em> sound in the Spanish I’ve just started learning and the grammatical conversion you once explained—caught between two non-intersecting worlds, do you ever feel the same?</p>
+
+      <p>Back then, my childish, intrusive walls of text made me forget you were only a few years older than me—because perceptive as you always were, you never lost the bearing of a teacher. Only gradually did I come to recognize that; at times I hesitated to reach out for help, yet always ended up doing so anyway. Shamefully I wondered whether it was pure selfishness—wanting only to hear the praise or encouragement I craved, because no matter how badly I messed up, you could always spot me again from some unseen angle and tell me I had done well enough, returning me to that moment when you wrote to me: <em>everywhere in chains</em>. Even in recent years, I still occasionally dream of the night my disciplinary notice was broadcast over the campus loudspeaker, waking drenched in sweat with the floral pattern of my quilt crumpled in my fist. For me that night was the beginning of everything, though perhaps not for you—you simply looked with gentleness and patience toward whatever you hoped might sprout in this world. So over the past year or two, whenever I see people online describing you as a fairy—brilliant, learned, radiant—I feel you have always deserved every word; no brushstroke could ever exaggerate you. Occasionally flipping through my diaries to pages written about you, I feel grateful that everyone else sees how wonderful you are too, even as I selfishly rejoice in having received so much—all the way down to this very moment of writing, like the stretching eternity of a young body.</p>
+
+      <p>Once, in a text message to a young boy whose very first relationship had just shattered, you told him: <em>Go read.</em> Nobody expected that he would actually track down every author you named, pick back up the reading he had abandoned in middle school, reclaim the writing his family had once quietly mocked—and grow up. All of it feels as though only a single night had passed: the eye of day—the <em>day’s eye</em>—crossing the twilight mountains, gazing upon him gently yet steadfastly for so long. Many others have seen it now too—seeing not only your lovely halo and firework brilliance, but also the solitary wildflowers blooming across vast open plains, at once intimate and distant, bound by a quiet kinship.</p>
+
+      <p>The eye of day—yes, dear Daisy, happy birthday. Entering this new year of your life, I will put away stiff, formulaic wishes and wish you happiness simply, shyly, and sincerely—may these blessings be carved into the rushing wind as you stride forward, growing just as everything you once sowed has grown, resonating without end.</p>
+
+      <div class="letter-signoff">
+        Luke Zuo<br>
+        <span class="letter-date">MARCH 7, 2024</span>
+      </div>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
