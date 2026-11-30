@@ -1,0 +1,221 @@
+/* 清新纸质白底与色彩变量 */
+:root {
+  --bg-color: #fcfcfa;       /* 柔和纸白，比纯白更护眼清新 */
+  --text-main: #1f2421;      /* 深墨绿灰，比纯黑更温润 */
+  --text-muted: #68706b;     /* 浅灰绿辅助文字 */
+  --accent-color: #2c4c3b;   /* 北欧森林苔藓绿点缀 */
+  --border-light: #e6e8e3;   /* 极淡的青灰分割线 */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 页面主容器：留出呼吸感 */
+.page-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 32px 96px;
+}
+
+/* 1. 非对称顶部栏（区别于居中传统风格） */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-title {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.site-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--accent-color);
+}
+
+/* 2. 开篇引言区 */
+.intro-section {
+  margin-bottom: 72px;
+  max-width: 660px;
+}
+
+.intro-text {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 23px;
+  line-height: 1.55;
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+/* 3. 区块通用标题 */
+.section-block {
+  margin-bottom: 76px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent-color);
+  margin-bottom: 24px;
+}
+
+/* 4. 精选项目卡片（大图与文字清爽分离） */
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.featured-image img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.featured-image img:hover {
+  opacity: 0.94;
+}
+
+.meta-tag {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.featured-title {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.featured-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+/* 5. 现代双栏编年列表（左年份 + 右条目） */
+.archive-list {
+  border-top: 1px solid var(--border-light);
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.2s ease;
+}
+
+.archive-year {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+}
+
+.archive-title {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.archive-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 6. 页脚 */
+.site-footer {
+  margin-top: 90px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-right {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-right a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-right a:hover {
+  color: var(--accent-color);
+}
+
+/* 手机端自适应 */
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 40px 20px 64px;
+  }
+  .intro-text {
+    font-size: 19px;
+  }
+  .archive-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
