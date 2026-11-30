@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An Inquiry into Swallowing and Utterance — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇中篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 章节与时空转折星号分隔 */
+    .scene-break {
+      text-align: center;
+      margin: 44px 0;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16px;
+      letter-spacing: 0.6em;
+      color: #9a9992;
+      user-select: none;
+    }
+
+    /* 拉丁伪托古籍手稿引文块 */
+    .manuscript-note {
+      margin: 34px 0;
+      padding: 24px 28px;
+      background-color: #faf9f6;
+      border-left: 2px solid #2b463c;
+    }
+    .manuscript-note p {
+      font-size: 16.8px;
+      line-height: 1.8;
+      color: #343430;
+      text-indent: 0;
+      margin-bottom: 14px;
+    }
+    .manuscript-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .manuscript-note {
+        padding: 18px 20px;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 中篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>NOVELLA · NO. 01 · 2026</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">NOVELLA</span>
+      <h1 class="story-title">An Inquiry into Swallowing and Utterance</h1>
+      <div class="story-byline">By Luke Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">In a classics seminar once, the professor spoke of an ancient Roman word that posterity has persistently misunderstood: <em>vomitorium</em>. Even now, deep in my chest, I can summon the sensation of rolling those syllables around my mouth before letting them burst forth. Most people imagine a chamber adjoining an aristocratic banquet hall, set aside specifically for purging—a place where, after gluttonous excess, a forefinger was thrust down the throat to surrender a stomach full of delicacies so that room might be cleared for the next round of feasting. It sounds like a late-stage symptom of civilization: decadence, indulgence, self-lacerating pleasure. Yet archaeology settled the matter long ago. A <em>vomitorium</em> was merely a passage in an amphitheater, a vaulted exit carved between massive tiers of stone seating to let crowds pour rapidly out into the streets. Derived from the Latin for "to spew forth," it bore no relation to vomiting itself. The truth is that plain. Still, across the centuries, misreading has proved far more tenacious than accuracy. People prefer to believe the Romans swallowed and regurgitated in the same breath, as though that were the truest augury of an empire’s collapse. I was one of them. Before I ever learned the word’s actual meaning, I had already been captured by its mistranslation. During the Q&amp;A, flushed and flustered, I stumbled through clumsy foreign phrasing to explain it as an archaic ritual of "taking in and giving back"—the body’s ancient rebellion against surfeit. I had even pictured the scene: wine mixed with gastric fluid running across marble floors while slaves knelt behind patricians, holding golden basins to catch the returned feast. A strange liturgy was thus born: feed until full, empty until clean, ending with a hollow belly that had never truly chewed or swallowed anything at all.</p>
+
+      <p>After my thesis defense, I went home—bearing, naturally enough, a failing dissertation. In the twenty-odd years since I had left, my hometown had turned into an over-renovated old house. The main avenue had been widened; more than half the London plane trees lining it had been felled, replaced by neatly pruned ornamental ginkgos. On the phone, my mother kept saying how dramatically the city had changed, yet the moment I stepped out of the train station, I saw that the changes floated strictly on the surface. The skeleton of the streets had not shifted. The walls of the old supply-and-marketing cooperative wore a fresh coat of paint, though the cracks in the corners remained; the newsstand outside my middle school had changed hands three times, yet the sign under its eaves advertising mobile top-ups was still made of the same brittle plastic, coated in a film of gray dust—an aging that had been refurbished countless times without ever recovering its original grain.</p>
+
+      <p>Golden Jade Hall stood on the former site of the People’s Theater. The theater in my memory was a Soviet-style building with a tall, airy portico where drafts blew through in summer, and where our elementary school had once competed in a choral contest. Now two stories had been lopped off its top, leaving it looking bald and defeated, its facade tiled in gold ceramic that gave off a murky sheen under the overcast sky of the first lunar month, like a lump of cheap amber clouded with impurities. Red paper cutouts reading <em>Grand Lunar New Year Sale</em> were pasted across the glass doors, misted over by the warm blast of the air conditioning. The instant I pushed the door open, a smell compounded of fermented bean paste, grease, and disinfectant surged out and gripped my stomach like a hand.</p>
+
+      <p>At lunch two days before Lunar New Year’s Eve, the din was almost violent. Waiters threaded through the crowd balancing porcelain platters and shouting out dish names, their voices sliced into jagged fragments by the clamor between tables, crisscrossing in a dizzying round. The hostess asked how many were in my party. I told her someone was waiting. She asked for the surname, and I spoke that name aloud. I had not uttered it in years. After elementary school graduation, it had vanished from my contacts like a page rubbed thin by an eraser until only tissue remained. Yet the instant those three syllables left my mouth, I realized I still remembered the exact placement of my tongue for each one: the tip pressing against the hard palate on the first, the lips rounding into a circle on the second, the breath dropping relaxed on the third. Bodily memory is far more loyal than will.</p>
+
+      <p>The hostess tilted her chin toward the windows. Following her gaze across a dozen greasy round tables, past clusters of unfamiliar arms raised in toasts, through white steam rising from bubbling hotpots, my eyes landed on a bulky silhouette.</p>
+
+      <p>He sat with his back to the entrance. Along the windows ran a row of booths; he occupied a four-person table entirely by himself, facing the glass. Condensation coated the pane so thickly that the street outside dissolved into blurred washes of color. He wore a charcoal cashmere sweater—expensive-looking in weave, though the shoulder seams had slumped, as if stretched out of shape by his frame and never quite recovering. His head was lowered over a menu, tilted slightly to the right. That was a habit from childhood: whenever he read or wrote, he cocked his head at an angle like a bird listening for movement in the soil. On this body, however, the gesture looked uncanny. A roll of flesh bunched at the nape of his neck, pushing his collar upward, gleaming with a waxy sheen under the restaurant’s amber lighting. His forearms rested on the table, one hand holding down the corner of the menu. The knuckles had vanished; the back of his hand looked like a piece of leather that had been crumpled and smoothed flat again.</p>
+
+      <p>I stood there watching him for a moment—not out of hesitation, but uncertainty. Stored in my memory was an entirely different version. His shoulders had once been narrow, the outline of his collarbones faintly visible beneath the cotton of a summer white shirt; the line of his nape had been clean as an unbranched bamboo shoot; the fingers turning pages had crisp joints and spotless pads. I could not recall when he had grown into another shape. Or rather, I had never imagined he could grow into another shape at all. In every picture I kept of him, he remained frozen at twelve, sealed permanently in the image our teacher had praised before the entire class—neat, slender, his exercise books pressed flat as if ironed. I had assumed everyone grew along a linear trajectory from boy to middle-aged man, differing only in degree. Yet at first glance he looked like a mutation of species, reminding me uneasily of <em>The Substance</em>, which I had watched not long before—as if sediment buried too long beneath the skin had suddenly surged to the surface.</p>
+
+      <p>His fingers paused on a page of the menu. The ball of his thumb rubbed back and forth over the paper, as though deciphering an alphabet long forgotten. That motion lasted roughly ten seconds. Then he turned the page and kept reading.</p>
+
+      <p>I was still standing near the entrance. The hostess had walked away. Around me the clamor rose and fell like surf, and I felt seized by a strange sensation, akin to an archaeologist holding his breath while leaning over an excavated vessel. I knew it was him, yet what I needed to verify was not his identity, but whether the person I had once known still inhabited this body. Or, more precisely, whether he had seen me too. I walked into the dining room toward him, my footsteps swallowed by the floor tiles and the noise. When I was three or four paces away, he finished reading the menu, propped it against the corner of the table, and turned his head toward the window. Through that thick condensation he could hardly have seen a thing. Against the blurred streetscape, his profile stood out with startling clarity. His jawline was gone; the transition between chin and neck had softened into an ambiguous curve, like a charcoal sketch overworked until its contours blurred. Only his cheekbones still held a faint trace of the past—two bony prominences like stones submerged beneath rising water, their shape intact below the surface even as the floodwaters distorted everything above.</p>
+
+      <p>I remembered my mother saying years ago that he looked almost too delicate, like a girl—a remark that had made me envious for years, right up until I shot up in height alongside a collapsed lung and vocal cords rough as gravel. Still, I had envied him once: that girlish fineness was a quality I could never imitate.</p>
+
+      <p>Sensing someone approach, he slowly turned his head back. I stopped. He stopped too. His face met mine across the width of the table. I saw his eyes—fortunately not swallowed altogether by flesh, still that childhood shade between umber and amber, though the whites were threaded with fine red veins like creases left in a sheet of paper folded and unfolded too many times.</p>
+
+      <p>He did not stand up. He merely smiled. The arc of the smile was barely perceptible, his mouth corners hemmed in by the flesh of his cheeks like a struggle against bound limbs.</p>
+
+      <p>"You’re here," he said. His voice was far deeper than I remembered. I sat down opposite him. Between us sat a pot of chrysanthemum tea gone cold, the spent blossoms settled at the bottom like the sunken wreckage of a small ship.</p>
+
+      <p>The motion of his turning head broke into separate frames before my eyes: first the jaw, collapsing from the blade-sharp line in my memory into a soft, indeterminate arc, fine creases stacked where skin met neck; then the lips, thicker than before—I did not know what words he had spoken in the intervening years or what punishments he had suffered for them, only that his upper lip now turned slightly outward, as though perpetually murmuring something. The bridge of his nose remained straight, though the skin on either side shone with an unhealthy oiliness that fractured the overhead lights into tiny white pinpricks. His cheekbones came into focus last, two ridges still holding their ground like mountain spines barely breaking the surface after a tectonic shift.</p>
+
+      <p>We exchanged pleasantries for a while. When he spoke my name, I even paused for a beat before he slid the menu across. "See what else you’d like," he said. "I’ve already ordered a few things." As his fingers lifted from the laminated cover, I noticed his fingernails were neatly trimmed, the nail beds full, without a single hangnail.</p>
+
+      <p>I opened the menu. Printed on glossy coated paper, the pages separated with a tacky hiss like peeling off a medicinal plaster. The food photographs were oversaturated: the braised pork looked almost black-purple, and the flash had caught two white pinpoints in the eyes of the steamed fish, giving it the stare of a creature that had died with grievances unsettled—the expression all fish wear once turned into food. Out of the corner of my eye, I saw him looking out the window again. Beyond the fogged glass lay nothing but a smear of grayish white, yet he gazed intently, as if something were approaching behind the mist. His left hand rested on the table, fingers loosely curled, his middle finger tapping unconsciously against the surface.</p>
+
+      <p>"You’ve lost so much weight," he said. My eyes snapped back to his uneven face, and then, involuntarily, I looked down.</p>
+
+      <p>He had spoken before turning back from the window, still facing the clouded glass as if addressing something outside. I froze for a second before realizing he meant me. I knew I had grown thin; over the past six years my weight had behaved like a balloon endlessly leaking and refilling, shrinking slowly but steadily each year. Yet no one had ever stated it so bluntly. Colleagues occasionally glanced at my lunchbox and remarked, <em>Eating so little?</em> Never, <em>You’ve lost weight.</em></p>
+
+      <p>"You’ve put on weight," I blurted out. The moment the words left my mouth, I regretted them.</p>
+
+      <p>They sounded harsher than I intended. I had meant to say, <em>You look well</em>, or nothing at all—just smile. Instead the syllable dropped onto the tabletop just as I accidentally knocked a Sichuan peppercorn into my soup bowl, where it sank beyond retrieval.</p>
+
+      <p>He gave a small smile. Its breadth remained narrow, hemmed in by his cheeks, yet something flickered briefly behind his eyes and went out, like a match struck against phosphorus. "Yeah," he said. "Over sixty <em>jin</em>. My mom stews soup every single day—nothing I can do."</p>
+
+      <p>I turned to the second page of the menu. Without asking what he had ordered, I saw checkmarks beside the braised meats and whole fish, along with two individual bowls of pork-rib soup. Just then, he lifted the teapot to pour himself another cup of chrysanthemum tea. His right hand gripped the handle, his left steadied the lid; having poured, he set the pot back in place and raised the cup to his lips. And in that gesture I caught a detail that nearly stopped my breath: his little finger lifted slightly outward. The angle was heartbreakingly exact—roughly thirty degrees of separation from his ring finger, the tip curving gently back toward the dorsum of his hand like a leaf drooping from a twig. It was a habit left over from childhood piano lessons. Tone-deaf by nature, he had nevertheless been pushed by his mother so that he might always stand in the spotlight at school performances; after failing repeatedly at vocal training, he had chosen piano over the hammered dulcimer as the more conventional instrument. Piano was more versatile, he used to say—though I still vividly remembered his resentment when a dulcimer prodigy from the folk orchestra was admitted early to the city’s top middle school without breaking a sweat. Still, in third grade he had won silver at the municipal children’s piano competition. The school loudspeaker broadcast the announcement for an entire week, and during morning calisthenics the dean had him mount the podium and play his competition piece on an upright brought outside, a thousand pairs of eyes watching his fingers leap across the keys. Even then, his pinky lifted just like that. <em>My teacher says the hand posture has to look graceful</em>, he had told me. <em>You can’t curl your little finger.</em> Twenty years had passed. He had surely stopped playing that piano long ago, yet his little finger still remembered. Wasted down to skin and bone, it preserved that exact curvature amid twenty years of accumulated fat—as though it were the sole part of his body that had never betrayed him.</p>
+
+      <p>Setting down his cup, he noticed me staring at his hand. He glanced down at his fingers and, as if suddenly self-conscious, tucked the little finger inward.</p>
+
+      <p>"Want some chrysanthemum tea?" he asked, his tone so deliberately level it seemed meant to smooth over the rift left by that fleeting moment.</p>
+
+      <p>"Sure," I said. He poured a cup for me, watched me take the first sip, and said, "You talk less than you used to." "And you talk more," I replied. My speech always circled back into silence like that.</p>
+
+      <p>He smiled again—wider this time, his cheeks pushed into two small crescents, though the light did not return to his eyes. "Probably just because it’s been so long."</p>
+
+      <p>I let the remark drop. At a nearby table, men were shouting over a drinking game, fists thudding against the wood like drumbeats. Further off, someone was singing "Happy Birthday," the off-key melody stretched by the dining room’s reverb into a warped wire that frayed the nerves. The chrysanthemum petals in my cup had sunk to the bottom. His fingers remained curled on the tabletop like a small spider newly captured and momentarily still.</p>
+
+      <p>Yet he seemed oblivious to the strangeness of our silence. Refilling the pot with hot water, he launched into a dutiful host’s monologue: his mother’s legs had been troubling her lately; his seven-thousand-word year-end work summary had been rejected in the first round of review; he had taken his father for a physical last week and all the numbers looked decent. He spoke smoothly, like an actor reciting a well-rehearsed soliloquy, every paragraph roughly equal in length, every pause after a period measured to the same beat.</p>
+
+      <p>All the while, I stared at his little finger. Curled inward, motionless, like a tiny corpse.</p>
+
+      <p>"Didn’t you enlist in the army during college?" I asked. He said yes, wondering how I knew. "Your mom never treated me like an outsider," I told him. "She mentioned it once when I went over to pick up some documents that had been mailed to your address by mistake." Then I asked why he had gone—for in my memory, he was the type who could fake illness through an entire week of military training and still be chosen, on academic merit alone, to deliver the student speech at the closing ceremony. He gave an ambiguous shrug. "So I could stay here," he said.</p>
+
+      <p>"Stay here?"</p>
+
+      <p>"Yeah. Grad-school recommendations give priority to veterans. After a year of service, you graduate straight into a small post in the hometown municipal government—no need to fight tooth and nail in the job market."</p>
+
+      <p>A waiter arrived with one of the dishes he had ordered ahead: blanched choy sum, though I had no idea which course this was, since arriving late had been my fault. Hot oil glistened over the emerald stalks, and I seemed to hear tiny sparks of light crackling fiercely. He picked up his chopsticks, lifted a stalk, and placed it in my bowl.</p>
+
+      <p>"Eat something," he said. "Don’t just drink tea."</p>
+
+      <p>I looked down at the stalk lying across a thin layer of white rice at the bottom of my bowl like a strand of stranded seaweed. A sudden wave churned inside me. Picking it up, I took a bite; before the flavor could even unfold, grease and bitter juice burst between my teeth.</p>
+
+      <p>Just then, he set down his chopsticks, blotted his mouth with a napkin in a restrained, precise motion, and said, "Excuse me—I’m going to the restroom."</p>
+
+      <p>He stood up, the chair legs letting out a brief shriek against the tile, and walked toward the rear corridor. I watched him go. His gait was far heavier than in my memory; with each step, his shoulder dipped slightly to the left, as though his left leg bore double the weight. Squeezing past crowded tables, he had to turn sideways at a wide angle, his belly tracing a round arc beneath the cashmere sweater. At the corner of the hallway, his right hand rose instinctively to rub the back of his neck before he disappeared.</p>
+
+      <p>While he was gone, I sat alone at the table. Across from me, faint wisps of steam still rose from his teacup, the lip print on the rim already faded nearly out of sight. A pool of pale green broth collected at the bottom of the choy sum platter, oil droplets congealing into tiny beads. I rested my chopsticks across my bowl, their tips suspended in midair. The world around me did not pause for his absence. At the next table, the drinking game grew louder; someone shouted, and a waiter came barreling out of the corridor pushing a cart whose wheels thudded dully over the tile seams. Yet this corner felt abruptly, excessively quiet, like a film clip stripped of its soundtrack.</p>
+
+      <p>I picked up his teacup and looked inside. The chrysanthemum petals had settled completely into a small heap of withered yellow chaff; the tea had darkened from amber to murky brown, like something left out overnight. I set it down without drinking. I could not say why it bothered me—he had only stepped into the restroom and would be back in three or five minutes—yet that brief interval of absence flooded me with an inexplicable unease.</p>
+
+      <p>Six or seven minutes passed. Looking down at my phone, I saw a voice message from my mother sent an hour earlier, still unopened, its red notification dot glowing like an unexploded bomb. Footsteps approached from the corridor—not his, but the brisk, light tread of a young server. A moment later came a different step: heavy, slow, each footfall carrying a measured drag. I looked up.</p>
+
+      <p>He was walking back. From a distance I could not read his expression; the dining room lights reduced him to a blurred silhouette. Yet his posture had subtly altered—his shoulders rose and fell less, his stride steadier, as if he had abruptly shed some hidden weight. Reaching the table, he did not sit right away; first he reached out, moved his cold cup of chrysanthemum tea aside, and then sat down. The sequence was fluid and natural. Yet in the split second he lowered himself into the chair, I caught sight of his lips.</p>
+
+      <p>They were redder than when he had left. Between upper and lower lip gleamed a faint sheen of moisture, as if wet with some liquid and wiped away—though not quite thoroughly. Sitting down, he picked up his chopsticks and placed a stalk of choy sum in his own bowl. He chewed more slowly than before, his jaw working deeper, as if performing a task that demanded extra effort. His Adam’s apple bobbed once; then he set his chopsticks down and took a sip from his water glass.</p>
+
+      <p>Clearly he had drunk a great deal of water; an unnatural flush colored his cheeks as if he had been knocking back liquor, and his belly looked even larger, swelling like a balloon slung around his waist. I thought back to his delicate, handsome face at twelve.</p>
+
+      <p>"Just now—" I began, only to lose track half-sentence of what I meant to ask. I wanted to ask if he felt unwell, what was wrong, whether that sheen at the corner of his mouth was water splashed while washing his hands. Yet every question jammed halfway up my throat like travelers crowding a narrow gate, none willing to step through first. Finally I said, "You were in there quite a while." He murmured an assent: "Crowded. Had to wait in line."</p>
+
+      <p>I looked down and picked at my food. In my bowl lay a piece of braised pork I had no memory of taking, its soy-glazed surface congealed into a thin, glistening jelly under the overhead bulbs. Perhaps while he was in the restroom, my chopsticks had made decisions on my behalf. I turned the piece over; the fat quivered slightly between the bamboo tips like the pulse of something alive. I did not eat it—only turned it back and forth.</p>
+
+      <p>He picked up the teapot again to pour himself water. This time I saw clearly: his right hand was steadier than before, yet during the few seconds he poured, the corners of his mouth turned downward in a microscopic grimace, as if suppressing something rising up his esophagus. He swallowed hard, his Adam’s apple bobbing again, before his expression smoothed back out and his gaze fell on the piece of pork I kept flipping in my bowl.</p>
+
+      <p>"Didn’t braised pork used to be your favorite?" he asked, his voice carrying a cadence I struggled to decipher—something like concern, yet thinner than concern. Hearing him say <em>used to</em>, I realized all our conversation had been orbiting the past.</p>
+
+      <p>"Bad stomach," I said. "Can’t handle heavy grease these past few years."</p>
+
+      <p>He nodded. "Me neither." He spoke the words without looking at me, his eyes fixed on the nearly untouched platter of steamed sea bass, whose eyes had cooked opaque and bulging like two boiled glass marbles. "My mom forces ginseng soup on me every day, yet I still—" He paused, searching for the right phrase. "I still don’t have a child."</p>
+
+      <p>"At first I thought the problem was on her side," he added matter-of-factly. "Later I realized it might have something to do with me."</p>
+
+      <p>"Her?" I asked uncertainly, several half-remembered names circling through my mind before landing on the last woman I had heard linked to him. He nodded.</p>
+
+      <p>"Yeah. By the time my mom mentioned her to you, we were already married. We’ve tried everything, still haven’t been able to conceive."</p>
+
+      <p>The words fell lightly, like a leaf touching water, sending ripples outward. Suddenly I was no longer sure whether he was telling the truth or lying. Years ago he had occasionally lied to me; this might well have been true, yet I could not bring myself to believe him.</p>
+
+      <p>Back when we were still best friends, right before final exams one term, he simply stopped coming to school. I still remembered rushing to our homeroom teacher’s desk that morning to report his absence; she merely glanced across my face and said she already knew, dropping the matter there. Only later did I learn he had been selected for a student exchange to Australia. There was only one spot in the entire class; out of consideration for my family’s circumstances, or perhaps because we were so close, the teacher had told him to keep it secret from me. Visa and passport had been arranged behind closed doors without a whisper reaching my ears. I remembered watching him hand out souvenirs upon his return—how I had walked past pretending indifference while he avoided my eyes, even as we both acted afterward as if nothing had happened. That was the first time I tasted that sensation.</p>
+
+      <p>It was a feeling that made you want to throw up. I admit much of it sprang from envy—an emotion that had doubtless been growing silently all along as adults compared us, though we both tacitly avoided acknowledging it. Still, if forced to kneel and confess the truth of my heart, I would not lie and claim it didn’t exist. Quite the opposite: the first time I tried to refuse that feeling, my stomach churned until I retched sour bile.</p>
+
+      <p>"I’ve felt that way too," I said.</p>
+
+      <p>"Have you?" Something in his tone loosened slightly. I muttered an indistinct reply, and he gave a quiet murmur in return. Neither of us pursued the thread.</p>
+
+      <p>A server brought out a soup he had added to the order: winter melon and pork ribs, the broth clear beneath a thin scatter of oil droplets. Taking the ladle, he served my bowl first, then his own. His wrist moved lightly, the ladle gliding down the inside wall of the bowl without spilling a drop. The gesture reminded me of him writing in elementary school—nib gliding across paper, unhurried, pausing slightly at the close of every stroke. He had always done things like that: measured, rhythmic, never staining the tablecloth. Even his brush calligraphy had outshone mine. During a wave of "traditional culture preservation," while the rest of us hunched over inkstones copying model sheets, he was the only student to execute an entire scroll freehand with suspended wrist; rumor had it his father had traveled all the way to the foot of Mount Huangshan to commission a master seal-carver for his entry.</p>
+
+      <p>I looked down into my bowl. The winter melon was cut into uniform cubes, the ribs simmered tender, a few goji berries floating on the surface like scattered red islands. I lifted a spoonful to my mouth: balanced salt, exact warmth. Just like him—seasoned with precision, no joint in his life ever allowed to overcook.</p>
+
+      <p>We each finished our soup. Setting down his bowl, the sheen at the corners of his mouth had vanished, replaced by a dry, taut texture; his lips looked thinner than before, as if chafed repeatedly. His right hand rested on the table edge, little finger still curled, while his ring finger trembled almost imperceptibly—a tremor so fine you would miss it unless you stared, like a heart just coming down from violent exertion.</p>
+
+      <p>"Do you still remember that night during military camp?" he asked abruptly, breaking into a subject unrelated to anything before. Startled, I paused with my spoon midair.</p>
+
+      <p>"We were lying on that wooden bunk, and you—" He broke off and suddenly laughed, a fuller laugh than any before, his mouth corners finally breaking free of the flesh around them to reveal the edge of his upper teeth.</p>
+
+      <p>I could not recall what I had actually done. At that makeshift summer boot camp, two boys shared a single bunk; I had won the spot beside him by playing rock-paper-scissors against his circle of friends. To me back then, being chosen had felt like pure joy. And he remembered.</p>
+
+      <p>"I don’t remember," I said—which felt like the truth. Then immediately: "Wait—now I do." That was my second truth. He nodded, satisfied, neither pressing further nor attempting to reconstruct the night in full.</p>
+
+      <p>Turning his attention back to the table, he picked up his chopsticks. Somehow, while I wasn’t paying attention, he had finished the entire bowl of braised pork I had turned down, along with a second bowl of rice. Now he picked up a flake of steamed fish—so tender it nearly fell apart between his chopsticks—and chewed it slowly. I watched his jaw move, deliberate as if stalling something inevitable. Swallowing, he took a large gulp of water, his Adam’s apple bobbing twice, and set the glass down.</p>
+
+      <p>"Hold on—let me grab some napkins."</p>
+
+      <p>He was already standing. "There’s a box right here," I said, but as if deaf, he walked straight toward the corridor. This time his stride was brisker, his shoulder no longer dipping, driven by some inner urgency. His back rounded the corner and vanished behind the restroom door.</p>
+
+      <p>I lowered my eyes. More than half of my winter melon soup remained, a thin skin of oil beginning to film across its surface. I stirred it with my spoon; the film broke, revealing clear broth beneath. My fingers froze on the handle. Suddenly I remembered that wiped sheen at his mouth corners, the fine tremor in his ring finger, the brief hesitation in his voice, the rise and fall of his throat as he poured tea.</p>
+
+      <p>I stood up.</p>
+
+      <p>I walked down the corridor. At the end stood two doors, one marked for men, the other for women. I pushed open the left door. Its hinges let out a long, low groan like something pressed down too long finally finding release.</p>
+
+      <p>The heat lamps were on, four bulbs baking the tiled room in a sickly orange glow. A thin film of water covered the floor, squeaking faintly beneath my soles. The air smelled of disinfectant mingled with an acrid, sour odor—toilet cleaner reaching up my nostrils like an icy hand while my own throat felt choked with filth.</p>
+
+      <p>He was in the innermost stall. The door stood ajar by two fingers’ width, orange light slicing through the gap like a bright blade across his shadow on the floor. I heard a sound—not the violent, choking roar of sudden illness, but a tightly controlled, almost ritualized dry heave, like an instrument being tuned: first a low guttural note, then a suppressed belch rising from deep in the chest, followed by rapid, shallow panting. It lasted about ten seconds, then stopped. Then came the sound of flushing water.</p>
+
+      <p>I stood motionless. He hadn’t noticed me. Stretched long by the orange lamps, my shadow crossed the wet tiles all the way to his stall door. My fingers rested on the doorframe, the cold metal drawing warmth inch by inch from my palm. In that long silence I wrestled with whether to push the door open or turn and leave.</p>
+
+      <p>Then the door opened.</p>
+
+      <p>He stepped out with his head lowered, blotting the corner of his mouth with a tissue stained pale yellow. Looking up, he saw me.</p>
+
+      <p>His hand froze. The tissue remained pressed to his lips; his eyes widened beneath the orange glare. In that gaze was no shame, no anger, not even surprise—only a long, exhausted recognition.</p>
+
+      <p>We stood two meters apart, locking eyes. The amber light mottled his face into unfamiliar planes; his lips were redder still, an unwiped bead of moisture gleaming on his chin with a mother-of-pearl luster. The rims of his eyes burned an unnatural red as though scorched, tears spilling down his cheeks.</p>
+
+      <p>He said nothing. Slowly lowering the tissue, he crumpled it into a ball and tossed it into the bin beside him. Then he asked, "Do you need to use it?" His voice was hoarse, like iron corroded by acid. I stood watching his eyes; under the orange bulbs, that blend of umber and amber darkened like stagnant water reflecting firelight.</p>
+
+      <p>I shook my head.</p>
+
+      <p>Turning around, I pushed open the door and walked back into the corridor without looking over my shoulder. My footsteps fell softly, swallowed by the runner carpet, yet I could feel him standing motionless behind me beneath the orange heat lamps—standing there with his tissue, his stomach acid, and his <em>Do you need to use it?</em>, transformed into someone I could no longer pretend not to see.</p>
+
+      <p>At the end of the hall, I returned to my seat. My winter melon soup had gone completely cold. Lifting a spoonful to my mouth, I tasted the salt without the warmth. As I swallowed, an unfamiliar churning stirred deep in my stomach, as if something awakened by that cold broth were beginning to climb my esophagus.</p>
+
+      <p>I set the spoon down. He returned, sat across from me, glanced at my nearly untouched bowl without asking a word, and drained his cold chrysanthemum tea. A faint lip print remained on the rim, matching the curve of his mouth. Setting the cup down, he turned toward the window; the condensation had thickened until nothing outside was visible at all.</p>
+
+      <p>"You saw, didn’t you?" he said softly, as if speaking to himself.</p>
+
+      <p>I nodded, unsure whether he saw. He never turned back, continuing to gaze at the blank white fog on the glass as though waiting for it to clear and reveal the street beyond. Yet it was the twelfth lunar month, snowing outside, inside a dining room with the heat cranked to maximum.</p>
+
+      <p>I sat beside him waiting for whatever came next. After a moment he turned back, picked up his chopsticks, and said, "Everything’s gone cold. Let’s have them reheat it." "Okay," I said. Raising a hand, he called out, "Waiter."</p>
+
+      <p>The server carried the dishes back to the kitchen, leaving dark circular grease stains across the tablecloth like tide marks on wet sand. Sitting opposite me, he stared down at his own hand—fixing his gaze on his index finger for so long I thought he was about to speak. Instead he merely studied it like a collector examining an artifact whose authenticity he could not quite verify.</p>
+
+      <p>Taking a sip from my refilled cup of chrysanthemum tea, I noticed my tongue doing something odd—gliding slowly along the arch of my palate as if identifying an old contour. Then I remembered: I used to press my tongue against my palate like that as a child, not from habit, but imitation. Whenever he pronounced the word <em>you</em>, his tongue tapped cleanly against the roof of his mouth and sprang down, making the syllable ring clear. When our teacher had him lead the class in reading aloud, everyone followed his cadence. Sitting in the third row by the window, I secretly mimicked his mouth shape, pressing my tongue up and dropping it down like a small animal testing the bars of a cage.</p>
+
+      <p>Back then, I wanted to become someone like him. Saying that now carries little weight, yet by the measure of those days, it was the first thought that rose in my head every morning. I wanted to be like him: to stand calmly when called upon, textbook open to the exact page, voice ringing clear; to open returned exercise books and find a bright red <em>Excellent</em> inscribed in strokes firmer than any letter of my own name; to stand at the front of the line during morning exercises, swinging my arms to the exact beat of the broadcast music because the teacher always said bold, open movement was the least awkward. I cannot remember when I first realized I couldn’t do it. Perhaps after a math exam he handed in twenty minutes early while I stared at the final word problem until the bell rang, my scratch paper covered in crossed-out equations like the retreat map of a minor battle. Or after a composition class where his essay was pinned to the back wall as a model while mine came back circled in red for three grammatical faults and annotated <em>affected and contrived</em>. During recess I walked to the back wall to read his paper: every character neat as movable type, every punctuation mark placed precisely in the lower-right corner of its grid square, even the commas bearing crisp calligraphic tails. Returning to my desk, I closed my notebook and stuffed it to the bottom of my bag. Sunlight blazed across the wooden desktop that afternoon, lighting up grain lines like dry riverbeds.</p>
+
+      <p>In fourth grade, our homeroom teacher assigned us as deskmates. "Sit next to him," she told me aloud, "and watch how he studies." Every pair of eyes in the room pricked me like needles; lowering my head, I caught his profile out of the corner of my eye—looking neither at me nor at the teacher, simply shifting his pencil case from left to right to clear half the desk, crisp and automatic as executing a line of code. Carrying my schoolbag over, I caught a faint scent of laundry detergent rising from his clothes, clean almost to the point of unreality.</p>
+
+      <p>From then on we shared a desk. During lectures he angled his notebook slightly toward me so I could follow his steps; when passing out graded work, he brought mine back with his and set it on my corner; when I napped on my arms between classes, he tapped my sleeve lightly with his pencil to warn that the teacher was coming. He never looked at me while doing these things, treating them as routine duties requiring no thanks. At the time I mistook it for friendship—even believed we had become friends. Looking back now, it resembled obligation: a top student extending proper kindness to a poor one, like a wealthy man ladling porridge to the indigent or a healthy person offering condolences to the sick. His kindness was genuine, yet its root was not intimacy. Naturally, I did not understand that then. Then, I was merely grateful.</p>
+
+      <p>At military camp that year, I came closer to him than ever before—close enough to feel the rhythm of his ribs rising and falling when we stood side by side, or when his jacket lay beside my pillow at night, his detergent scent mingling with body heat in my nostrils. His heartbeat was slower and steadier than I expected, each pulse striking like a mallet against a drumhead with uniform force and exact intervals.</p>
+
+      <p>One night I couldn’t help saying, "Your heart beats so slow." "You’re listening to your own," he said. "No, I’m not." "How do you know?" I thought for a second. "Because mine’s faster than yours." "And how do you know mine’s slower?" Stumped, I pressed my ear closer against his chest. Through skin, ribs, and thin cotton undershirt came that steady, unbroken pulse. "Yours is steadier than mine," I said. "That’s true," he answered.</p>
+
+      <p>Rolling onto his back to face the ceiling, he said, "My mom says I’m too softhearted—that I’ll end up paying for it later." Not knowing how to respond, I kept my ear pressed to his chest. After a moment he asked, "What do you want to be when you grow up?" "I don’t know." He fell silent briefly. "I want to be a scientist. Or a pianist." His voice sounded much lighter in the dark than by day. "You will," I told him. Turning his head toward me—though I could not make out his features in the dark, I sensed him smiling—he said, "You’re right. I will."</p>
+
+      <p>He never became a scientist. Nor did he become a pianist. He stayed in our hometown, working in a municipal office whose name I cannot remember, as earnest as he had described: his mother stewing soup every morning, his father mailing cured meats from the south, his body swelling, slackening, and deforming year by year like an over-irrigated crop. The sole prophecy fulfilled in his life was that he was indeed too softhearted.</p>
+
+      <p>Returning to school after camp, we remained deskmates, yet after that night a thin membrane hung between us—transparent enough not to block our view or stop us from sharing notes, yet present like humidity in the air, ready to condense into rain at any moment. Neither of us ever mentioned that night again, tacitly sealing it away like a fragile keepsake tucked into the back of a drawer. I had no idea then that this unspoken pact would deepen two years later into an even more absolute silence.</p>
+
+      <p>By the second semester of sixth grade, he was already reading junior-high textbooks, penciling equations in the margins of a blue-covered <em>Junior Math Olympiad</em> workbook during recess. Watching his pencil move across symbols I could not read, I knew he was drifting steadily farther away—a slow, irreversible divergence, like a river naturally shifting course across a plain, severed by no external dam, simply choosing the lower path. One day I asked which middle school he would attend, and he named the best one in the city in the exact gentle, polite tone he used when explaining math problems, careful to leave no trace of condescension. Yet for the first time, I heard what lay beneath his words.</p>
+
+      <p>Then came graduation. At the ceremony, standing on the podium to speak for the graduating class in a crisp new white shirt with neatly combed hair, his voice rang across the playground loudspeakers—clear and poised, each syllable skipping like a flat stone across water. Standing mid-formation under a fierce sun that burned the back of my neck, I harbored a spiteful wish that the sun would tan him dark and ugly so he would no longer look so fine. Looking down at my canvas sneakers—washed gray, laces tied in a loose knot—I immediately abandoned the thought, wondering if I had grown too wicked, reminding myself this was the last time we would stand together.</p>
+
+      <p>After the ceremony, returning to the classroom to pack my bag, I found a kraft-paper envelope inside my desk drawer with my name written in pencil. Inside was a postcard showing the campus of his new middle school on the front, and a single line on the back.</p>
+
+      <p>Eight characters, written in his usual tidy hand with a slight pause at each final stroke. Turning the card over three times, I slipped it inside my textbook. From that moment on, the ear I had once pressed to his chest truly heard nothing at all.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">Through six years of middle and high school, I became like a garment folded over and over until one day you notice the fabric beginning to fray. At first the signs were tiny: at lunch, I spent more time picking carrot slices out of my tray onto the lid than actually eating them; then I cut my white rice from a full bowl to half; finally I gave up rice altogether, gnawing a cob of corn or an apple with near-religious devotion, chewing each bite an exact thirty-two times as if fulfilling an ancient counting ritual. My stomach was still docile then—it did not protest, merely shrank quietly like an instrument packed back into its case, falling silent. I believed I was taming it.</p>
+
+      <p>By then I had no one left to measure myself against. Having entered that elite middle school like a launched satellite, he orbited along a trajectory beyond my observation. Occasionally fragments drifted through my mother’s gossip—what rank he held in his grade, which Olympiad medal he had won, where he had traveled as a student delegate—falling into my ears like feathers dropping down a deep well, soundless, yet raising the water level bit by bit. Lying in bed at night, I sometimes thought of him—not out of longing, simply wondering what he was doing: had he handed in another exam early? Did he still shift his pencil case from left to right with that crisp flick? Did he still lift his pinky when drinking water, just as at the piano? There were no answers, nor did I seek any; I simply lay wide-eyed in the dark listening to my own heart, which beat faster than I remembered—or perhaps it had always beaten that fast, only I hadn’t heard clearly that night at camp.</p>
+
+      <p>Gradually my body began shedding substance. First my collarbones surfaced like riverbeds exposed by receding water; then my shoulder blades jutted out like the stubs of wings whenever I bent to pick something up. In the mirror my face narrowed, cheekbones sharpening, jawline pulling taut—like a statue slowly chiseled free of excess stone, a secret pleasure seeping from every subtraction. I grew addicted to that sensation: hunger’s ache traveling through the stomach wall, up the esophagus to the root of the tongue, turning into a tart sweetness like diluted syrup. You hurt, yet you were alive—alive precisely because you were disappearing.</p>
+
+      <p>My mother either failed to notice or chose silence. People of that generation held an almost naive reverence for thinness, equating it with restraint, self-discipline, and freedom from greed. Glancing at the leftovers on my plate, she would only say, <em>Eating so little again?</em> before returning to her own rice. Secretly, I suspected, she breathed a sigh of relief that her son had not turned out gluttonous—a virtue in an era of scarcity. She did not know that virtue and pathology were separated by a single sheet of paper, one I tore clean through today.</p>
+
+      <p>Meanwhile, elsewhere beneath the same sky, his body was being filled in quite another fashion. Later I pieced together his life across those six years: his mother rising at five-thirty every morning to simmer soup, the clay pot bubbling on the stove all morning until its aroma drifted through living room and hallway into his bedroom like a tireless alarm clock; his father, laid off and working down south, mailing home a carton of cured meats every month—sausages, bacon, cured duck legs—their salt-and-wind-preserved fat releasing a thick, viscous scent from the cardboard box like a vow of abundance. His mother sliced the cured meats thin and steamed them atop white rice so the rendered oil coated every grain in gleaming amber. Sitting before that bowl of rice, that bowl of soup, that plate of cured meat, he lifted his chopsticks, set them down, and had them placed back into his hands by his mother: <em>Eat more—you’re still growing. Your dad works so hard away from home just so you can eat well. If you don’t eat, all my work is for nothing.</em></p>
+
+      <p>He had no reason to refuse. For an only son, eating was the most basic fulfillment of a familial contract, natural as paying the utility bill. So he ate—bite after bite of food cooked with love, every mouthful an act of obedience to his mother, an answer to his father’s toil, a guarantee that the household machinery kept turning. He did not know what that food would turn into once inside him. He thought it was turning into bone, muscle, scaffolding to lift a boy taller. He did not know that years later it would become something else—the roll of flesh pushed above his collar, the jawline erased by fat, the involuntary tremor in his ring finger.</p>
+
+      <p>After the college entrance exam, we crossed paths briefly—not quite a meeting, merely brushing past each other in the corridor of the same testing center. He came from one end, I from the other; crowds surged between us, yet I recognized him instantly. His shoulders had broadened since elementary school and his face had rounded, though nowhere near its later bulk. Wearing a pale blue short-sleeved shirt buttoned to the top with a shadow of collarbone showing at the throat, his gaze swept the crowd and rested on my face for perhaps half a second. I was certain he saw me—yet the pause was too brief for either of us to react. Like two currents meeting momentarily, we were swept apart in opposite directions before we could even name each other.</p>
+
+      <p>For university I moved to another city, choosing a campus thirteen hundred kilometers from home—a figure I had measured carefully on a map, hoping to erase my hometown from my person like wiping out a miscalculated equation. I failed. Within my first week I discovered I could relocate my body, yet my stomach remained behind. Bewildered in unfamiliar dining halls before dishes whose names I did not know, it curled up like a wary animal and refused to eat. Naturally, I kept losing weight. Through my first three years of college, my weight declined along a smooth downward curve—half a kilogram a month, steady as a programmed script. By autumn of junior year, stepping onto the dorm scale, the needle stopped at a number I had never seen. Looking down at my wrists, I saw knuckles rising like a chain of small hills beneath skin so thin and translucent that pale blue veins pulsed visibly underneath.</p>
+
+      <p>That was my golden age—or so I thought, knowing even then how wrong it sounded. Those were the three years my body felt lightest, sharpest in outline, thinnest in presence, like a vessel slowly evacuated of air while the shell stayed intact. Sometimes during lectures my mind wandered as I stared at the inside of my forearm, those pale blue veins branching like a river delta in the afternoon light—intricate, quiet, unrippled. <em>This is the last thing left under my control</em>, I thought. <em>I cannot swallow this world, yet at least I can decide not to eat.</em></p>
+
+      <p>After graduation I entered my current office job: nine-to-five, subway commutes, weekly department banquets. At those dinners I was forced to master basic adult survival skills—lifting a piece of fatty pork without letting it slip from my chopsticks, declining a toast of white liquor with a plausible excuse, wearing an expression of earnest effort whenever someone urged, <em>Eat more!</em> I learned well; my facial management grew seamless, performing the pantomime of eating on behalf of my real self. Yet my weight kept drifting downward—slower now, like a coasting car nearing a halt, though never quite stopping.</p>
+
+      <p>Occasionally my mother called: <em>Have you eaten?</em> "Yes." <em>What did you have?</em> I invented two dish names at random. <em>Good, eat properly.</em> Then a long silence. I never knew what she was doing on the other end—knitting or watching television—yet I could feel her fingers tightening slightly around the receiver. Perhaps she wanted to ask something, yet she never did. On the phone we never spoke of anything that truly mattered, only what we had eaten, the weather, whether work was busy—words serving as harmless filler to plug the silence, safe and easily circulated.</p>
+
+      <p>Meanwhile, back in our hometown, caught between his mother’s clay pot and his father’s cured meats, he was expanding irreversibly. It did not happen overnight: first shirt collars grew tighter than the year before, then trouser waistbands had to be let out an inch, then belt buckles moved to the final notch, until one day he pulled his college wool overcoat from the back of the closet and found the shoulders straining across his arms like armor bursting at the seams. His mother smiled and said, <em>A little plumpness brings good fortune.</em> He believed her—or had to believe her. When every inch of your body’s transformation is greeted with someone’s smile, how can you bear to call it wrong?</p>
+
+      <p>Yet the body is more honest than the mind. Every night, in solitary hours, it sent up signals—bloating, acid reflux, a burning esophagus, waking in the dead of night to a sour belch rising into his mouth like something rotting quietly inside. I pictured him sitting upright in the dark for a while, walking to the kitchen for a glass of water, and returning to bed—only to finish every bite of breakfast his mother set before him the next morning. He could not refuse. Refusal was unfilial; refusal was ingratitude; refusal was treason by an only son against the entire family architecture. So he swallowed it all down, faithful and helpless as a court chronicler recording an emperor’s daily meals.</p>
+
+      <p>Across that decade, he and I were undone in opposite ways by the very same thing. I chose not to eat; he chose to finish everything. Walking to opposite extremes of nourishment, we arrived at the identical posture: two adult shells incapable of normal eating, at war with their own flesh, saying <em>no</em> to the world every day through the medium of food. My thinness and his bulk were two faces of the same coin, both of us slowly flattened beneath its weight until neither could recognize the other’s original form.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">Now, sitting again at Golden Jade Hall, I watched him return to the table—his shirt collar more rumpled than before, the redness gone from his mouth corners, his lips dry and slightly chapped. Sitting down as if nothing had happened, he reached toward the reheated sea bass, pried loose a white flake from the belly, dipped it in soy sauce, and placed it in his mouth. His jaw worked slowly, every bite undergoing a delicate negotiation—chew, grind, swallow—like labor requiring immense patience.</p>
+
+      <p>He knew I was watching him, yet he did not look up, simply continuing to work that flake of fish across gums seared by stomach acid until it was ground fine and swallowed. His Adam’s apple bobbed once. Then he said, "The fish is good. Try some."</p>
+
+      <p>He nudged the platter toward me with the exact casual fluency with which he had pushed his math notebook across our shared desk thirty years ago—sharing something he excelled at as if fulfilling a quiet duty. Picking up my chopsticks, I took a small piece. The flesh was fresh and firm, the soy sauce balanced, yet as I swallowed, my stomach gave a faint protest like a startled animal rolling over in its sleep. I took a sip of chrysanthemum tea to press the churning down.</p>
+
+      <p>Just then he looked up, met my eyes, and said, "You eat so fast." "So do you," I replied.</p>
+
+      <p>He smiled—a smile that never reached his eyes, though as his chin lifted slightly, an old curve showed briefly beneath the padding of his jaw, giving me a glimpse of the twelve-year-old boy. Then he said, "Eat a little more." His voice was so soft it sounded less like advice than a plea. Picking up my chopsticks, I took another piece of fish.</p>
+
+      <p>Between us we finished the platter—though in truth he finished it, clearing everything in front of him slowly and patiently like geological sediment settling, while I took only three or four bites. When he set down his chopsticks, nothing remained on the dish save an intact spine, every gap between the ribs scraped clean as a dismantled skeletal specimen. Glancing at the fishbone, he pushed the plate toward the corner of the table without commenting on either his appetite or mine.</p>
+
+      <p>When the waiter came to clear the table, he stood up briskly to help, stacking empty plates with the practiced ease of someone who routinely takes drinks for others at business banquets. Watching his fingers hand over the fish platter, I saw pale white calluses along the pads of his index and middle fingers—permanent indentations left by repeated friction. Those were the marks of fingers thrust down a throat: two fingers pressed together, sliding along the tongue until the pads pressed against the soft palate at the back of the pharynx. Doing it once leaves no mark. A hundred times might. Ten years leaves a permanent record—an archive on his flesh far more reliable than any gastroscopy report, quieter than any number on a bathroom scale.</p>
+
+      <p>Sitting back down, he drained the rest of his cold chrysanthemum tea, the withered petals swirling up and settling again as he set the cup down. "Does your family know you came by today?" he asked. "Yes." "How’s your mom’s health?" "Pretty good." "That’s good." Our conversation drooped like a stretched-out rubber band losing its elasticity. In the ensuing silence, I heard my own breathing—shallower than usual, yet all the clearer for it, like hearing your own footsteps after walking too long in the dark.</p>
+
+      <p>Unbidden, a memory floated up like an air bubble rising from deep water: a fourth-grade language class on the proverb of reading by firelight. While I copied notes, he had sketched a tiny firefly in pencil in the margin of my textbook—awkwardly drawn, its tail too thick, looking more like a sprouted soybean—and written beside it in tiny script: <em>You are glowing.</em> Looking up, I saw him copying diligently from the blackboard without glancing my way. I stared at the firefly for a long time before closing the book over it.</p>
+
+      <p>Every time I opened to that page afterward, I saw that clumsy firefly—until, stared at long enough, the words shifted meaning in my head: not <em>You are glowing</em>, but <em>You ought to glow</em>. A description had turned into a demand. I doubted he knew his pencil had quietly inverted a phrase; he had merely scribbled a casual kindness, like all his other effortless kindnesses. Yet once those words entered my ears, they became mine, fermenting and swelling inside me into a weight I could never shake off. Many times I wondered whether my next twenty years would have unfolded differently had he never drawn that firefly or written those three words. Yet I already knew the answer: the fault lay neither in the pencil nor in him, but in the fact that I was someone who translated every kindness into irony.</p>
+
+      <p>Looking down at my cold winter melon soup, I realized my index finger was tracing slow circles along the porcelain rim—an old childhood habit whenever I didn’t know where to put my hands.</p>
+
+      <p>"Want to take a walk?" he asked.</p>
+
+      <p>"Sure," I said, setting down my spoon. He insisted on paying the bill before I could stop him; pulling bills from his wallet with steady fingers, he inadvertently revealed the corner of a faded yellow photograph tucked inside—perhaps his wife, though I suspected it was a younger photo of himself. Pocketing the wallet, he stood up, tugged down the hem of his slumped charcoal sweater, straightened his collar, and said, "Let’s go."</p>
+
+      <p>Stepping out of Golden Jade Hall, the first-month wind slapped our faces like a basin of cold water. I hunched my neck; he did not, standing on the threshold to draw a deep breath like a diver surfacing for air. Streetlamps washed the asphalt in warm yellow; pedestrians were sparse, and down the block a few children bundled in down jackets waved sparklers that scattered gold dust across the dark.</p>
+
+      <p>"This place used to be so lively," he said, looking at where the People’s Theater had stood. Now only part of its foundation remained buried beneath Golden Jade Hall’s tiles. Doubtless he was picturing the same summer afternoon—lining up outside the theater before our choral contest, him standing ahead of me in a crisp white shirt damp with sweat at the nape, turning around in the bright sun with long eyelashes glinting to ask if I was hot. <em>No</em>, I had said, though I was nearly melting, because the light on his face made me forget the heat.</p>
+
+      <p>We walked side by side along Changlong Street, he on the outside, I closer to the wall. A gust from an alley swept up fine grit; raising a hand to shield his eyes, he caught the streetlight on that pale callus between index and middle finger—like the crease of a sheet of paper folded too many times. For a moment I wanted to ask when he had started, though I already knew: after one bowl of chicken soup too many he couldn’t refuse, inside a late-night bathroom, the moment he realized what he swallowed would never turn into what he wanted.</p>
+
+      <p>Instead I tucked my hands into my pockets and kept walking. Neither of us spoke—two people lost at the same time yet unwilling to ask directions, pacing evenly down a familiar street long unwalked. Streetlamps stretched our shadows into two parallel black lines, one long and thin, one broad and short; his cadence was slightly slower, my stride slightly shorter, yet our overall speed matched like two systems tuned through silent calibration.</p>
+
+      <p>At a fork at the end of Changlong Street, he stopped. "I remember this corner," he said, his voice trembling slightly in the night wind. "Our bus parked right here for the fifth-grade spring field trip."</p>
+
+      <p>The intersection had changed beyond recognition—chain pharmacies and bubble-tea shops standing where an empty lot had been—save for a gray concrete utility pole bearing a rusted iron sign reading <em>Changlong Street</em>. "Remember?" he said. "It rained that day, and you forgot your umbrella."</p>
+
+      <p>I had no memory of rain or a forgotten umbrella—perhaps he had invented it just to make me feel guilty. I remembered only sitting beside him in the back row of the bus afterward as he traced a rabbit with his finger on the fogged window, its ears drawn so long it looked like a mutant hare, making us both laugh while raindrops slowly washed the drawing into a blur. That was the first time I felt rain was good: unlike the sun, which hurried to dry everyone out and demand crisp, faultless propriety, rain soaked your clothes and washed clean whatever had been drawn on the glass so everything could begin again.</p>
+
+      <p>"How do you still remember that?" I asked.</p>
+
+      <p>He was quiet for a moment. "I don’t know," he said, hunching his collar against the wind. "I remember a lot of things. Maybe too many."</p>
+
+      <p>The words turned like a key in a lock. Turning the corner onto a narrower lane crisscrossed by plane-tree shadows like flattened iron wire, he suddenly drew his hand from his pocket and opened and closed his fingers in the empty air as if grasping something invisible—an unconscious gesture, his little finger still holding that faint, lifted angle. "Sometimes I think," he said, "the best thing I ever did in my life was saying that to you in the middle of the night at fifth-grade camp." He paused. "Asking you, <em>What do you want to be when you grow up?</em>"</p>
+
+      <p>I stopped. He stopped too and turned to face me, streetlights rimming his silhouette in soft gold while his face stayed in shadow, only his eyes glinting like dark pebbles. He waited—long enough that I expected him to say <em>Never mind if you don’t remember</em>, yet he stood still as a wind-beaten tree finally catching a quiet breeze.</p>
+
+      <p>"I don’t remember," I said.</p>
+
+      <p>The four words slipped out light as a forbidden secret. His eyelid twitched slightly as if struck cleanly, and then he smiled—not the constrained smile from the restaurant, but an unguarded, complete smile that stretched wide across his face, crinkling the corners of his eyes with genuine laughter lines. Smiling, he revealed his teeth—still intact, straight, uncorroded by acid, pristine as an untuned piano. Walking on together, our lengthened shadows nearly overlapped, like two travelers walking backward through a tunnel to retrieve their twelve-year-old selves at the far end.</p>
+
+      <p>Ahead, the street widened beside a bus shelter lit by a huge billboard advertising a new bookstore—a towering monument engraved with illegible script at its center. "Look," he pointed. "They’re opening a Pushkin Bookstore downtown after New Year."</p>
+
+      <p>In the mingled moonlight and streetlamp glow, a poet’s profile stood beside the monument gazing into the distance—the posture of someone whose verdict history had already sealed. Standing beside me, he looked up too, night wind ruffling our hair while our shadows merged into a single black shape on the pavement.</p>
+
+      <p>After a long pause he said, "Almost nine. I should head back—my family’s waiting." "Okay," I said. "Let’s get together again next time."</p>
+
+      <p>Lingering a few seconds longer before the poster, he turned and held out his hand. Startled, I reached out too. His hand was thicker and warmer than mine, palm rough and resilient as life-worn leather, his lifted little finger brushing lightly between my fingers before he let go and walked back the way we had come, his charcoal sweater shrinking step by step into the night without looking back.</p>
+
+      <p>I stood by the bus stop watching until he vanished, the poet on the billboard still staring toward the horizon. Dry winter wind stung my nostrils. Looking down at my palm, I felt his lingering warmth fading slowly like a heated coin cooling in the dark before I pocketed my hand and turned the opposite way toward my hotel.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">By the time I reached the hotel, it was nearly ten. Alone in the elevator under harsh white fluorescent light, my shadow stretched thin and warped across the brushed stainless-steel walls as the cab gave a faint mechanical whimper on its ascent to the fourth floor. Down a quiet hallway lined with dark red carpet and closed doors, I unlocked my room and stepped inside.</p>
+
+      <p>The heater had kicked on automatically, filling the air with the dry scent of warmed dust. Leaving the overhead lights off, I switched on a dim entryway sconce, hung my coat over a chair, and sat down—only to realize my hands were trembling like plucked strings still vibrating toward stillness. Placing both hands side by side on my knees, I watched them rest there temporarily.</p>
+
+      <p>Deep in my stomach stirred a faint scratching, like an animal locked in a dark cellar clawing at the door. Walking over to plug in the electric kettle, I felt the scratching turn into pounding, then a rising surge like groundwater swelling inside a well beyond all containment. Setting the kettle down, I walked into the bathroom.</p>
+
+      <p>The sound-activated light flickered on as I entered, then clicked off in my silence. Standing in the dark with my palms pressed against the cold marble vanity, I bent forward—my body making a decision more direct, urgent, and non-negotiable than my will.</p>
+
+      <p>Kneeling before the toilet, cold tile seeping through my trousers, I hesitated for a heartbeat before bringing my right index and middle fingers together and sliding them into my mouth. Against the wet heat of my tongue, my trembling fingers pressed against my soft palate. Instantly my throat contracted in an instinctive gag reflex trying to push my fingers out, yet I did not pull back. I pressed down.</p>
+
+      <p>Everything rose faster than I expected, like a door burst open from within—warm, sour, carrying the mingled remnants of dinner: the faint bitterness of chrysanthemum tea, the savory salt of winter melon broth, the sweetness of soy-glazed fish—pouring out of my throat into the water with a dull splash. For one instant I felt a violent, unprecedented relief, as if hands gripping my throat for years had suddenly let go, followed immediately by wave after wave of dry contractions, my stomach running an over-trained script even after its contents were gone. For half a minute it continued before subsiding.</p>
+
+      <p>Kneeling there gasping, my mouth filled with that familiar acrid aftertaste—the exact odor that had met me at the stall door in Golden Jade Hall—I slid backward onto the cold floor tiles and leaned my head against the white porcelain bathtub. The heater hummed steadily in the next room. After a moment I stood up, turned on the cold tap, splashed water over my face until my fingers went numb, and looked into the mirror.</p>
+
+      <p>The face staring back was pale, lips redder than usual as if chafed, eyes wet—not from tears, simply water and reflex—cheekbones jutting like weathered hills from hollow cheeks. Slightly parted lips, reddened eyes, a trace of water at the corner of the mouth: we looked identical now. Since the moment he had opened that stall door and seen me, some oracle had returned us to that narrow double bunk at summer camp—and standing before the mirror, I saw that I had become his accomplice, or he mine.</p>
+
+      <p>Rinsing my mouth three times with cold water until the sourness faded to a faint bitterness at the root of my tongue, I wiped my mouth with the back of my hand and walked back into the bedroom to sit on the edge of the soft mattress. The room was quiet enough that I could hear my own shallow breathing. My hands had stopped shaking; my stomach lay completely still like an exhausted animal curled deep inside my abdomen. On the knuckle of my right index finger showed a faint red tooth mark, light as chalk on a blackboard.</p>
+
+      <p>Outside, distant traffic hummed steadily; through a gap beside the curtains, a thin sliver of streetlamp light trembled across the dark carpet like a slender living thread. Checking my phone—no messages—I placed it face down on the nightstand, switched off the sconce, and lay back beneath the down duvet. Before closing my eyes, I pictured him back home, perhaps forced by his mother to finish one more bowl of ginseng soup before closing his bedroom door, unaware that tonight I had done what he had done—just as I had never wished to discover his secret or fall into his place. As my eyelids grew heavy, a fleeting image surfaced in the dark: two narrow bunks side by side, one boy pressing his ear against another boy’s chest—dissolving like water as I drifted into sleep.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">In truth, all of that was my imagination—I have lied to you all. Lying awake in the dark for hours with the heater’s low hum threading the room, the night, and all thirty-seven years of myself onto a single wire, my eyelids stayed parted by a hairline crack through which I watched a faint crack branching across the dim ceiling like a dry riverbed.</p>
+
+      <p>Then I realized I was no longer in the room. The bed beneath me floated silently upward like an unmoored boat; walls receded and vanished into starless dark, leaving me weightless inside what felt like a vast living organ. Looking down, I saw my body had turned transparent as thin glass. Inside, my stomach rotated slowly like a planet covered in deep folds—and wedged into those creases lay fossils of every shape: Chinese characters, numbers, commands, dates, fragments of spoken voice stacked stratum upon stratum. On the topmost layer lay tonight’s chrysanthemum tea, winter melon soup, and soy-glazed fish; deeper down lay my mother’s voice messages, lowered tones at office banquets, a glaring score on an annual evaluation sheet, eight characters penciled on the back of a postcard; deeper still lay sedimentary rock compressed across ages, recording every undigested moment.</p>
+
+      <p>Touching the warm, softly pulsing surface of my stomach, my fingertips sank into the folds where relics sat undisturbed—nothing ever truly lost or discarded, merely buried beneath newer layers. Down in the darkest cavern at the bottom lay older shapes blurred at the edges like over-washed photographs: the clumsy pencil firefly in an elementary textbook, a white-shirted back speaking from a podium. As my fingertip neared the firefly, it scattered into faintly glowing particles that reassembled into a figure speaking softly from behind several walls. My tongue lay heavy as stone; I could not answer. Before my eyes his smile deepened, his face rounding and darkening from luminous boy to middle-aged man under orange heat lamps, saying: <em>You eat so fast.</em></p>
+
+      <p>The words turned like a key. Deep inside my stomach a heavy door swung open with the roar of collapsing masonry, and out surged a pent-up river of luminous particles—thousands of firefly-like motes rising up my esophagus and streaming from my open lips into the dark like released moths. Watching them drift upward into a dispersing nebula, I recognized shapes among them: the fourth-grade essay hidden at the bottom of my schoolbag; the untouched cake from my twentieth birthday; countless dinners I had told my mother I’d eaten while eating nothing at all; every swallowed remark, expectation, and judgment rising weightless until my stomach’s folds were left dotted with small empty pits like sockets after teeth are pulled—soon to be filled again by new days and new food, yet empty for now, which was enough.</p>
+
+      <p>Gradually weight returned to my arms, my fingertips brushed the down duvet, and I sank back onto the mattress beneath the cracked ceiling. Dawn light was turning pale gray along the carpet edge. Then I remembered something my mother had told me years ago: <em>Rhythm is the slicing of time—cutting bitter days into beats and setting words inside them so each beat holds something to withstand the pain.</em> At the time I thought she was speaking of music; now I understood she was speaking of how human beings handle what cannot be swallowed—cutting time into measures and wrapping each undigested shard in a sound, a word, a rhythm so it no longer gouges you from within.</p>
+
+      <p>From my comical misreading of the Roman <em>vomitorium</em>, to the first poem ever composed, to the first person kneeling before a toilet in the dead of night, we have all been doing the same thing: returning what we swallowed but could not digest. Vomiting is merely the crudest, most direct method; slower, quieter ways exist—writing a poem, pressing an ear to another boy’s chest at twelve, or dredging that scene up from the bottom of the stomach twenty years later in the dark.</p>
+
+      <p>And I thought of him. His method was the reverse of mine: swallowing fast and much, yet returning everything immediately like a practiced sommelier spitting wine into a silver bucket, leaving only an acid-scoured lining—while his body bypassed his will and stored everything he refused to keep in the folds of his neck, his slumped shoulders, the fine tremor of his ring finger. Both of us were failed digesters: he failed by purging too much, I by purging too little, standing at opposite poles of the same malady until we recognized each other across the wet tiles of a hometown restaurant at thirty-seven.</p>
+
+      <p>Turning toward the window as early birds tested two or three brief notes outside, I swallowed the final darkness before dawn, knowing at last where it would be stored.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">He saw me off at the station, waving goodbye like any plain, unsentimental man. Once aboard the coach, dizziness washed over me, and after the third tunnel, things began appearing in the air ahead—first lines of dark gold script, softened at the edges like weathered Roman inscriptions hovering at arm’s length like translucent pages from a book Pushkin himself had never read, headed by an ornamental rule:</p>
+
+      <div class="manuscript-note">
+        <p><em>De Vomitu et Remasticatio in Civitate Romana</em> — <em>On Vomiting and Rumination in the Roman Republic</em>, attributed to G. Plinius Secundus Junior.</p>
+        <p>At the close of every banquet, Pliny wrote, when lamps had been trimmed for the third round and oil on the marble floor reflected the ceiling frescoes, certain guests slipped quietly into an adjoining corridor leading to a small vaulted chamber known as the <em>Camera Reditus</em>—the Room of Return. Bare of furniture, paved in dark mosaic, pierced high in its walls by narrow vents that kept the air ten degrees cooler than the hall, the chamber held a bronze basin at the threshold and a low pedestal in the center bearing a shallow silver dish and a calfskin ledger. Dipping their hands in the basin, guests knelt before the dish, thrust three fingers down their throats to return all their stomachs held, and—most crucially—recorded in the ledger the exact sequence and names of every dish consumed that night, together with the approximate duration each had lingered upon the tongue. This record was called the <em>Vomitorium Scriptum</em>.</p>
+        <p>Its purpose, Pliny explained, was not merely to empty the belly, but to compile a complete, traceable registry of everything admitted through the mouth—for Roman patricians believed that anything absorbed unrecorded settled within the body as an invisible, indelible residue that eventually produced <em>oblivio ventris</em>, or "oblivion of the belly," a malady in which the sufferer forgot what he had taken in, could no longer distinguish what was digested from what remained lodged within, and finally lost all sense of the boundary between self and world. Yet a paradox haunted the rite: after thirty purges the scribe still named every dish accurately; by the hundredth, names blurred and orders transposed; by the three-hundredth, tonight’s feast merged with leftovers from three years prior, fictitious dishes gliding from the nib until the written registry overwrote memory itself.</p>
+        <p>For true rumination, Pliny concluded, is never confined to the physical stomach. All words, gazes, other people’s flesh and bone, and shed fragments of the self that remain undissolved between swallowing and utterance require a separate chamber—neither wholly inside the body nor wholly outside, suspended between them like an unmoving pendulum whose every swing lifts one unquiet grain to the root of the tongue, waiting for us to decide whether to swallow it once more or return it for good. Where ancient Romans laid brick and mortar for their Room of Return, moderns build this chamber inside themselves, entrusting its latch to an unseen trigger: sometimes two fingers, sometimes a pen, sometimes the breathing of two people in the dark.</p>
+      </div>
+
+      <p>The dark gold lettering faded like ink evaporating in sunlight. Looking toward the window as fields slid backward beneath a clearing blue sky, I caught a faint reflection on the glass—not mine, but his: a slender, narrow-shouldered silhouette in a white cotton T-shirt lying on his side at the edge of my vision as if sharing the same bunk, eyes half-open, lips slightly parted. Staring closer, I realized it was not him at all, but my own twenty-years-younger self captured on another moving train and superimposed upon the pane. Its fingers curled slightly; looking down, I saw my own right hand curling with the little finger lifted at that exact, gentle angle—a muscle memory preserved like a wind-dried specimen.</p>
+
+      <p>Leaning back and closing my eyes, I felt the coach’s steady vibration resonate through my chest like distant pile-driving—too steady to be my own pulse. Out of the dark came the drill instructor’s sharp whistle, rustling blankets, and beside me on the narrow bunk, his even breathing like a hidden metronome. Raising my hand through the few centimeters of dark air between us, I stopped one centimeter above his chest, feeling the steady vibration of his heart pass through the air into my fingertips—the shortest distance between us, and my longest stay. When a second, longer whistle sounded, I drew my hand back and matched my breathing to his cadence until, after seven or eight beats, two adjacent chests and two parallel pulse systems fell onto the exact same mark in the dark—a synchronization never to be repeated, yet embedded forever in my marrow like an underground spring meant for one drinker alone.</p>
+
+      <p>The bus slowed, engine dropping to a low sigh as buildings, street trees, and traffic lights replaced the fields. Stepping down at the terminal into bright morning sunlight glinting off the asphalt, I walked toward the exit at an unhurried pace. My heart beat on—<em>thump, thump, thump</em>—returning to its slightly faster adult rhythm, while beneath every beat, like a faint red mark on a knuckle that never quite fades, that slower twelve-year-old cadence quietly kept time underneath.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF NOVELLA · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
