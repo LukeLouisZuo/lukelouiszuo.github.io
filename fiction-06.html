@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tremors Along Scott Street — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="essays.html">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 短篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>SHORT FICTION · NO. 06 · 2020–2026</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">CONTEMPORARY FICTION</span>
+      <h1 class="story-title">Tremors Along Scott Street</h1>
+      <div class="story-byline">By Luke Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">"Yuyi."<br>"What is it?"<br>"Don’t go today, all right? Stay home and keep Mom company."</p>
+
+      <p>Throughout my childhood, that exchange played out countless times. Seated in the cramped entryway, trying to wedge my heel into my shoe, I hoped she would place her hand on my shoulder just as she used to, knowing that beneath her warm gaze I would give in. Because the apartment faced west, every morning she pushed open the Venetian blind slats one by one, letting sunlight spill in sliced strips—like leftovers doled out from neighbors’ windowsills and rationed grudgingly around the street corner. Reluctant to go to school myself back then, I tucked that stingy brightness carefully beside the front door, knowing either one could easily set her off—perhaps because I had snapped the fuse when I was even smaller. Somehow the aging furnishings stitched everything together into an uneasy harmony of disrepair, and she stopped holding me to blame.</p>
+
+      <p>Later I wondered whether that had become my excuse for never leaving easily. Mulling it over, I usually lingered by the threshold, shoelaces crossed toward a corner of the shopfront display window gleaming across the street, flecks of reflected light blinking as I crouched and stood. The balls of yarn in her basket and the fullness in her cheeks thinned away together; yet she was always right there.</p>
+
+      <p>This time I did not agree. Pretending to fuss with a sprig of dried mistletoe, I unhooked the keys hanging from the lintel—tied with a thin thread of wool that caught fibers of wind and swayed along the branch shadows like a faint wind chime.</p>
+
+      <p>Far down the block, the street corner shrank into a distant reflection in the shop glass. A text arrived from my mother: <em>Be careful, come home early.</em> Stretching my pocketed hand, I tilted my head back waiting for the screen to go dark before tucking the phone away, letting a chill draft slip inside.</p>
+
+      <p>Last night I had finished the quarterly report. Ever since layoff rumors began spreading through the department, I had rarely slept so soundly. Because it was Sunday, church bells woke me like an oracle. Years ago my father used to take me to Sunday service too, though after their divorce those traditions felt awkward at home; on days like this the air indoors grew heavy with a distinctly East Asian gloom, lingering like the high-altitude flush that refused to fade from my cheeks after walking head-down out of Frank’s Bookstore in winter—as if holidays survived solely to keep up thin appearances before the neighbors. By now, I had stopped flinching at the red safety knots dangling from zippers and drawer pulls.</p>
+
+      <p>The avenue stretched straight from north to south. Across the crosswalk, the pharmacy owner moved slowly across my horizontal field of vision. I half-wanted to wave, unsure whether he still remembered me—recalling the panicked midnight I had run in for post-exposure prophylaxis, how patiently he had explained the dosage and called after me with genuine concern as I left. My legs gave an awkward, uncoordinated hitch in mid-step; faint Sunday bells drifted from behind his retreating back as the street emptied once more, leaving me suddenly eager to call Marianne and the others just to verify that someone in this world still remembered me after the outbreak.</p>
+
+      <p>The pavement had been swept spotless, showing no trace of last night’s snow. Shopfront after shopfront hung closed signs that had never been flipped back since the pandemic began; mannequins behind plate glass still wore pre-season outfits and last year’s jewelry. Having worked remotely since last quarter without stepping outside, I felt almost like a stranger seeing all of this again—grateful I had stayed up to finish my paperwork, leaving a crack in the window for fresh air after showering and sleeping from dawn till noon. I had always felt that bathing and sleeping carried the meaning of beginning life anew—a notion I had rewritten for myself out of Salinger’s books: water washing away invisible clinging strangers, sleep preserving the self in another realm so you might wake whole once more. Still, I felt lucky to inhabit that rare, empty spaciousness, like a small vessel still capable of holding plenty more.</p>
+
+      <p>Just then my phone chimed with an email notification. Tucking the garbage bag I had carried out under my elbow, I leaned against a streetlamp. My supervisor had tersely pointed out a few transposed figures in my spreadsheet, followed by a routine weekend greeting. Selecting all unread bills and deleting them at once, I paused over the most recent message—a digital birthday e-card from Marianne, where a little fawn bounded happily across the stationery with strange sparks glinting from its antlers, practically wishing me an early Merry Christmas. At the bottom sat her newly added digital signature, which she had been showing off everywhere; I had teased her that it looked like a corporate executive’s, recalling how I used to critique her flamboyant, tangled cursive loops. In this new version she seemed to have taken my advice, separating even flowing letters neatly—drawing a small, amused sigh of satisfaction from me.</p>
+
+      <p>Dragging the trash bag onward, I spotted a somewhat familiar figure approaching in the distance while empty cans rattled noisily inside the black plastic behind me—alongside bar receipts I had tossed in, no doubt. Once I had a habit of collecting receipts; because I rarely drank back then, after a rare night out I would fold the slip neatly into my notebook beside crooked diary entries, until repetition stripped them of novelty and mounting totals turned them into accomplices of end-of-month regret.</p>
+
+      <p>Abruptly, a deafening roar swelled behind me. Turning around, I saw several helicopters appear out of nowhere, cruising low overhead—ferrying relief supplies, perhaps, or billionaires out for a joyride. Inwardly I cursed the senseless racket as an irrational resentment flared, tightening my pores alongside an almost imperceptible tremor running through my body.</p>
+
+      <p>The neighborhood dumpster had been moved to a new spot without my mother telling me. By now I recognized the man walking toward me, and he clearly recognized me too; neither of us altered our straight path.</p>
+
+      <p>"Hey."<br>"Never expected to run into you here."<br>"Me neither. I didn’t think you came around this neighborhood anymore."<br>"Just picking up mail for my sister. Lately she’s obsessed with writing letters—random pen pals, you know."</p>
+
+      <p>Surprised, I quickly suppressed the smile tugging at my brows and looked at him warmly instead. "I get it. We used to do the exact same thing."</p>
+
+      <p>Pinching one corner of an envelope between thumb and forefinger, he rocked it back and forth with a faint papery rustle, then curved his lips politely and gave a gentle nod. "How have you been lately? Doing okay?"</p>
+
+      <p>Before I could find an answer, a helicopter passed directly overhead, filling our ears with thunder as the entire street began to shake. I could almost picture Mrs. Smith’s potted plants teetering on her balcony, the neighbor’s toddler tumbling backward onto his bottom, dozens injured across the rippling waves of Scott Street—convinced for one split second that someone might actually die from the vibration of those blades, hauled off to overflowing hospital wards in plaster casts, witnessed in that same instant by him and by my mother knitting by the front door. Raising my right hand to point at the sky—careful to hide the absurdly pilled yellow mitten on my left—I shrugged helplessly. He smiled back with quiet resignation, hands tucked in his pockets, leaning calmly against a utility pole until the helicopter vanished as suddenly as it had come.</p>
+
+      <p>"Pretty good. How’s your sister—I mean, your younger sister?" I added quickly, "I heard she recently got her degree—that’s wonderful."</p>
+
+      <p>"She’s fine. Never much to do at home—she secretly rented an apartment with a friend and is rarely around. How’s your sister doing?"</p>
+
+      <p>The instant the words left his mouth, I saw his pupils contract sharply. Pushing off from the tree he had leaned against, he bent slightly forward in flustered apology, looking almost comical in his sudden discomposure.</p>
+
+      <p>"I forgot she lives with your dad—I’m sorry, I completely forgot."</p>
+
+      <p>"It’s fine. It’s been so long—you don’t need to keep track of that. It’s not your fault."</p>
+
+      <p>I smiled to smooth things over, hoisting the corners of my mouth upward as if pulling a parachute ripcord. "She’s always been at my dad’s anyway—never spends Christmas with us, I’m used to it. What about you, any plans for Christmas? Do you still play drums out in the square like before? Still practicing?"</p>
+
+      <p>"Haha, don’t even mention it—too heavy to haul around. Haven’t touched the kit in ages."</p>
+
+      <p>Remembering how he used to play drums in our band, I caught a fleeting resemblance between those drumbeats and the helicopter’s thunder just moments before—recalling our old Christmas gigs too, how long it had been since I last sang, yet how I could still recite every lyric we had ever written.</p>
+
+      <p>Walking from Scott Street to the square meant following the bookstore’s painted arrows underfoot and turning without hesitation at the fork into an unremarkable alley—less an alley than a narrow, shadowy passage wedged between two houses where people used to sneak doses of drugs. Passing through, I always held my breath and frowned against the bitter tang of medicine and thick darkness—like the <em>huanglian</em> herbal decoction my mother forced down my throat in childhood, dense Chinese characters condensed into bitter spells on pharmacy paper that had to be swallowed even through clenched teeth beneath her watchful eyes, countered only by mysterious herbal jelly whose ancient eastern discipline hovered years later like storm clouds above chandeliered roofs.</p>
+
+      <p>Reaching the square back then, he would glance at my matching expression and flash a rude gesture toward that dark corner, walking beside me with reassuring bravado: <em>Even if they wanted to get back at us, they wouldn’t dare—walking straight into a trap.</em></p>
+
+      <p>Next door stood a secondhand instrument shop where two young men were examining a saxophone under warm amber bulbs. Watching them with interest, I saw the taller boy pluck at a hammered dulcimer farther back, strings and bridges slicing the soundboard into fine notes, auspicious cloud motifs faintly visible on the jujube-red bridges, while the other boy tapped lightly with a bamboo beater before both exchanged a mischievous, radiant grin. Following my gaze toward that warm amber glow where hospital wards, snow, and helicopters vanished altogether—two bright shooting stars streaking across a deep indigo curtain in the trembling depths of time—I felt my body shiver slightly, held back my longing gaze, and asked calmly:</p>
+
+      <p>"How’s the band doing?"</p>
+
+      <p>"Oh—they’re all married now."</p>
+
+      <p>My mouth opened without a sound emerging from my throat. Unprepared for so blunt an answer, groping for words amid the fading hum, I wanted to say that it suddenly made me feel old—which was true enough—half-expecting him to retract his earlier apology with a casual shrug: <em>Oh, well, doesn’t really matter</em>, just as he always used to.</p>
+
+      <p>Glancing at his watch as if calculating the hour, he patted my shoulder the way one comforts a fragile, impractical child who still hopes the giant teddy bear in his arms might come patter-pattering across the floor one day, hook a paw around his fountain-pen-calloused ring finger, and press its fuzzy head against his own.</p>
+
+      <p>Suddenly I heard someone calling my Chinese name. Turning my head, I heard my English name carried right behind it on the wind. Far back in the sunlight stood silhouettes too blurred to count—my mother, perhaps, or my friends, though at noon I could not fathom who knew both names or why they were shouting them so incongruously down Scott Street.</p>
+
+      <p>Too far off to make out clearly, the distant figures kept calling. Narrowing my eyes as the north wind stung tears onto my lashes, through refracted droplets I saw him turn his head to look back too—a flash of bewildered panic crossing his face before he spun quickly away, clearly unwilling to be recognized.</p>
+
+      <p>That abrupt turn sent an inexplicable, sharp stab straight through me—reminding me of my mother’s acupuncture needles: <em>Bear with it a second, Yuyi, this is good for you</em>, silver needles piercing skin toward hidden points that defied ordinary calculation. Yet this sting was the exact opposite; unsure in that split second who stood farther away from me, I remembered the crinkling smile at the corners of his eyes when we first shook hands in the band—how brilliantly he drummed, his strong, hair-dusted arms moving like a cheetah’s blurred spots racing across television screens. For one trembling instant we had looked at each other while every drumbeat answered my sudden voice onstage. Standing up somewhat clumsily, I watched his retreating back wave goodbye as Scott Street surged on beneath my feet like a game of pass-the-parcel. Part of me hoped he would forget me altogether, so he would never have to feel ashamed of me again—none of it anyone’s fault, just as I had never once blamed my mother.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF STORY · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
