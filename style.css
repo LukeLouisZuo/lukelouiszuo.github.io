@@ -27,11 +27,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 1. Full-Width Sticky Header with Centered All-Caps Title */
+/* 1. Full-Width Sticky Header with Centered Museum-Scale Title */
 .site-header {
   width: 100%;
   border-bottom: 1px solid var(--line-color);
-  padding: 20px 4vw 28px;
+  padding: 28px 4vw 32px;
   text-align: center;
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(6px);
@@ -43,25 +43,31 @@ body {
 .header-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: var(--ink-gray);
-  margin-bottom: 14px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: #a0a09a;
+  margin-bottom: 18px;
 }
 
 .site-title {
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em; /* Optical centering compensation */
-  margin-bottom: 24px;
+  font-family: "Josefin Sans", "Inter", sans-serif;
+  font-size: 52px;
+  font-weight: 200;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1.1;
+  margin-bottom: 26px;
 }
 
 .site-title a {
   text-decoration: none;
-  color: var(--ink-black);
+  color: #161615;
+  transition: opacity 0.3s ease;
 }
 
+.site-title a:hover {
+  opacity: 0.72;
+}
 .site-nav {
   display: flex;
   justify-content: center;
