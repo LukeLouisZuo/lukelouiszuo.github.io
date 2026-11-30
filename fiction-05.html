@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backwater — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="essays.html">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 短篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>SHORT FICTION · NO. 05 · 2025</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">SOUTHERN GOTHIC · BORDERLAND</span>
+      <h1 class="story-title">Backwater</h1>
+      <div class="story-byline">By Langcheng Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">Yunnan’s rainy season always looked like an inkstone someone had knocked over, clouds thick as India ink pressing down until the bamboo stilt houses groaned. When I stepped across the moss into the mourning hall, the eternal lamp before the coffin flickered in a cross-draft, trembling like the whisper of a night moon. Two cold bowls of rice noodles sat on the offering table, a film of grease floating across the broth with the same dizzying sheen as the watered-down beer that Vietnamese tavern keeper used to sell—reminding me of the wine peddler from the neighboring village in my childhood, a nosy man who, whenever I passed by or watched from afar, would grab some customer’s bottle and thrust its neck toward me. <em>"Want a sip?"</em> he would ask, the coarse flesh of his cheeks twitching, eyes narrowed into slits yet free of malice. Cloudy, watered-down liquor was a local specialty; after my mother remarried, she told me once that only poor people drank that way and drank that sort of liquor—its shimmering slicks of grease and flecks resembling cheap face powder spilled by a woman, lying limp upon the surface and whirling in circles.</p>
+
+      <p>Dead Sister Ayue lay on a woven bamboo mat, a faded headscarf draped across her throat. One year older than me, she had been my childhood playmate, though her curled frame now looked like a dried snake skin drained of blood and flesh. Amid wailing funeral music, several village women squatted in a corner stripping banana leaves, green sap dripping from beneath their fingernails alongside hushed murmurs. <em>What a sin</em>, I heard them say. While their backs were turned, I reached out to touch the conical bamboo hat beside the offering table; its rust-colored brim had split open to reveal mildewed bamboo splints inside—clearly thrown in to make up the altar’s display, salvaged from who knew what forgotten season. Ten years ago, when Sister Ayue slipped back across the border into the village, she had worn this very hat while pushing Vietnamese biscuits through the crack of our front door. Back then her cheekbones had not yet hollowed into two blades; the tiny body lying on the mat today had once been the slenderest girl standing at the riverhead—a girl whose budding silhouette had cut off my chatter, snatched the gifts I brought her, and shouted for me to come eat the rice noodles her mother made.</p>
+
+      <p>Suddenly a string of firecrackers exploded outside the mourning hall, sulfur and damp air rushing into my nostrils. I wanted to sneeze, my sinuses clogged with foulness yet refusing to clear; when I looked up again, a dark red stain was winding along the inner bamboo weave of the conical hat—dried blood.</p>
+
+      <p>I had long forgotten the full name of Sister Ayue’s mother, remembering only the character <em>Fen</em>. I first saw her in 1998 at the border-river ferry landing. She squatted on a bamboo raft piled high with cassava, her conical hat pulled low to reveal only a dark chin nodding in time with her busy hands, yet the crisp clinking of silver bangles at her wrists still startled waterbirds out of the reeds. She had just married across from Vietnam that year, her breath still carrying the intoxicating scent of betel nut.</p>
+
+      <p>"Little sister, want some candy?" she asked, pulling out a lump of coconut sweet wrapped in banana leaf, black mud wedged beneath her nails. When I shook my head and stepped back, she casually pulled open her blouse to show a sack tied around her waist, squirming unmistakably with river fish. "Don’t be scared—these fingerlings are for your mother." Winking, sweat trickled down her collarbone into the deep hollow of her chest; caught between her breasts, the heavy dark-brown curves swayed in the sunlight, half-exposed and broad.</p>
+
+      <p>Then one stormy night, woken by the need to piss, I caught her squatting in the backyard digging a pit. A long bundle wrapped in plastic sheeting gleamed bluish under the moonlight; when she looked up, mud clung to the corner of her mouth while an unnameable powder exhaled a strange fragrance in the night air. Seeing me, she hurriedly shoveled earth over it, though the scent still wound straight into my nostrils. <em>"Brought from Vietnam—just things women like,"</em> she explained quickly, putting on a breezy air even as her hands betrayed her, slapping the spade loudly against the mound of dirt.</p>
+
+      <p>Afterward she began vanishing for days at a time, leaving behind only Ayue and the man who spoke in a thick Vietnamese accent. Sometimes she returned with banknotes smelling of frying oil, sometimes with festering ankles gashed by submerged reefs while smuggling across the border river. Once, tipsy, she pressed a bottle of perfume into my hand, a faded portrait of a young woman printed on the glass. "Spray this and all the men will fall in love with you," she giggled, a fresh wound on her neck still oozing blood. During the Lunar New Year of the millennium, debt collectors chopped off three of her husband’s fingers, yet she held a cleaver to her own throat: "Better him crippled—keeps him from running off to whores." That night she crept through the dark to tap on our window, looking for my mother, who happened to be away at her maiden home. In the night gloom I stared at a gold coin resting in her palm, gleaming eerily in the moonlight despite its coating of dust.</p>
+
+      <p>"Keep this safe for me, little sister—it’s meant for Ayue’s dowry," she panted. Our locked gazes in that moment became the sole reason I never had the heart to tell my mother years later. Under the moon the coin glinted bluish-gray, its rim dusted with cunning white powder.</p>
+
+      <p>"Time to wash the deceased—" The master of ceremonies’ cracked gong of a voice yanked me back into the mourning hall. Two old women lifted the white shroud, revealing a butterfly tattoo on Sister Ayue’s left arm. Its wing veins had been stitched in dense, fine needlework, the blue thread long darkened like the Vietnamese scriptures carved into Aunt Fen’s earthen-gray walls. Standing right beside them, as the washing cloth brushed across the tattoo, a sour herbal odor suddenly wafted up. My stomach convulsed violently—that smell was unmistakably rice-noodle broth. Back then Aunt Fen used to wipe her hands on her apron and laugh: <em>"Rice noodles have to soak a full three hours, just like us women—only after simmering long enough do we get any chew."</em> The cloth slipped into the copper basin, dirty water splashing onto my cloth shoes. Glancing down for a split second, I thought I saw a woman’s face floating on the water—Aunt Fen standing before her dishwashing sink. She always turned the tap on full blast so the roaring water drowned out the shouting of debt-collecting thugs. Once when I went looking for her, a scrap of cloth from a conical hat floated amid the suds, stained the exact dark red of the tiles beneath my feet now.</p>
+
+      <p>Beneath the herbal wash, Sister Ayue’s butterfly tattoo took on an eerie sheen. Suddenly I remembered that typhoon-lashed night when her mother burst through our wooden door soaked to the bone, clutching a tin biscuit box tightly against her chest. <em>"Hide this for me three days—just three days."</em> Trembling, she pried open the lid to reveal neat rows of white blocks wrapped in cling film, smelling of borderland scented powder mixed with some acrid chemical reagent. That was the last time I saw Aunt Fen alive; only later did I learn she was my mother’s distant cousin. During the summer holidays afterward, I often stood atop her courtyard wall calling her name—having forgotten her full name, I simply shouted the single syllable <em>"Fen!"</em> at the top of my lungs. Only after several consecutive summers met with unbroken silence did a grim suspicion finally settle inside me. My mother told me Aunt Fen had leaped into the border river during a pursuit three days later; her body wedged inside a crevice in the boundary reefs, and border patrols spent half a month negotiating jurisdiction before recovering her. Kneeling at the ferry landing with the urn in her arms, Sister Ayue scattered Vietnamese incense powder into the turbid river: "Mom said this way her spirit can smell the sweetness leading home."</p>
+
+      <p>What the sweetness drew instead were drug traffickers.</p>
+
+      <p>One dawn, a man tattooed with a python kicked open our courtyard gate and lifted Sister Ayue’s chin with a gun barrel: "A daughter pays her mother’s debts—heaven’s own law." Silently she swallowed five pellets of white powder wrapped in condoms; turning away, she flashed me the gesture for eating rice noodles—our childhood secret sign for sneaking leftovers in the noodle shop.</p>
+
+      <p>Sister Ayue never begged—that was how she stayed etched in my memory. Later, inside an illegal tenement building in the urban village, her noodle shop sat right next to a public latrine, its crooked sign painted in red reading <em>Border River Flavors</em>, its plastic doorway curtain perpetually slick with grease. The day I went to see her, she was hurling an entire pot of boiling broth straight onto a debt collector’s trouser legs.</p>
+
+      <p>"Have a taste of authentic Vietnamese spice!" she laughed, looking just like Aunt Fen placing a wager years before, half a syringe jutting from her apron pocket. On the iron shelves in the back kitchen rattled glass jars filled with pickled fish endemic to the border river—identical to the fingerlings her mother had poached years ago. Deep in the night, she would take out the treasured Vietnamese cosmetics her mother had left behind and apply lipstick before a cracked mirror, dozens of her profiles staring back from the fractures. "More merchants are coming in to eat tomorrow," she murmured as she arranged bowls neatly, then dropped her voice: "If he asks about Mom—" Her words were cut short by narcotics police smashing through the door, leaving only a deep, stifled whimper. That young woman and I knelt side by side in front of the shop, the window lattice stained umber by dim yellow light, broth from a shattered porcelain bowl scalding a crescent-shaped scar across her calf.</p>
+
+      <p>The instant her ashes were scattered, the border river flashed with silver-scaled ripples. A paper boat drifting from the opposite bank spun in an eddy, its cargo of Vietnamese biscuits soaking through and bleeding dark brown coffee stains. Picking up a piece and putting it in my mouth, the cloying sweetness of condensed milk turned instantly nauseating—whether tainted by incense powder or pickled into bitter salt by the past, I could not tell.</p>
+
+      <p>"They’ve come back," the woman presiding over the funeral cried out, pointing suddenly at the water.</p>
+
+      <p>Several conical bamboo hats bobbed through the thin mist, silver bells tied to their chin cords chiming at the exact frequency of Aunt Fen’s bangles. A scrap of paper drifted suddenly out of Sister Ayue’s ash urn, its blood-blurred handwriting barely legible: <em>"Mom, I sewed the border pass into my áo dài."</em></p>
+
+      <p>I yanked open the lapel of her burial shroud: densely stitched across the lining were Sino-Vietnamese border passes from the nineties. Every ID photograph bore the exact same face—Aunt Fen’s round cheek on the left, Sister Ayue’s pointed jaw on the right, fused down the middle by smears of blood like a melting boundary stone. As the paper boat finally sank, a familiar Vietnamese ballad drifted from the far bank. Through dense fog, a woman squatted on a reef combing her hair, waterweeds and casino chips tangled among the strands. The moment she turned around, I saw clearly that her left eye was bruised black, while her right eye burned bright as sparks from the noodle shop’s stove years ago.</p>
+
+      <p>On the seventh night after the funeral, I dreamed Sister Ayue was washing dishes in the middle of the border river. Amid heaps of suds bobbed casino chips, syringes, and conical hats; with every bowl she wiped clean, the river rose an inch higher.</p>
+
+      <p>"This is called washing away sin," she said, scooping river water for me to drink, tiny tilapia fry swimming along the lifelines of her palm. "My mom said once the river runs dry, we’ll be able to…"</p>
+
+      <p>Before she could finish, a black tide surged down from upstream. Aunt Fen’s ash urn pitched on the crests of the waves, its mouth endlessly spitting blood-stained Vietnamese banknotes. Laughing aloud, Sister Ayue opened her arms to catch them; sticking to her skin, the banknotes gradually transformed into the scaled wings of butterfly tattoos. When the roar of the rising tide jolted me awake, a rusted pocket watch lay inexplicably beside my pillow, a shard of the silver bangle Aunt Fen had worn while smuggling embedded inside its dial. Half-waking, half-dreaming, I saw Sister Ayue walking farther away, her thin shoulders trembling violently as she broke into a run, the riverbank flooding inch by inch over her ankles—covering the syringe abscesses, the whip welts left by the three-fingered man speaking Vietnamese, the scalds shaped like splattered frying oil. The river’s gentle caress beckoned like a distant wave, silently swallowing her retreating silhouette as Sister Ayue stumbled forward in a frantic sprint, wild vines surging up behind her, her swaying figure returning as if into her mother’s womb.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF STORY · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
