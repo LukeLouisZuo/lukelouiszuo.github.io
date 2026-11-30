@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evening Drum — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY II · MEMOIR &amp; KINSHIP · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">PERSONAL ESSAY</span>
+      <h1 class="essay-title">Evening Drum</h1>
+      <p class="essay-deck">On my maternal grandfather and the weight of aging</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">He figured the scheduled cleaning service was an hour late—though in truth he had no real way of knowing, since he hadn’t booked it himself and couldn’t make sense of those cat’s-cradle tricks on the glowing little box. All he could do was wait awkwardly outside the door until it creaked open and a man carrying a garbage bag stepped out, his mouth falling slightly open in surprise. <em>"I thought I could just go ahead and start—they mailed the key straight to me,"</em> the man explained, looking mildly flustered, bars of light across the windowpane flickering like flames in his eyes while beads of sweat slid like melted wax down his cheeks to his jaw. <em>"No trouble at all,"</em> he answered.</p>
+
+      <p><em>"No trouble at all, sweetie,"</em> he might once have said to his granddaughter back when he could still be called tall and slender. He couldn’t remember when a milky film had first clouded his eyes or when his spine had begun to stoop; only the belt around his waist grew looser day by day, like the soft flesh hanging over his belly, carefully concealed beneath his shirt to mimic the modest paunch of any ordinary man while something unseen collapsed inward—like plasmolysis inside a cell. Other things gave him away too: his untrimmed, grizzled eyebrows jutting upward like remnants of youthful sharpness, slack yet stubbornly erect. Coming here from home was his first time making the trip alone—or, put another way, coming from that home to this one made little difference, except that they were gone now and no one needed him to look after them anymore.</p>
+
+      <p>Stepping inside, he heard piano notes—and a slow, heartbeat-like drumming slumbering in the corner—yet the upright piano by the entrance was gone, its melodies nested high inside the dusty storage cabinets alongside unidentifiable husks of dead insects. In the evenings of years past, Youyou used to be marched over here by his mother to practice; whenever it rained, swarms of water gnats stuck to the sheet music, driving everyone half-mad as they surged up from the lower floors, scattering pale yellow wings like confetti across the apartment and leaving behind an odd, damp smell. His daughter always said rainy days were like that.</p>
+
+      <p><em>"Has it been raining lately? Probably not,"</em> Youyou would ask beside the piano, a tattered wing stuck to the desk lamp trembling frail as dry paper in the draft.</p>
+
+      <p><em>"That means it’s about to rain—hurry up and practice,"</em> his daughter’s voice would call from down the hall, where a mirror at the end of the corridor caught the exact silhouette of the piano.</p>
+
+      <p>"Has it been raining lately?" Looking up at his question, the cleaner gave a quiet grunt of assent. "Rains all the time in Chongqing. I just finished the balcony—look out there, covered in these water gnats. How long has nobody lived here?"</p>
+
+      <p>"That long? Can’t have been too long." Walking into the kitchen, he found the stove free of grease—or perhaps buried too thick under dust to tell. It really had been quite some time, he thought. Past a certain age, perhaps a person loses the faculty for measuring time altogether. Back on the military reclamation farm, he had felt able to hold every tick of the clock firmly in his grasp, clear as the layout of the abandoned airfield in Qionglai: main runway, auxiliary runway, and the barracks camped right in between. Everyone moved in slow motion back then; what astonished him most was how people never realized they were living inside a catastrophe—even the soldiers stationed between the runways, who constantly declared they longed for war so they might prove useful once more. Inwardly he scorned them, though he never dared let it show on his face. Delivering grain rations, men deliberately bumped his shoulder, pronouncing <em>intellectual</em> as <em>shit-eater</em> before waving mockingly in their uniforms and strolling off. He drew his own calendar, counting off alternating days and nights to calculate when he might next be reassigned to a factory—until he became workshop director, boarded a plane for an exchange program in Germany, and then resigned all of it to return to construction sites amid rebar and yellow dust to pay for his daughter’s university tuition, only to discover that everything passed like the ephemeral lifespan of a water gnat. Years earlier, during the famine, his fourth younger brother had drowned in a reservoir; whenever he passed the riverbank afterward, he seemed to hear his mother weeping. Inside their cramped house, speaking Fourth Brother’s name became taboo; standing at the bridgehead, the family called out toward the water at dusk just as they always had, pretending to summon him home, yet forever missing one thin silhouette—and only then did he slowly accept the fact of death. Once he had believed optimistically that even toward a single ending there were different ways of living; yet was that really true? Even the grease stains had vanished from the stove before him, turning into dust. Handing the broom to the young cleaner, he thought silently how everything wears away unseen—like sparks and metal filings flying off rebar under a grinder, vanishing into the roar of excavation, leaving behind only a fleeting floral afterimage burned onto the retina.</p>
+
+      <p>Instinctively he opened the refrigerator—completely empty. Lately his hands had been losing strength for no clear reason. Bare milk racks, cobwebs spun across the ice tray, all chill gone. <em>Why did I open the fridge?</em> he pondered carefully for a long time, rubbing the thick layer of dust on the crisper basket between thumb and forefinger as though counting off time. It had been ages.</p>
+
+      <p>Youyou sat at the dining table pouring milk. Startled, he walked over and steadied the empty chair. Looking up irritably, Youyou complained, <em>"I told you not to leave milk out on the table ahead of time—look, my dad already got up early and drank it."</em> Smiling faintly in a daze, he tried to speak yet couldn’t force out a syllable—wanting to ask where the milk had come from, how the tabletop had suddenly grown so clean. Instead he noticed a limp schoolbag resting by the front door, waves of heat rising from the balcony: it was summer.</p>
+
+      <p>The sofa was spotless, freshly cleaned. Sitting down, he reached out of habit for the newspaper on the coffee table, finding nothing there. Sunlight climbed from the tabletop up the wallpaper while dusk outside glowed luminous, the sun plunging like a blazing lychee behind the mountain ridge and leaving a crimson birthmark across the horizon—night was born. It reminded him of the elementary-school textbook lesson <em>Clouds Ablaze</em> from his daughter’s childhood, when they lived in a narrow shotgun tenement where two families shared one bathroom and cooked right out in the corridor—unaware of what <em>lingering cooking odors</em> meant, much less that their hallway couldn’t compare to a proper alleyway, a place where you had to step outside just to see the sunset, turning glowing evening clouds into seasoning for supper. Whenever a rank fishy stench hung in the air, they went out to eat—always lotus-root sandwiches and meatballs lifted with a slotted spoon out of dusk-colored oil, fragrant and golden-brown.</p>
+
+      <p>Decades later, similar scenes kept playing out around Youyou’s mother like prophecies fulfilling themselves. Lifting his eyes, he saw the schoolbag by the door had vanished, and the boy with it. Bickering, his daughter and that man walked out of the bedroom, the man’s mouth twisted in a sneer of disdain.</p>
+
+      <p>"That place looks completely unsanitary. Can’t we eat somewhere decent tonight? You know perfectly well what kind of recycled oil they cook with." Draping his jacket over his shoulder, the man spoke as they headed for the door.</p>
+
+      <p>Before the old man could recover from his bewilderment, his daughter snapped right back at her husband: "What’s it to you what I like eating? I happen to think street skewers taste great—why do we always have to go to some starred restaurant? Who are you putting on a show for?"</p>
+
+      <p>"You’re just like your father—even a leftover bowl of soup has to be poured over rice."</p>
+
+      <p>"So I’m like my dad—am I supposed to be like you instead? My dad’s right inside the bedroom; try shouting a little louder if you’ve got the nerve."</p>
+
+      <p>"I’ve told you plenty of times, Youyou’s diet is a mess. Every day you let him eat heavy oil and salt with your parents, and he talks back just as stubbornly as your father. Can’t he pick up anything better?"</p>
+
+      <p>Clearly unprepared for the argument to turn repeatedly onto her father, her already frayed temper flared higher: "What did my dad ever do to you? He has education and culture, and he and my mom raised me—where do you get off holding such a grudge against him?"</p>
+
+      <p>"Save it. He still ended up working on a factory floor, with a pension lower than those sent-down youths—what’s there to brag about? Back when I suggested selling your old place to buy into the compound next door, he was stubborn as a mule. Look for yourself how many times prices have multiplied since." Slowing his pace, the man sliced the air cleanly with his icy tone. "I keep saying people need the nerve to take risks. Now Youyou won’t try out for a single school activity—all thanks to your parents’ influence."</p>
+
+      <p>Seated on the sofa, the old man watched it all unfold while neither of them seemed to see him. <em>How are they here?</em> he wondered silently. Ever since he and his wife had moved away, they too had relocated closer to their grandson’s school—so how had they stepped out of that bedroom, and why were they here?</p>
+
+      <p>Everything felt uncanny, and with dusk sinking fast, he needed to hurry home. Glancing around, he noticed the cleaner watching him with a puzzled frown. Reaching out, he picked up the keys from the table and gave a composed nod. "I’ll head out first. Pull the door shut when you’re done—I don’t understand those phone apps, they’ll transfer the payment to you."</p>
+
+      <p>Noticing the overcast sky, he stepped onto the balcony to grab an umbrella left behind during the move. Below lay the Jialing River, a distant pilot boat bobbing across the murky yellow water as drumbeats echoed repeatedly from the shore. Looking downstream, residents along the mudflats were smoking cured bacon, plumes of white smoke rising and thinning until they dissolved into the air. He remembered the day his granddaughter had slipped in sheer excitement upon seeing dry ice for the first time, tumbling down three stone steps and raising a shiny lump on her forehead that left a slightly uneven ridge on her right brow ever after—something he had always blamed himself for, yet could never undo. By the time she was born, he was already old; once, trying to hoist her onto his shoulders just as he used to carry Youyou to school, he had heard his bones grate like unlubricated combustion engines on the shop floor, and had been forced to give up.</p>
+
+      <p>The smoke from the cured bacon thinned—or perhaps dusk had deepened—while the river kept rising. In childhood his granddaughter used to point at the tiny patchwork plots along the mudflats and ask what they were for: fishermen planted crops along the banks to scrape together a living, though the temperamental river washed an entire year’s harvest away in an instant whenever floods rose, green stalks swirling through muddy eddies like spilled pigment—vivid even as they scattered, reminding him of photographs of floating markets in Thailand. He hadn’t the heart to tell his granddaughter about the fishermen who threw themselves into the river; she was too young for such knowledge—even though he himself had learned household metaphors of death at that exact age: habitual cries echoing into rainstorms at the bridgehead, and a single bowl of broth set aside for Fourth Brother even through famine years, silently exhaling the scent of food and life, resonating endlessly in his ears like muffled drums drifting downstream.</p>
+
+      <p>Pulling himself together, he stepped out of the dusty apartment and pressed the elevator button. As the doors opened, a girl with braids holding an elderly woman’s hand came into view.</p>
+
+      <p>He recognized Wang Ermei, Youyou’s childhood playmate, now grown so tall he nearly missed her—yet he dared not acknowledge her, terrified of stumbling back into those eerie scenes of endless school pickups, quarrels, and his son-in-law’s deliberate disdain rising like a tide.</p>
+
+      <p>Inside the elevator, an advertisement played the melody of <em>The Sound of Waves Remains</em>. He remembered walking along the river promenade with his family: whenever his granddaughter ran a few steps ahead into the stiff river wind, she always circled back to walk behind him. His daughter and son-in-law walked in front, he trailing loosely in the middle like the pocket of air trapped between two drumheads that lets the drum sound—seemingly nothing at all. Hearing steady drumbeats mingle with mournful river wind and that song, he had asked his daughter ahead, <em>"Do you hear drums?"</em> Turning their heads slightly in polite pretense of listening, they kept walking—leaving him to feel that even from the middle, he heard those dusk-colored sounds before anyone else, and to worry helplessly that if they walked home ahead with the child, he might never find his way back, pinned like the heart of a drum trapped inside his hometown basin, rotting among wild weeds while the melody drifted off carrying sea bass downstream—<em>People come and go upon the river, loving only the perch’s sweet flesh</em>, his granddaughter murmuring the verse softly in time with the beat.</p>
+
+      <p>Seeing him stand frozen, Wang Ermei looked up and met his eyes. Struggling, weighted down with hesitation, he hated meeting her clear gaze with his own clouded pupils, yet spoke anyway.</p>
+
+      <p>"Do you still remember who I am?" he asked—and regretted the question the instant it left his lips.</p>
+
+      <p>Pressing the door-close button, the girl answered with a touch of uncertain doubt: "Of course—you’re Brother Youyou’s grandpa."</p>
+
+      <p>The elderly woman beside her stared at him strangely. Sudden exhaustion washed over him; he even resented how effortlessly his hand pressed the ground-floor button in the lower-left corner—all familiar muscle memory, yet to what end? He felt he ought to turn his key twice, slide back the deadbolt, flip the night latch, pull down the handle, and step inside just as he always had.</p>
+
+      <p>The moment they reached the ground floor, he hurriedly pressed his own floor number again, longing to return upstairs and listen to the evening drums flowing through twilight, wrapped safely inside tile and cement. Frightened by his behavior, the woman hurried out pulling the girl behind her, convinced the old man had lost his mind.</p>
+
+      <p>Could an old man who heard singular drums along the riverbank and had raised two generations of children really be mad? Of course he was. Mouth filling with saliva, his trembling hand kept trying clumsily to line the key up with the keyhole, as though walking barefoot. The river wind chased relentlessly after him, trying to catch one restless, grit-laden gust—too stubborn, forever in vain. From the far bank, those muffled drumbeats sounded once more, aging deeper into the dusk, dull and hollow—unmistakably his own quiet murmur.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
