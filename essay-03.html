@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bright Side of Night — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY III · URBAN &amp; CRITIQUE · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">CULTURAL ESSAY</span>
+      <h1 class="essay-title">The Bright Side of Night</h1>
+      <p class="essay-deck">Reflections on the city, privilege, and the politics of seeing</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">The night was restless; a churning stomach woke me. Forcing down the salad I had bought earlier with Haoran, I remembered mouthing goodbye to him inside his spacious car before parting—like opening a secret nocturnal letter—before stepping out and weaving away into the warm wind.</p>
+
+      <p>At the corner of the intersection sat an elderly woman selling a meager assortment of braised snacks under a murky bulb that looked like a callus clouded over a cornea, evoking a childhood memory of holding a pretty enamel bowl and failing to beat egg white and yolk together, leaving them swirling unevenly in muddy streaks. Beneath that light, gnats stuck to the meat gravy vanished from sight, leaving only faint, irritating shadows; beside her stood a tattered cardboard sign scribbled with prices. Nobody stopped to buy—an inevitability.</p>
+
+      <p>Stepping inside the shopping mall, I nudged my tipsy friend. Lights drifted, wine glasses clinked; deep in the night stretched a crimson-and-violet peace, rippling as if shaking off fine sparkling down like waves in motion. Every forearm lifted by alcohol, every pair of pearl-dusted fingers flashed strangely like a disco ball across the dark streets—a luminescence that felt faintly unreal, yet easy enough to rationalize. I had once asked this very friend, now slumped drunkenly against my thigh, why turning into an adult required doing all these things; I could hardly stand how every mention of Chongqing immediately conjured some age-restricted nocturnal underworld. She had been ordering takeout at the time, agonizing over adding another item to save one and a half yuan on delivery; looking up blankly, she asked, <em>"Do you seriously worry about things like that? You’re eighteen—if you don’t hang out somewhere fun, what are you going to do, sit home doing practice exam papers?"</em> Looking back over those past years along the river flats—yardsticks calibrated strictly by age to guard against rising and falling tides, stepping forward into the current only to recall warning lines painted vermilion, knowing I might have been barred from school forever or hauled roughly ashore to collapse limp in the mud—I realized how easily I was tripped up by rigid, unyielding standards. So I told her, <em>"I think you’re right—it’s just that I can’t learn all this overnight, haven’t even had time to accept that it’s legal now."</em> I wasn’t brushing her off, merely mumbling syllables that stuck together in my nose into an unprovoked compromise. Certain conventions baffled me: why, for instance, did bars shut out every ray of daylight even at noon behind heavy woven drapes? Who would patiently explain it to me, the way teachers used to guide us step by step?</p>
+
+      <p>Strolling slowly past a shopfront while she told me over the phone to hurry home and watch out at night, I felt uneasy and lingered inside the store instead. Bordered by two commercial districts, our home made me a loyal regular for lack of alternatives; viewed from above the city, a dark chasm lay between those two enormous pools of light, scattered with tiny star-like flecks.</p>
+
+      <p>Pinch thumb and forefinger together and pulse them against a screen to mimic twinkling stars: in childhood, when everyone parroted the same consensus, I remained convinced that to my own eyes stars never twinkled. Those equally shimmering bygone days made me feel His warm gaze countless times, glimpsing distant years beneath a vast black curtain. Remembering my mother’s remark that the starlight we see tonight left its source years ago—perhaps those stars had already burned themselves out like fuel at the core of the universe—I wondered whether that meant those distant years had once watched us warmly too. What would He see? Two giant pools of light, and where had the people gone? Could that even be called fair?</p>
+
+      <p>Let us look again at that vague, unnamed zone—a territory even maps refused to acknowledge. Tiny flecks of light pierced its dark crevices; faintly one heard cries peddling watermelon and the buzz of an aging bulb inside a sweet-soup stall. Inside that dark I spotted the braised-snack grandmother again. On a summer night still baking with trapped heat, I recalled the summer nights written by authors—everything weightless as fluttering butterflies, fragrant with ardent vitality, where unguarded emotions spilled over to breed luminous moments of love. Yet who was measuring the vitality of this darkness? Had writers lied much of the time—writing from subjective fancy without ever seeing what lay there, cementing decades of collective estrangement while real experience perished like crashing surf? Slowly I typed a message to my friend, already passed out drunk: <em>You’re clearly disgusted by all this mess, yet you still put on an act of enjoying it—none of it is real, couldn’t be faker.</em> Furious, I pressed the lock button over and over, picturing them dancing in cramped private rooms, washing off the stench of liquor in sleek restrooms after blacking out, reading on spotless leather sofas bathed in air-conditioning—weightless bodies, weightless summers, even sunlit summer romance packagedaffectedly like a trendy fast-food drink, spicy stickiness long out of fashion, replaced by chic consumption and bored sighs.</p>
+
+      <p>Amid flickering lights I stood bewildered. A salesclerk looked exhausted; her black suit was crisp against the all-white interior, yet a pale yellow stain on her breast pocket gave her away—brushed accidentally, perhaps, while shoveling rice from a plastic box in the stockroom. In the dimness her lower legs trembled amid floating dust, cheeks flushed red from summer humidity or choking grit—clumsy mistakes made in flustered haste. Seeing so many contradictory scenes, I realized how spotless and virginal urban summer appeared only because people preferred believing the version diligently written into books.</p>
+
+      <p>I thought back to watching <em>The Florida Project</em> on a winter night in Beijing: someone watching dazzling Disney fireworks on television while a little girl and her friends ran down U-shaped motel corridors—also in summer—housing blocks painted defiant pink yet powerless to alter those women’s fates. After rain fell, stubborn concrete showed through like a balding scalp; mother and daughter walked miles peddling knockoff perfume made from shampoo to scrape together next week’s rent, oblivious to the world beyond the walls. On screen summer grew lush and rampant, slums brimming with wild greenery amid crumbling walls. Nestled inside a goose-down quilt, admiring that ruined beauty with vague contentment, I saw how effortlessly things got defined—as though drenching sweat and suffocating heat were merely fleeting bodily freedom, as though girls licking ice cream in turns and women selling their bodies for rent were simply part of self-inflicted humiliation. Sharing the film with Chunning later, I declared it profoundly meaningful, exposing stratified, unequal childhood awakenings.</p>
+
+      <p>Indignant as I spoke, I nearly swallowed several thorny consonants—until, before hitting send, I caught the closing credits rolling over Disney’s fairy-tale castle bursting with fireworks. My words suddenly sounded pompous—not from worrying whether she understood <em>enlightenment</em> or <em>class</em>, but because beneath my lace-trimmed phrases I glimpsed my own shallow eyes admiring pretty things, a violence startling enough to leave me stunned. Lying awake toward dawn wrapped in pure white goose down, pillow cradling my head, I fantasized how wonderful it would be if everything were simply that clean.</p>
+
+      <p><em>Felling timber and burning charcoal in the Southern Mountains, face streaked with dust and smoke.</em> Many years earlier on a winter night downtown, my mother tucked a velvet-wrapped hot-water bottle beneath my quilt while I recited Bai Juyi’s poem haltingly beneath a bright incandescent bulb—almost showing off, as if I had endured harder labor than the old charcoal seller himself.</p>
+
+      <p>In the end I walked out in a huff—after all, such scenes were too ordinary, uncanny only if spoken of too much. Opening a ride-hailing app, I watched a tiny exclamation mark pulse like radar at the center of the map: me. Around it crisscrossed avenues where little car icons circled slowly as if escorting a headliner onto stage—was that their excuse for lingering out in the heatwave? Carrying a brand-new shopping bag that rustled with every step, I thought silently. Outside the mall entrance a man selling handmade crafts stopped me, balancing a wooden tray while holding a little girl’s hand—his daughter, evidently, hair plastered damply to her forehead in clumps from the heat.</p>
+
+      <p>"Big brother, buy two—we wove these little pouches ourselves." Clearly grasping why her father had brought her out, clumsy and transparent as the pitch was, the grime caked along her sleeve still wrenched the heart.</p>
+
+      <p>My driver called just then; eager to leave yet unable to walk past, I halted to buy one out of misplaced guilt. "I’ll take one then—how much?"</p>
+
+      <p>"Eight yuan each, brother—fifteen if you take two."</p>
+
+      <p>"Fine, I’ll take two. Scan your code?"</p>
+
+      <p>Once I paid, neither father nor daughter made a move to leave; a spreading warmth made me uneasy, eager to bolt yet rooted to the spot. Without pushing me to buy more, the little girl unhooked a plastic bag from her father’s backpack, tucked the woven pouches inside, knotted it carefully, and instructed me to wash them only in plain water—never detergent or laundry soap. Though I had bought them, I never intended to use them, let alone wash them. Listening quietly without interrupting, I heard her add that her mother had sewn a small inner pocket by hand, and that if anything frayed within a week I could come right back to exchange them—they would be right here all week.</p>
+
+      <p>Sadness washed over me—perhaps because, facing those damp eyes directly, I stood present as a witness rather than a passerby. I longed to ask whether they used pouches like these themselves, why her father still carried such a tattered canvas sack if these were so durable, whether they stayed here all summer, where she went on vacation, and where they would go once summer ended. None of those questions could leave my throat; orderly as their grammar was, the words stuck like a bone, pure shame—reminding me of Yang Jiang’s writings.</p>
+
+      <p>In high school, my favorite Chinese teacher had taught an essay by Tie Ning titled <em>Evening Drum</em>—so unforgettable it later became the title of one of my own stories. At fifteen or sixteen I loved such images of decay and ruin, able to walk away unscathed even when they carried another person’s misfortune or collective suffering. Guiding us through reading comprehension, our teacher urged us to attend to detail rather than gulping passages whole—a maxim I copied prominently into the upper-left corner of my test paper before she wrote the title on the board and pointed to a line in the text.</p>
+
+      <p>"Look here—when the author notes the protagonist wears light sneakers, what does that mean? Who wears light sneakers to stroll effortlessly up a hillside at dusk, and what contrast is implied when she encounters a ragged migrant mother and child eating around a single iron pot in the wild?" She spoke calmly, free of manufactured pity.</p>
+
+      <p>Short as the essay was, I can still recite its opening paragraph whole today, setting her evening-drum warning onto paper. Countless times I recalled that twilight hour—a faint heartbeat in the dark, cooking smoke rising straight as desert plumes—stepping outside the protagonist’s gaze to witness genuine human perception, worlds apart from manicured, tedious summers or sensationalized short-video misery. Reading something tender there, I wondered if the writer had cheated; ordinarily I would have summed it up into a neat moral theme on tidy horizontal lines, yet neither I nor my teacher did. Wearing my own pretty sneakers tied with crisp bows, I felt simply that I ought not lose the capacity to perceive another’s condition—not an obligation, perhaps, yet the way I chose to look, because that was the true face of summer.</p>
+
+      <p>Climbing into the taxi, I appreciated the driver tilting the passenger seat forward to make room for my shopping bags. Cold air seeped into every pore; my skin stopped straining and began to breathe. Speeding around the intersection, I glimpsed the braised-snack grandmother once more—still there, her battered cardboard sign swaying in the night air like a tattered moth wing battering a yellow streetlamp, shedding nauseating dust with every flutter, doubtless why business stayed so bleak.</p>
+
+      <p>It was already ten o’clock; the mall had closed. I remembered asking Haoran in a convenience store why department stores always shut before ten. Thinking briefly, he had answered, <em>"Because there’s no business left—everyone has to go home."</em> Knowing my objection sounded childish, I voiced it anyway.</p>
+
+      <p>Men and women in uniforms filed out beneath lowered security shutters; the jewelry and smooth fabrics inside had vanished. I recalled him mentioning a brand of faux leather he loved for its softness—true enough when I had felt it—yet all of it was gone now. Stepping outside, those workers shed the fuzzy daytime halo of summer fantasy, blending seamlessly into the night alongside street vendors still packing up along the pedestrian mall. Walking beside him, I had argued, <em>"Yet there are still so many people out on the streets—the pedestrian walkway we just left, twenty-four-hour convenience stores, even the grilled sweet-potato-skin vendor I loved last summer who always piled on extra houttuynia thinking he could keep a regular customer through the heat, when in fact I hated it and went off to Beijing anyway."</em> I remembered what Haoran had said during his internship presentation: that seeing those living beneath privilege was a responsibility incumbent upon those of us inside it. While he spoke, I had been fretting over my own speech—worrying whether discussing women writers would provoke sneers from the other boys—whereas he looked fearless from afar. Hearing him stumble slightly over his phrasing, I suspected he too was swallowing sharper truths out of fear of baseless accusations, settling for more conciliatory words. Much later he asked whether I had noticed boys his own age mocking his remarks afterward. Wanting to pretend ignorance because the truth was hard to voice—wanting simply to affirm his courage—I admitted, <em>"Of course. They sneered that they owed no such responsibility, acting completely free of social judgment when we all know that’s a lie."</em></p>
+
+      <p>I couldn’t recall whether my words cheered Haoran, only how seriously he took such matters—a young man speaking words he deemed vital beneath stares and sideways glances on a summer afternoon, glinting like an oracle between warmth and chill. I thought of the little girl selling woven pouches and her father, and the watermelon vendor wheeling away an unsold cartload after smashing one melon himself—all sealed inside this summer’s archive. History’s official chronicles would surely leave no trace of our faint footsteps decades hence, yet might these archives still count as genuine historical records—like the older unsold models behind Klara holding ancient, authentic memories, waiting for someone someday to unroll these sealed scrolls and read the unvarnished local gazetteer of a city beneath countless night skies, all the trivial remnants spared after collective memory was erased?</p>
+
+      <p>I told Haoran that back then I remembered only praying in hotel rooms with friends for school reopening to be delayed, television broadcasts feeling unreal, almost mocking. <em>My dear</em>, just as others watched young people dancing in bars while you watched elderly women hauling carts beneath heavy streetlamps, all of us long to be remembered and fear abandonment, even as a single dewdrop in a vast world. Strictly speaking, none of it was necessary—yet you gazed deeply into those abysses all the same. As you said, we needn’t shoulder fabricated guilt while bound in our own shackles, yet these glimmers of human decency may one day flare like white phosphorus. Remembering the cliché from childhood essays—<em>The world does not lack beauty, only eyes to discover it</em>—I thought those sparks might reflect the pupils that once watched them: everyone owns such a pair of eyes, though I never knew who would truly be lit by them.</p>
+
+      <p>Traffic thickened, cars jamming the fork in the road. Looking down from above the city, I wondered whether the dark band between those two commercial districts now glowed bright as a golden sea—elderly cart-pullers and vendors with unsold bowls of chilled shrimp jelly in their coolers, hands trembling or backs bent, blending into the current. I had never believed anything could make them visible in the dark, yet glancing into the rearview mirror where golden streams of headlights converged, those yellow beams lit them up unmistakably. For an instant I wanted to call Haoran—it felt too astonishing not to share—before lowering my phone, unwilling to intrude abruptly.</p>
+
+      <p>I remembered passing Three Gorges Square countless times in childhood before overpasses or the railway station existed; now, carried down that golden river by my driver, I glimpsed a younger self waving from the curb, surrounded by street hawkers, clutching a few sweat-dampened bills. Never had I imagined leaving here and having to stoop to see it again—like waves pushing me forward until I stepped out of the car and my mother asked, <em>"Hasn’t it been a long time since you came here?"</em> Looking around with delight, I would exclaim how lively and earthy it felt, saying I thought all of it had vanished since I hadn’t seen it in years—wondering whether my mother recognized this place years later, the unattended shoulder poles and rickety handcarts. Repeating <em>"It’s been so long since I came here"</em> sounded cruel, after all—because they had never disappeared.</p>
+
+      <p>Returning home, I set down my newly bought crossbody bag—its faux leather genuinely soft to the touch—and switched on the air-conditioner. My body felt transparent and weightless, rising once more above the city on gentle currents of cool air as the two giant pools of light dimmed and dissolved into darkness. One by one I counted faintly lit houses—some low with small gardens, others patched with decay, looking stranded and helpless—not out of fear of losing anything, only wanting to know which golden current I might stir, and where they would be.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
