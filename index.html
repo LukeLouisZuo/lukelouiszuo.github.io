@@ -6,7 +6,7 @@
   <title>LUKE ZUO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,12 +33,12 @@
   <!-- Full-Bleed Architectural Editorial Grid -->
   <main class="full-grid">
 
-<!-- 01. Featured Section: Lukerature (Full-Width Asymmetric Split) -->
+<!-- 01. Featured Section: Lukerature -->
     <section class="grid-section featured-journal" id="lukerature">
       <div class="journal-text">
         <div class="section-meta">
           <span class="index-num">01</span>
-          <span class="category-tag">JOURNAL · WOMEN'S LITERATURE & CRITICISM</span>
+          <span class="category-tag">JOURNAL · WOMEN'S LITERATURE &amp; CRITICISM</span>
         </div>
         <h2 class="section-heading">Lukerature</h2>
         <p class="placeholder-note">
@@ -47,79 +47,210 @@
         <div class="section-action">EXPLORE ISSUE ARCHIVE →</div>
       </div>
 
-      <!-- 右侧：丰富版实体刊物看板 -->
+      <!-- 右侧：艺术刊物看板 -->
       <div class="journal-visual">
-        <div class="journal-board">
-          
-          <!-- 顶部刊号栏 -->
-          <div class="board-header">
+        <style>
+          .lk-board {
+            background-color: #faf9f6;
+            border: 1px solid #e5e3dc;
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          }
+          .lk-board-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            color: #9a9992;
+            border-bottom: 1px solid #eceae2;
+            padding-bottom: 10px;
+          }
+          .lk-board-main {
+            display: grid;
+            grid-template-columns: 1.35fr 0.75fr;
+            gap: 26px;
+            align-items: center;
+          }
+          .lk-kicker-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+          }
+          .lk-kicker-text {
+            font-size: 9px;
+            letter-spacing: 0.16em;
+            color: #4a665a;
+            font-weight: 500;
+          }
+          .lk-art-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 21px;
+            font-weight: 500;
+            line-height: 1.28;
+            color: #1c1c1a;
+            margin-bottom: 12px;
+            letter-spacing: 0.01em;
+          }
+          .lk-art-title em {
+            font-family: "Playfair Display", Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: #2b463c;
+          }
+          .lk-summary {
+            font-family: "EB Garamond", Georgia, serif;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #555450;
+            margin-bottom: 16px;
+          }
+          .lk-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+          }
+          .lk-keywords span {
+            font-size: 8.5px;
+            letter-spacing: 0.13em;
+            color: #7c7b75;
+            border: 1px solid #e2e0d8;
+            background: #ffffff;
+            padding: 3px 8px;
+          }
+          .lk-plate {
+            background: #ffffff;
+            padding: 7px 7px 8px;
+            border: 1px solid #e4e2da;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+          }
+          .lk-plate img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+            display: block;
+          }
+          .lk-plate-cap {
+            display: block;
+            margin-top: 7px;
+            font-family: "EB Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 10.5px;
+            color: #8c8b84;
+            text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .lk-toc {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #eceae2;
+            padding-top: 14px;
+          }
+          .lk-toc-col {
+            padding-right: 14px;
+            border-right: 1px solid #eceae2;
+          }
+          .lk-toc-col:not(:first-child) {
+            padding-left: 14px;
+          }
+          .lk-toc-col:last-child {
+            border-right: none;
+            padding-right: 0;
+          }
+          .lk-toc-head {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+          }
+          .lk-toc-num {
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            font-size: 13px;
+            color: #2b463c;
+          }
+          .lk-toc-name {
+            font-size: 10.5px;
+            font-weight: 500;
+            color: #222220;
+            letter-spacing: 0.02em;
+          }
+          .lk-toc-desc {
+            font-size: 10px;
+            line-height: 1.5;
+            color: #82817b;
+          }
+          @media (max-width: 768px) {
+            .lk-board-main, .lk-toc { grid-template-columns: 1fr; gap: 14px; }
+            .lk-toc-col { border-right: none; border-bottom: 1px solid #eceae2; padding: 0 0 10px 0 !important; }
+            .lk-toc-col:last-child { border-bottom: none; padding-bottom: 0 !important; }
+          }
+        </style>
+
+        <div class="lk-board">
+          <div class="lk-board-top">
             <span>LUKERATURE · VOL. I / NO. 1</span>
-            <span>ARCHIVE REF. LK-2026-01</span>
-            <span>INAUGURAL ISSUE</span>
+            <span>REF. LK-2026</span>
           </div>
 
-          <!-- 中部主视觉：左侧专题导读 + 右侧实拍书封 -->
-          <div class="board-body">
-            <div class="board-editorial">
-              <div class="stamp-row">
-                <svg width="20" height="26" viewBox="0 0 24 30" fill="none" stroke="#2b463c" stroke-width="1.5">
+          <div class="lk-board-main">
+            <div>
+              <div class="lk-kicker-row">
+                <svg width="16" height="20" viewBox="0 0 24 30" fill="none" stroke="#2b463c" stroke-width="1.5">
                   <path d="M3 2V26C8 24 16 24 21 26V6C16 4 8 4 3 6" />
                   <path d="M8 4V15L10.5 13L13 15V4" fill="#2b463c" />
                 </svg>
-                <span class="dossier-label">DOSSIER · ON KIM AE-RAN (김애란)</span>
+                <span class="lk-kicker-text">DOSSIER · ON KIM AE-RAN (김애란)</span>
               </div>
 
-              <h3 class="board-title">Porous Walls: Acoustic Precarity and Domestic Silence</h3>
-              
-              <p class="board-abstract">
-                Tracing the fragile boundaries of sound across Kim Ae-ran’s oeuvre—from Seoul’s semi-basement rooms to quiet apartments—this inaugural dossier examines how thin walls, appliance hums, and domestic silence shape contemporary women's interiority.
+              <h3 class="lk-art-title"><em>Porous Walls:</em> Acoustic Precarity &amp; Domestic Silence</h3>
+
+              <p class="lk-summary">
+                Tracing the fragile boundaries of sound across Kim Ae-ran’s oeuvre—from Seoul’s semi-basement rooms to quiet apartments—examining how thin walls and domestic silence shape women's interiority.
               </p>
 
-              <!-- 学术关键词微标签 -->
-              <div class="board-tags">
+              <div class="lk-keywords">
                 <span>SOUND STUDIES</span>
                 <span>DOMESTIC SPACE</span>
                 <span>WORLD LITERATURE</span>
               </div>
             </div>
 
-            <div class="board-photo-wrap">
-              <div class="photo-top-tag">PLATE I / PRIMARY EDITION</div>
+            <div class="lk-plate">
               <img src="kim-cover.jpg" alt="My Brilliant Life by Ae-ran Kim">
-              <div class="photo-caption-row">
-                <span>KIM AE-RAN</span>
-                <span>FIG. 01 — ARCHIVAL COPY</span>
-              </div>
+              <span class="lk-plate-cap">Fig. 01 — My Brilliant Life</span>
             </div>
           </div>
 
-          <!-- 底部三栏学术目录（带副标题与竖向分割线） -->
-          <div class="board-toc">
-            <div class="toc-item">
-              <div class="toc-head">
-                <span class="toc-num">01</span>
-                <span class="toc-title">Thin-Walled Intimacy</span>
+          <div class="lk-toc">
+            <div class="lk-toc-col">
+              <div class="lk-toc-head">
+                <span class="lk-toc-num">01</span>
+                <span class="lk-toc-name">Thin-Walled Intimacy</span>
               </div>
-              <p class="toc-sub">Shared breath, urban precarity, and auditory boundaries in Seoul’s rental rooms.</p>
+              <p class="lk-toc-desc">Shared breath and auditory boundaries in Seoul’s rental rooms.</p>
             </div>
 
-            <div class="toc-item">
-              <div class="toc-head">
-                <span class="toc-num">02</span>
-                <span class="toc-title">Appliance Hums &amp; Aphasia</span>
+            <div class="lk-toc-col">
+              <div class="lk-toc-head">
+                <span class="lk-toc-num">02</span>
+                <span class="lk-toc-name">Appliance Hums &amp; Aphasia</span>
               </div>
-              <p class="toc-sub">Domestic machines and acoustic stillness in the wake of private grief.</p>
+              <p class="lk-toc-desc">Domestic machines and acoustic stillness after private grief.</p>
             </div>
 
-            <div class="toc-item">
-              <div class="toc-head">
-                <span class="toc-num">03</span>
-                <span class="toc-title">Comparative Acoustics</span>
+            <div class="lk-toc-col">
+              <div class="lk-toc-head">
+                <span class="lk-toc-num">03</span>
+                <span class="lk-toc-name">Comparative Acoustics</span>
               </div>
-              <p class="toc-sub">Resonances of domestic silence across global women’s fiction.</p>
+              <p class="lk-toc-desc">Resonances of domestic silence in global women’s fiction.</p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
