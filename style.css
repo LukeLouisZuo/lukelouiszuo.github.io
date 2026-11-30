@@ -306,110 +306,174 @@ body {
     gap: 18px;
   }
 }
-/* 刊物实体看板样式 */
+/* 刊物实体看板样式（丰富编辑部版） */
 .journal-board {
   background-color: #f9f8f4;
   border: 1px solid #dcdad3;
   padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  gap: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.035);
 }
 
 .board-header {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.16em;
   color: var(--ink-gray);
-  border-bottom: 1px solid #e5e3dc;
+  border-bottom: 1px solid #e4e2da;
   padding-bottom: 12px;
 }
 
 .board-body {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 24px;
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: 28px;
   align-items: center;
 }
 
-.board-stamp {
-  margin-bottom: 10px;
+.stamp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.board-kicker {
+.dossier-label {
   font-size: 10px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   color: var(--accent-sage);
-  margin-bottom: 8px;
+  font-weight: 500;
 }
 
 .board-title {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 600;
-  line-height: 1.25;
-  margin-bottom: 10px;
+  line-height: 1.22;
+  margin-bottom: 12px;
+  color: var(--ink-black);
 }
 
 .board-abstract {
   font-size: 12.5px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink-body);
+  margin-bottom: 16px;
 }
 
+/* 学术关键词微标签 */
+.board-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board-tags span {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-gray);
+  border: 1px solid #dcdad2;
+  background-color: #ffffff;
+  padding: 4px 8px;
+}
+
+/* 右侧实拍书封卡片 */
 .board-photo-wrap {
   background: #ffffff;
-  padding: 8px 8px 10px;
-  border: 1px solid #e2e0d8;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  padding: 8px 10px 10px;
+  border: 1px solid #e0ded6;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.photo-top-tag {
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
+  color: #9b9b95;
+  margin-bottom: 6px;
 }
 
 .board-photo-wrap img {
   width: 100%;
-  height: 240px;
+  height: 235px;
   object-fit: cover;
   object-position: center;
   display: block;
 }
 
-.photo-caption {
-  display: block;
+.photo-caption-row {
+  display: flex;
+  justify-content: space-between;
   margin-top: 8px;
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 8.5px;
+  letter-spacing: 0.13em;
   color: var(--ink-gray);
-  text-align: right;
 }
 
+/* 底部三栏目录（带竖向细线与副标题） */
 .board-toc {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  border-top: 1px solid #e5e3dc;
-  padding-top: 14px;
+  border-top: 1px solid #e4e2da;
+  padding-top: 16px;
 }
 
 .toc-item {
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--ink-body);
+  padding-right: 16px;
+  border-right: 1px solid #e4e2da;
+}
+
+.toc-item:not(:first-child) {
+  padding-left: 16px;
+}
+
+.toc-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.toc-head {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
 .toc-num {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent-sage);
+}
+
+.toc-title {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-black);
+  letter-spacing: 0.02em;
+}
+
+.toc-sub {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-gray);
 }
 
 @media (max-width: 768px) {
   .board-body,
   .board-toc {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .toc-item {
+    border-right: none;
+    border-bottom: 1px solid #e4e2da;
+    padding: 0 0 12px 0 !important;
+  }
+  .toc-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0 !important;
   }
 }
