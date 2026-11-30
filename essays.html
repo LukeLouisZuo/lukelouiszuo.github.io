@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESSAYS — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 散文总览容器：更宽阔的双栏阅读策展空间 */
+    .essays-archive {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 28px 120px;
+    }
+
+    /* 顶部非对称刊头 */
+    .essays-header {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #1c1c1a;
+    }
+
+    .essays-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 14px;
+    }
+
+    .essays-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #161615;
+      line-height: 1.15;
+    }
+
+    .essays-intro {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #5e5d58;
+      margin: 0;
+    }
+
+    /* 主题分类筛选条（适合未来散文增多时快速分类浏览） */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 44px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e6e4dd;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 0 0 4px 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.is-active {
+      color: #161615;
+      border-bottom-color: #2b463c;
+      font-weight: 400;
+    }
+
+    /* 双栏独立卡片网格（与小说的单栏清单形成鲜明对比） */
+    .essays-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .essay-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #faf9f6;
+      border: 1px solid #e4e2da;
+      padding: 34px 32px 30px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+
+    .essay-card:hover {
+      background-color: #ffffff;
+      border-color: #2b463c;
+      transform: translateY(-3px);
+    }
+
+    .essay-card.is-hidden {
+      display: none;
+    }
+
+    .essay-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    .essay-roman {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #2b463c;
+      letter-spacing: 0.04em;
+    }
+
+    .essay-card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: #161615;
+      margin: 0 0 10px 0;
+      transition: color 0.25s ease;
+    }
+
+    .essay-card:hover .essay-card-title {
+      color: #2b463c;
+    }
+
+    .essay-subtitle {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+      margin: 0 0 20px 0;
+    }
+
+    .essay-excerpt {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.76;
+      color: #464541;
+      padding-left: 14px;
+      border-left: 1.5px solid #d5d2c8;
+      margin: 0 0 28px 0;
+    }
+
+    .essay-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #eceae2;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    .essay-read-link {
+      color: #2b463c;
+      font-weight: 400;
+    }
+
+    @media (max-width: 760px) {
+      .essays-archive {
+        padding: 44px 20px 84px;
+      }
+      .essays-header {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .essays-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .essay-card {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文总览主区 -->
+  <main class="essays-archive">
+    <header class="essays-header">
+      <div>
+        <span class="essays-kicker">03 · NON-FICTION &amp; CRITICISM</span>
+        <h1 class="essays-title">Essays</h1>
+      </div>
+      <p class="essays-intro">Personal essays, cultural reflections, and epistolary notes—attending to bodily vulnerability, familial time, urban visibility, and intellectual kinship.</p>
+    </header>
+
+    <!-- 主题筛选栏（以后散文增多时可直接按类别过滤） -->
+    <div class="filter-bar" role="tablist" aria-label="Essay Categories">
+      <button class="filter-btn is-active" data-filter="all">ALL ESSAYS (04)</button>
+      <button class="filter-btn" data-filter="memoir">MEMOIR &amp; BODY</button>
+      <button class="filter-btn" data-filter="critique">URBAN &amp; CRITIQUE</button>
+      <button class="filter-btn" data-filter="letters">LETTERS &amp; TRIBUTES</button>
+    </div>
+
+    <!-- 双栏散文卡片网格 -->
+    <section class="essays-grid">
+      <!-- I. 气胸 -->
+      <a href="essay-01.html" class="essay-card" data-category="memoir">
+        <div>
+          <div class="essay-card-top">
+            <span class="essay-roman">Essay I</span>
+            <span>MEMOIR &amp; BODY</span>
+          </div>
+          <h2 class="essay-card-title">Pneumothorax</h2>
+          <p class="essay-subtitle">Notes on breath, somatic rupture, and growing up</p>
+          <p class="essay-excerpt">A quiet reckoning with a collapsed lung and the sudden fragility of the teenage body—tracing how physical pain reshapes one’s cadence of breathing, silence, and memory.</p>
+        </div>
+        <div class="essay-card-footer">
+          <span>2020–2026</span>
+          <span class="essay-read-link">READ ESSAY →</span>
+        </div>
+      </a>
+
+      <!-- II. 暮鼓 -->
+      <a href="essay-02.html" class="essay-card" data-category="memoir">
+        <div>
+          <div class="essay-card-top">
+            <span class="essay-roman">Essay II</span>
+            <span>MEMOIR &amp; KINSHIP</span>
+          </div>
+          <h2 class="essay-card-title">Evening Drum</h2>
+          <p class="essay-subtitle">On my maternal grandfather and the weight of aging</p>
+          <p class="essay-excerpt">An intimate portrait of my grandfather’s slow twilight—observing how years settle into domestic routines, fading footsteps, and the unspoken tenderness between generations.</p>
+        </div>
+        <div class="essay-card-footer">
+          <span>2020–2026</span>
+          <span class="essay-read-link">READ ESSAY →</span>
+        </div>
+      </a>
+
+      <!-- III. 夜之明面 -->
+      <a href="essay-03.html" class="essay-card" data-category="critique">
+        <div>
+          <div class="essay-card-top">
+            <span class="essay-roman">Essay III</span>
+            <span>URBAN &amp; CRITIQUE</span>
+          </div>
+          <h2 class="essay-card-title">The Bright Side of Night</h2>
+          <p class="essay-subtitle">Reflections on the city, privilege, and the politics of seeing</p>
+          <p class="essay-excerpt">An inquiry into nocturnal urban landscapes and class visibility—examining who gets to inhabit the illuminated city in comfort, and who remains unseen in its shadows.</p>
+        </div>
+        <div class="essay-card-footer">
+          <span>2020–2026</span>
+          <span class="essay-read-link">READ ESSAY →</span>
+        </div>
+      </a>
+
+      <!-- IV. Daisy -->
+      <a href="essay-04.html" class="essay-card" data-category="letters">
+        <div>
+          <div class="essay-card-top">
+            <span class="essay-roman">Essay IV</span>
+            <span>LETTERS &amp; TRIBUTES</span>
+          </div>
+          <h2 class="essay-card-title">For Daisy</h2>
+          <p class="essay-subtitle">A birthday letter for my closest friend and mentor</p>
+          <p class="essay-excerpt">Written in celebration of Daisy—a meditation on intellectual companionship, guidance, and the rare grace of a friendship that bridges teacher and kindred spirit.</p>
+        </div>
+        <div class="essay-card-footer">
+          <span>2020–2026</span>
+          <span class="essay-read-link">READ ESSAY →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+  <!-- 分类筛选交互脚本 -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const essayCards = document.querySelectorAll('.essay-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        const selected = btn.getAttribute('data-filter');
+        essayCards.forEach(card => {
+          if (selected === 'all' || card.getAttribute('data-category') === selected) {
+            card.classList.remove('is-hidden');
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
