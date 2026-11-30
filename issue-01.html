@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOL. I / NO. 1 — LUKERATURE | LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与首页 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 独立期刊文章阅读容器 */
+    .article-shell {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 64px 28px 110px;
+    }
+
+    /* 顶部返回与刊号元数据 */
+    .article-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 题头信息 */
+    .article-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .article-dossier-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .article-main-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: #161615;
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+    .article-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #7a7974;
+    }
+
+    /* 摘要框 */
+    .abstract-box {
+      background-color: #faf9f6;
+      border: 1px solid #e6e4dd;
+      padding: 28px 34px;
+      margin-bottom: 54px;
+    }
+    .abstract-label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #2b463c;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .abstract-box p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.78;
+      color: #3a3a37;
+      text-align: justify;
+    }
+
+    /* 正文排印 */
+    .article-body h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: #161615;
+      margin: 54px 0 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .article-body p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 17.5px;
+      line-height: 1.85;
+      color: #222220;
+      margin-bottom: 24px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* 文末刊记 */
+    .article-colophon {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: 40px 20px 80px;
+      }
+      .article-main-title {
+        font-size: 25px;
+      }
+      .abstract-box {
+        padding: 20px;
+      }
+      .article-body p {
+        font-size: 16.5px;
+        text-align: left;
+      }
+      .article-colophon {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / ARCHIVE</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature" class="active-link">LUKERATURE</a>
+      <a href="index.html#fiction">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 论文正文区 -->
+  <main class="article-shell">
+    <div class="article-top-bar">
+      <a href="index.html" class="back-link">← RETURN TO INDEX</a>
+      <span>LUKERATURE · VOL. I / NO. 1 · REF. LK-2026</span>
+    </div>
+
+    <header class="article-header">
+      <span class="article-dossier-tag">INAUGURAL DOSSIER · ON KIM AE-RAN (김애란)</span>
+      <h1 class="article-main-title">Porous Walls: Acoustic Precarity and Domestic Silence in Kim Ae-ran’s Fiction</h1>
+      <div class="article-byline">By Luke Zuo · Spring / Summer 2026</div>
+    </header>
+
+    <!-- 摘要 -->
+    <section class="abstract-box">
+      <span class="abstract-label">ABSTRACT</span>
+      <p>In contemporary South Korean literature, the architectural space of the urban margin—the semi-basement (<em>banjiha</em>), the rooftop room (<em>oktapbang</em>), and the aging studio apartment—has frequently been analyzed through visual, sociological, and political-economic lenses. Yet in the fiction of Kim Ae-ran, class precarity, maternal memory, and gendered interiority are registered most acutely through the ear. Drawing on sound studies (R. Murray Schafer, Brandon LaBelle), Gaston Bachelard’s phenomenology of domestic space, and feminist affect theory, this essay examines how Kim constructs an aesthetics of "acoustic precarity," in which porous walls dissolve the bourgeois boundary between public exposure and private sanctuary. Across three interlocking registers—thin-walled intimacy in Seoul’s precarious rental rooms, the mechanical hum of domestic appliances and maternal labor in the aftermath of private grief, and cross-linguistic resonances of silence across global women’s fiction—this study argues that Kim reclaims auditory vulnerability not merely as a symptom of neoliberal urban alienation, but as an ethical mode of attentiveness, bodily memory, and quiet endurance.</p>
+    </section>
+
+    <!-- 正文主体 -->
+    <article class="article-body">
+      <h2>Introduction: The Architecture of the Audible</h2>
+
+      <p>To inhabit the margins of Seoul in Kim Ae-ran’s fiction is to live without an acoustic border. In his classic phenomenological study <em>The Poetics of Space</em>, Gaston Bachelard idealizes the house as a "felicitous space" that shelters the daydreamer, protects the interior self from the storms of the external world, and consolidates human memory within thick, protective walls. Yet Bachelard’s bourgeois home—cellar to attic, grounded in architectural permanence—presupposes an acoustic insulation that is fundamentally unavailable to the precarious subjects of twenty-first-century East Asian megacities. While modern domesticity in South Korea has long been marketed around the promise of concrete enclosure—a keypad-locked steel door, double-glazed windows, an insulated apartment unit that buffers the nuclear family from the chaos of compressed modernity—Kim Ae-ran’s protagonists occupy dwellings whose walls behave less like barriers than like permeable membranes. Footsteps echoing up a concrete stairwell, the sudden rush of water through an upstairs drainage pipe, a neighbor’s muffled sobs at two in the morning, or the low-frequency vibration of an aging refrigerator compressor continually breach the threshold of the self. In these spaces, privacy is never an architectural given; it is a fragile, ongoing acoustic negotiation.</p>
+
+      <p>Since her debut in the early 2000s—beginning with her acclaimed early stories collected in <em>Run, Dad</em> (2005) and <em>Saliva</em> (2007)—Kim Ae-ran has chronicled the precarious lives of young provincial migrants, part-time service workers, grieving parents, and solitary women navigating the aftermath of the 1997 Asian Financial Crisis and the subsequent neoliberalization of South Korean society. Critics have rightly celebrated her wry, bittersweet humor, her crystalline lexical precision, and her acute sensitivity to material precarity—the worn soles of cheap shoes, the condensation on basement windows, the meager contents of a convenience-store dinner. However, what remains critically underexplored is the sonic architecture underlying her narratives. As sound theorist Brandon LaBelle argues in <em>Acoustic Territories</em>, sound is inherently relational and leaky; it refuses to stay within designated spatial containers, thereby exposing the porousness of social boundaries and power hierarchies. By shifting critical attention from what Kim’s characters see to what they are forced to hear—and, equally crucially, what they swallow and dare not vocalize—we uncover a distinct poetics of domestic sound. In Kim’s literary universe, sound is never neutral background ambiance; it is the primary sensory medium through which economic inequality, gendered affective labor, and unspoken grief materialize inside the home.</p>
+
+      <h2>I. Thin-Walled Intimacy: Shared Breath, Auditory Surveillance, and Bodily Memory</h2>
+
+      <p>In Kim Ae-ran’s early and mid-career stories—particularly those set in <em>gosiwon</em> (windowless exam-prep cubicles), rooftop shacks, and aging multi-family villas—architectural density produces an uncanny form of involuntary intimacy. When partitions are constructed of thin plywood, hollow brick, or uninsulated drywall, sound refuses to respect property lines or legal deeds. In stories such as "Who Are You?" and "How Are You Doing This Summer?", characters become unwilling auditory witnesses to the bodily and emotional lives of strangers living inches away. In such environments, the ear becomes hyper-vigilant, functioning as an involuntary cartographic instrument that maps the invisible presence of neighbors through creaking floorboards, the metallic click of a gas stove igniter, and nocturnal coughing. Acoustic precarity here denotes a structural condition in which one’s sensory autonomy is compromised by rent: the cheaper the room, the thinner the wall, and the greater the exposure to the unfiltered acoustic debris of others’ survival.</p>
+
+      <p>Yet Kim deliberately complicates any reductive sociological reading of acoustic intrusion as purely alienating or oppressive. Instead, thin-walled living in her fiction generates an ambivalent, tender ethics of "shared breath." When a solitary young protagonist lies awake in the dark of a cramped room, listening to the faint rustle of a neighbor turning over in bed, the rhythmic scraping of a toothbrush, or the solitary clatter of a single metal spoon against a stainless-steel rice bowl, auditory proximity fosters an unspoken, non-visual solidarity among the urban precariat. The acoustic leak pierces the suffocating isolation of metropolitan anonymity, reminding the solitary subject that she is not entirely alone in her nocturnal endurance. Even when neighbors never exchange a word in the narrow hallway, their overlapping domestic rhythms compose an involuntary chorus of survival.</p>
+
+      <p>At the same time, however, this architectural porousness imposes a rigorous, gendered regime of self-censorship. To live behind thin walls is to inhabit an acoustic panopticon where every sigh, footstep, or muffled sob risks trespassing upon another’s exhaustion. Kim’s female protagonists repeatedly internalize a form of "acoustic discipline": they learn how to walk across linoleum floors without letting their heels touch down, how to turn a doorknob slowly so the latch does not click, how to muffle their weeping into a folded towel, and how to swallow their voices so as not to burden—or invite the moral judgment of—unseen neighbors. In "Knife Marks" (<em>Kaljaguk</em>), this acoustic attentiveness expands into a profound genealogy of maternal labor. The narrator recalls the rhythmic, percussive <em>thwack-thwack-thwack</em> of her mother’s kitchen knife against a wooden cutting board—a sound that anchored the household’s daily temporality while simultaneously concealing the mother’s physical exhaustion and silent endurance. When the daughter later hears a similar chopping rhythm echoing from a neighboring apartment, domestic sound bridges generational and spatial divides, transforming the thin wall from a site of class shame into an archive of shared female resilience.</p>
+
+      <h2>II. Appliance Hums and Aphasia: Mechanical Stillness and Infrastructural Isolation</h2>
+
+      <p>If Kim’s earlier stories foreground the horizontal bleed of human noises across crowded urban tenements, her later works—most notably those collected in <em>Where Would You Like to Go?</em> (2017) and <em>The Youngest of Them All</em>—turn inward and vertical, examining the acoustic aftermath of private catastrophe and infrastructural failure. In "The Winter Solstice" (<em>Ip-dong</em>), where a married couple struggles to inhabit a middle-class apartment hollowed out by the sudden accidental death of their young child, the architecture is no longer thin-walled; ironically, the very concrete insulation that signifies upward mobility now traps the grieving parents inside an echo chamber of unbearable silence. Human speech collapses into functional aphasia. Language proves structurally inadequate to the weight of bereavement; conversations dwindle into guarded, monosyllabic exchanges ("Did you eat?", "Turn off the light"), and silence settles over the living room like a physical sediment.</p>
+
+      <p>In this vacuum of human voice, domestic appliances assume an uncanny, almost animate acoustic agency. Drawing on R. Murray Schafer’s concept of the "keynote sound"—the continuous, often unconscious tonal background that defines a habitat’s emotional climate—we can see how Kim elevates mundane household machines into the sole auditory witnesses of domestic survival. The low, persistent 60-hertz hum of the refrigerator compressor, the cyclical whir and spin of the washing machine, the dry ticking of a wall clock, and the gentle, pressurized hiss of an electric rice cooker punctuate the paralyzed interior. Crucially, Kim refuses to romanticize silence as serene spiritual transcendence. Rather, she renders domestic silence heavy, viscous, and saturated with mechanical drone. The refrigerator’s hum operates as an indifferent sonic tether to linear, calendrical time: even when a family’s emotional timeline has been violently severed, the machine continues its automated cycle of cooling, humming, and defrosting. For Kim’s grieving female protagonists, listening to these mechanical frequencies becomes a survival technique—a quiet, non-verbal calibration of grief when spoken words have lost all purchase on reality.</p>
+
+      <p>Conversely, when this domestic infrastructure fails or turns hostile, the sudden shift in acoustic register exposes the sheer fragility of urban life. In "Goliath in the Water" (<em>Mul-sok-ui Golliat</em>), set in a half-demolished apartment complex slated for redevelopment during a relentless monsoon, the disappearance of everyday appliance hums signals total social abandonment. As electricity is cut and neighbors vacate the building, the familiar domestic soundscape is replaced by the ominous acoustic roar of rising floodwaters echoing up the concrete stairwell and the groaning of waterlogged foundations. Trapped inside a darkening apartment with his mother, the young protagonist experiences the building itself transforming from a shelter into a resonant acoustic chamber of impending catastrophe. Whether through the monotonous drone of a working refrigerator in a grief-stricken flat or the terrifying rush of floodwater in an abandoned stairwell, Kim demonstrates that domestic soundscapes register the exact threshold between precarious continuity and existential collapse.</p>
+
+      <h2>III. Comparative Acoustics: Resonances Across Korean and Global Women’s Fiction</h2>
+
+      <p>Placing Kim Ae-ran’s acoustic sensibility within a broader constellation of contemporary South Korean and world literature reveals that her preoccupation with domestic sound is neither an idiosyncratic stylistic motif nor a purely local sociological observation. Rather, it participates in a transnational feminist literary project that interrogates how gendered subjectivity, historical trauma, and class inequality are inscribed into the sonic fabric of everyday life. Within South Korea, contemporary women’s fiction has forged a rich, polyphonic spectrum of acoustic politics, in which silence and noise operate as contested sites of agency. In Han Kang’s <em>The Vegetarian</em> (2007), Yeong-hye’s progressive withdrawal from spoken language—culminating in her near-total muteness inside a psychiatric institution—constitutes a radical, corporeal refusal of patriarchal consumption and familial violence. Han extends this inquiry in <em>The White Book</em> (2016) and <em>Human Acts</em> (2014), where silence is transformed into an elegiac, snow-covered threshold between the living and the dead, marking the point where state violence and infant mortality exceed the expressive capacity of language. Choi Eun-young, in collections such as <em>Shoko’s Smile</em> (2016) and <em>Bright Night</em> (2021), adopts a quieter, relational register: her narratives locate unspoken historical grief, queer intimacy, and intergenerational female solidarity within the hesitations, conversational pauses, and ambient stillness of ordinary living rooms. Even in the speculative fiction of Kim Choyup—most notably <em>If We Cannot Move at the Speed of Light</em> (2019)—sensory disability and technological mediation become vehicles for rethinking how marginalized bodies perceive and translate auditory worlds across profound cognitive and temporal divides.</p>
+
+      <p>Where Han Kang pushes silence toward metaphysical and somatic rupture, Choi Eun-young inflects it with tender melancholia, and Kim Choyup projects it onto speculative horizons, Kim Ae-ran’s singular contribution lies in anchoring domestic sound and silence firmly within the material, architectural, and infrastructural realities of late-capitalist urbanism. Her characters do not retreat into transcendent muteness; they remain trapped inside concrete boxes where the acoustic bleed of class inequality cannot be shut out. Crucially, Kim also extends this domestic acoustic politics to the macro-historical fate of marginalized languages. In her celebrated story "The Future of Silence" (<em>Chimmuk-ui Mirae</em>), narrated from the perspective of a museum specimen of extinct sounds, the disappearance of an indigenous minority tongue is framed through the exact same dynamics of involuntary exposure, spatial displacement, and infrastructural neglect that govern Seoul’s semi-basement rooms. Whether chronicling a dying language archived behind museum glass or a migrant worker swallowing her sobs behind a plywood partition, Kim insists that who gets to be heard—and whose acoustic environment is protected from intrusion—is fundamentally a question of power.</p>
+
+      <p>Beyond East Asia, Kim’s porous domestic soundscapes enter into illuminating dialogue with European and Anglophone women writers who have dismantled Virginia Woolf’s famous bourgeois premise—that a woman requires "a room of one’s own" with a lock on the door in order to think and write—by exposing what happens when that room lacks acoustic insulation. One thinks first of Natalia Ginzburg’s <em>Family Lexicon</em> (<em>Lessico famigliare</em>, 1963), set in Mussolini’s Turin, where the domestic interior functions as a resonant echo chamber of antifascist survival. In Ginzburg’s memoir-novel, familial belonging is woven out of recurring catchphrases, vocal tics, and idiosyncratic tonal inflections; when fascist state propaganda saturates the public sphere with bombastic noise, these intimate, murmured domestic sounds preserve a clandestine archive of memory and resistance. In a markedly different register, Jenny Offill’s <em>Dept. of Speculation</em> (2014) employs aphoristic, white-space-laden fragments to enact the interrupted acoustics of contemporary motherhood and urban apartment living. In Offill’s Brooklyn flat, the crying of an infant, the hiss of a radiator, and the muffled footsteps of upstairs neighbors continually fracture continuous intellectual reflection, transforming the text itself into a porous wall through which domestic contingency intrudes upon artistic ambition.</p>
+
+      <p>A parallel structural logic animates Rachel Cusk’s <em>Outline</em> trilogy (2014–2018) and Annie Ernaux’s auto-fictional inquiries (<em>A Woman’s Story</em>, <em>The Years</em>). Cusk’s narrator retreats into near-total vocal self-effacement, turning her own subjectivity into a resonant acoustic vessel that registers the confessions, anxieties, and domestic fractures of the strangers she encounters across London and Athens. Meanwhile, in Tove Ditlevsen’s <em>The Copenhagen Trilogy</em> (1967–1971) and Annie Ernaux’s chronicles of upward class mobility in postwar France, the acoustic texture of domestic space serves as an infallible barometer of class transition: moving from the raucous, uninsulated corridors of working-class tenements—where heavy footsteps, marital quarrels, and factory sirens collapse private and public time—into the hushed, carpeted stillness of middle-class apartments entails an uncanny sense of linguistic and sensory alienation. Across these disparate geographies, languages, and historical epochs, women’s writing refuses to dismiss domestic noise as trivial background detail. Instead, Kim Ae-ran and her global counterparts transform the overlooked sonic debris of everyday life—a dripping faucet, the percussive rhythm of a kitchen knife, a distant ambulance siren, a stifled sigh behind drywall—into a counter-archive of female consciousness, labor, and endurance.</p>
+
+      <h2>Conclusion: Toward a Feminist Micropolitics of Attentive Listening</h2>
+
+      <p>Ultimately, Kim Ae-ran’s fiction compels us to reimagine what it means to listen—and to be heard—in an era defined by architectural hyper-density, neoliberal precarity, and atomized urban existence. In <em>Listening</em> (<em>À l’écoute</em>), philosopher Jean-Luc Nancy distinguishes between merely <em>hearing</em> (a passive, cognitive decoding of information) and <em>listening</em> (a straining toward a possible meaning that is not immediately accessible, an openness to resonance that destabilizes the boundaries of the self). Across her oeuvre, Kim Ae-ran traces the difficult, ethical passage from involuntary hearing to attentive listening. By rendering concrete walls porous and domestic silence richly textured, her stories dismantle the liberal bourgeois fantasy of the self-contained, acoustically insulated individual who owns his space and controls his sensory borders.</p>
+
+      <p>Acoustic precarity in Kim’s literary universe begins as an acute symptom of structural inequality and gendered vulnerability: the inability to shut out the intrusive clamor of the city, the nocturnal exhaustion of one’s neighbors, or the echoing vacuum left behind by private bereavement. Yet through the quiet, unyielding precision of her prose, this very vulnerability is transfigured into a subtle feminist micropolitics. As Judith Butler argues in <em>Precarious Life</em>, the recognition of our shared bodily and sensory exposure to others forms the ethical precondition for non-violent coexistence and solidarity. In Kim’s narratives, to remain attuned to the steady 60-hertz hum of a refrigerator at three in the morning, to recognize the percussive cadence of a mother’s knife through a thin partition, to register the disappearance of an endangered tongue, or to hold silent, non-intrusive space for a stranger’s muffled weeping is to enact an ethics of care against the amnesiac speed of developmentalist modernity.</p>
+
+      <p>Within <em>Lukerature</em>’s inaugural dossier, Kim Ae-ran thus emerges not merely as a perceptive chronicler of contemporary Seoul’s precarious youth and grieving mothers, but as an indispensable cartographer of the quiet, resonant interiors where women endure, remember, and survive. In a literary and political landscape that frequently equates agency with loud declarative speech, Kim’s fiction reminds us that listening—patient, embodied, and porous—is itself a radical act of witness.</p>
+    </article>
+
+    <!-- 文末刊记 -->
+    <div class="article-colophon">
+      <span>PUBLISHED IN LUKERATURE · VOL. I / NO. 1</span>
+      <a href="index.html" class="back-link">BACK TO ARCHIVE →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
