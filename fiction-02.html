@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lightly Across Passing Time — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 章节与时空转折星号分隔 */
+    .scene-break {
+      text-align: center;
+      margin: 44px 0;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 16px;
+      letter-spacing: 0.6em;
+      color: #9a9992;
+      user-select: none;
+    }
+
+    /* 报纸连载选摘引文块 */
+    .chronicle-excerpt {
+      margin: 34px 0 0;
+      padding: 26px 30px;
+      background-color: #faf9f6;
+      border-left: 2px solid #2b463c;
+    }
+    .chronicle-excerpt p {
+      font-size: 17.2px;
+      line-height: 1.82;
+      color: #343430;
+      text-indent: 1.5em;
+      margin-bottom: 14px;
+    }
+    .chronicle-excerpt p:first-child {
+      text-indent: 0;
+    }
+    .chronicle-excerpt p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .chronicle-excerpt {
+        padding: 20px;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 短篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>SHORT FICTION · NO. 02 · 2020–2026</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">SPECULATIVE ROMANCE</span>
+      <h1 class="story-title">Lightly Across Passing Time</h1>
+      <div class="story-byline">By Langcheng Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">The Protocore Chimes began ringing at dusk that day. Climbing out along the inner passage of the stone staircase while gripping the recessed grooves in the roof beams, I heard their resonance for the very first time the instant my hand touched the warm clay tiles. Looking out from the main sanctuary across the royal capital of Philos—roughly toward the thirteenth shopfront counting from south to north—that was where the sound rose from, each chime answered immediately by a flash of firelight. It reminded me of an Earth phenomenon he had described to me years before: a meteorological event called lightning that always preceded the thunderous collision of differently charged clouds, causing people there to clap their hands over their ears the moment they saw the flash, as though faithfully honoring an ancient prophecy.</p>
+
+      <p>Affected by overcast stars surging along the magnetic field, the capital had entered its darkest period of gloom in a very long time, making the bursts of firelight across the city all the more dazzling—brighter even than the nights of ceaseless lanterns and firecrackers when senior brothers wed their brides. The city canals reflected shimmering ripples of flame, as though sun and moon shone together, trembling faintly with every strike of the chimes. For a moment I stood entranced atop the palace wall, unaware of the tiles vibrating beneath me as footsteps dissolved into the music.</p>
+
+      <p>"I guessed you’d come up here." His voice sounded somewhat abruptly behind me; only when he called my name did I turn around, realizing how long I had been standing there.</p>
+
+      <p>A bronze-toned note slip was tucked behind his back, its bottom corner fluttering in the evening breeze to reveal his handwriting. Composing myself, I gathered my skirt behind me and put on a stern expression. "You actually know about this place? What, have you been up here with someone from the Knights?"</p>
+
+      <p>Shen Xinghui gave a soft laugh. Only then did I notice a dusting of fine grit clinging to the silver-white wisps of hair at his temple, oddly mismatched with his crisp knight’s uniform. Unaware of my gaze, he answered, "Astraea Academy isn’t far from here—especially since the campus moved back to the old grounds after the northern indigenous uprising. Even though we never had classes here, when I came looking for you I figured you’d want a good vantage point for the Chime Rite." Stepping closer, he reached out to brush away the dust, earned a light rap from my knuckles in return, pressed down a smile, and added, "It wasn’t hard to guess. You didn’t want to go back yet, and if you need to return in a few days for the coronation, this isn’t too far to rush from. Besides, several of the masters who train the Chief Knights live nearby—if you get hungry or tired, you can always freeload a meal."</p>
+
+      <p>"Save your excuses. I don’t think you’re that clever—one of those old masters must have tipped you off." As I spoke, I lifted the hem of my skirt and walked along the roof ridge, my other hand resting in his grip with a show of slight effort.</p>
+
+      <p>The drums rolled on without pause. Beneath the dim sky, light and shadow flickered across Shen Xinghui’s face, sharpening his features beyond their usual lines; as he spoke on the way down the stairs, several syllables were swallowed by the clamor outside, leaving behind only the bare bones of sound. I hooked my arm through his. Instinctively he shifted his broadsword to his other side; as my forearm brushed his waist, I could tell distinctly that he had grown thinner again. Against the stone wall I caught the swaying shadow of his sword tassel. He had never told me who gave it to him, so I said nothing, as though an unspoken understanding lay between us—merely rubbing the smooth fabric at his waist with my thumb as we walked down in quiet companionship.</p>
+
+      <p>Although Philos’s energy reserves were visibly dwindling, the shuttle dispatched by the royal court to fetch us was still an old conventional-fuel model. Through the finely woven cabin tassels, the capital’s crisscrossing post roads and avenues unspooled beneath us. Shen Xinghui sat opposite me; stretching out my leg, I tapped the toe of my shoe against his boot, feeling the stiff leather.</p>
+
+      <p>"Why so quiet?" I asked.</p>
+
+      <p>"Sorry. Everything that’s happened lately—including what I didn’t get a chance to ask you last time—piled up all at once, and I haven’t explained it to you yet. I’ll be right beside you these next few days; whatever you want to know, I’ll tell you." Snapping out of his daze, he met my eyes, his shimmering gaze unclouded and clear as washed glass, gently stirring his answer toward me.</p>
+
+      <p>I chose a more comfortable cushion to hug to my chest and shrugged. "It’s fine. Once the coronation is over, I suppose they’ll let me know whatever I’m meant to know anyway."</p>
+
+      <p>Outside the porthole appeared a colossal smokestack, its grayish-white exterior gleaming coldly as its crown panted thick plumes of exhaust, rings of soot melting into the dim city sky and blotting out even the silhouettes of several floating conversion stations.</p>
+
+      <p>"Is everything happening in your squad—and the royal court’s recent decisions—because of that?" I asked.</p>
+
+      <p>"Not entirely." Following my gaze out the window, he pressed his lips together in slight hesitation, though his voice remained impossibly gentle. Suddenly, as if reaching a major resolve, he looked up at me with steady determination. "If you don’t want any of this, I can take you away first."</p>
+
+      <p>"How could we do that? Those people in the Decision Council would never let you go." I couldn’t help laughing; he blinked, then broke into an abashed smile.</p>
+
+      <p>"I’ll hold the front as Crown Prince for now. They’re either relatives of my family or veteran ministers who’ve served for years—I can stall them. Once you’re truly ready, I can still join the Backtrack Team later. What matters most is that I don’t want you to feel cornered."</p>
+
+      <p>The tassels swayed gently with his soft voice, casting a shadow across the combat uniform he hadn’t yet changed out of. His words dropped like a silencing stone into the shuttle’s continuous engine hum, reminding me of the other time he had asked me the very same question.</p>
+
+      <p>That had been right after his Sword-Conferring Rite. Everyone said the prince had likely perished in the jaws of a Wanderer and drifted away in twos and threes, leaving me the last person keeping vigil at the edge of Starfall Forest. At dawn on the seventh day, he walked out of the pale luminescence deep within the woods, his lightblade dissolving into myriad motes of light in his hand; carrying that Wanderer’s Protocore, Shen Xinghui walked up to me and wrapped his arms around me in silence.</p>
+
+      <p>During those same days at Astraea Academy, he had asked what I would think if he refused to be Crown Prince, refused to ascend the throne.</p>
+
+      <p>Ever since meeting him, I had firmly believed he was destined to become King of Philos—whether through the Sword-Conferring Rite’s recognition of his strength, our shared training in the Holy Light Knights, or even the unfamiliar Backtrack Project he had mentioned, I felt certain we had been born for this. So on that clear, bright afternoon when he asked why we had to follow everyone else’s script and become Chief Holy Light Knights, I simply stared at his slightly swollen shoulder blade until sunlight glinting off the metallic sequins on his uniform stung my eyes, before answering dimly, puzzled: "Master said that’s what I was born for. What else could I do?"</p>
+
+      <p>A breeze rose just then, ash-gray cumulus clouds drifting across Philos’s sky and casting passing shadows over our faces. Sometimes the wind whispered, sometimes it seemed to cry out—so much so that long afterward, when I realized the sky above us would never again be that vast and high, I felt a pang of guilt for the words I had spoken to him.</p>
+
+      <p>"Let’s go to Planet Uluru," he said.</p>
+
+      <p>"Planet Uluru?"</p>
+
+      <p>"A newly born planet I discovered on this last expedition—I named it myself. There are no Wanderers there, and no people—only flowers covering the entire world. The moment you look up, you can see the stars and planets straight across the universe." He smiled steadily in the wind as though thrones had ceased to exist in that instant; a gust blew the fine silver hair across his brow and eyes, and though he reached up with his fingertips to smooth it back, the wind had its way.</p>
+
+      <p>Long afterward, I kept recalling that afternoon as though the scene had played out years before. In my experience, I often had the eerie sensation of finding something deeply familiar in Shen Xinghui—as if I had locked eyes with him like this before in a gentle breeze. What did I look like in his eyes at that moment? Did the stray wisps of hair fracture me into overlapping afterimages in his sight—images he had carried into the Sword-Conferring Rite, the Backtrack Project, or sword trials at the academy? Or was everything about me, like the Wanderer monitoring grid suspended perpetually above the city, sliced into scattered flecks of light and feather, tangled with threads of wind and swept tenderly away by longing?</p>
+
+      <p>Shen Xinghui took me to a café beside our inn, run by an elderly woman. Waving a hand, I signaled him to walk ahead and order while I trailed behind to avoid being recognized.</p>
+
+      <p>Tall to begin with, his frame outlined neatly by his knight’s uniform, he kept me stumbling behind him, grumbling under my breath, "Why are you still wearing this uniform? You’re not even broad enough to hide me behind."</p>
+
+      <p>Walking behind him, I could feel the line of his back soften slightly at my words. Wind chimes sang softly beside the door—an ambient melody by a famous western band—while his voice drifted back from somewhere ethereal, rising alongside the rich aroma of roasted coffee: "I remembered you saying you liked this one."</p>
+
+      <p>We chose a table by the window. The proprietress hobbling over with her cane looked endearingly comical. While ordering, I started to pull my jacket collar up over my face, but he signaled me with his eyes as if to say, <em>Don’t worry.</em></p>
+
+      <p>"They don’t know who you are yet." Handing the menu tablet back to the owner and telling her there was no rush, she could take her time, he turned back to me gently.</p>
+
+      <p>"Why? Hasn’t the royal court announced the new Queen’s succession by now?" I asked suspiciously.</p>
+
+      <p>"No. To everyone else, you’re still just an ordinary citizen—at most, a member of the Knights." Taking a napkin, he folded it into a neat triangle and wiped away a drop of water on the table before me. "Philos hasn’t crowned a new ruler in two or three hundred years, and I flatly refused to take the Crown Prince title back then. With the northern unrest a few years ago and unstable energy around the deep-space tunnel and the whole star system, announcing your identity too early might disrupt the coronation—and second…"</p>
+
+      <p>He set the folded napkin aside, the corners of his mouth curving upward.</p>
+
+      <p>"Second, you’d suddenly be swarmed with attention, and we wouldn’t be able to wander around freely these next few days." Having said that, he scrunched up his pale, clean face as though holding back a laugh. Realizing he had deliberately kept the court from releasing the news, I rolled my eyes in mock annoyance. "Then where are we going these next few days? Ever since receiving the succession summons, I’ve been telling my neighbors I’m moving out—I packed in such a rush I haven’t even gone back to our old place yet, afraid of holding up your plans."</p>
+
+      <p>"I already guessed that, so I had Jeremiah handle the arrangements." Nudging the freshly served coffee gently toward me with an all-knowing look, he added, "Jeremiah asked me mysteriously who all this preparation was for, though even to him I didn’t say a word."</p>
+
+      <p>"Jeremiah." I murmured the name under my breath. He had been our friend in the Holy Sword Knights; whenever Shen Xinghui got into trouble and was punished by our masters, pitiful Jeremiah was invariably standing right beside him—though once Shen Xinghui’s reconnaissance missions grew busier, I rarely saw him.</p>
+
+      <p>"You two haven’t seen each other in ages. When he finds out the mysterious new Queen is you, his jaw probably won’t close for days," Shen Xinghui said, a teasing smile tugging at his lips.</p>
+
+      <p>I burst out laughing, the heavy fatigue of the past few days vanishing at once. I had assumed things would stay as they used to—me egging him on to visit places we’d never been, sneaking back into the academy after a full day of play while he took the masters’ scoldings in my stead. Yet everything felt subtly altered now. I could no longer simply receive the toss and circulation of his emotions and accept his endless responses as a matter of course. Like a satellite beneath distant stardust, I was drifting away at some escape velocity even while orbiting the same center: I would ascend the cloud-brocade throne symbolizing supreme authority on this planet, while he, like the other knights in his squad, would lay aside royal titles and venture repeatedly in the Backtrack Project into reaches of the universe I could never know.</p>
+
+      <p>A few days after our coffee, we called upon several elders of the royal court. Thanks to Shen Xinghui’s coaching, I had memorized their names days in advance; given their advanced age and the fact that this coronation broke with hereditary succession, the formalities were brief. Our visit to the final elder fell on Philos’s full moon—which occurs once every sixty-eight days—just days before my coronation. Shen Xinghui and I signed several thick stacks of official decrees at his residence, and unable to decline his insistent invitation, stayed for dinner.</p>
+
+      <p>At the table, the elder kept serving food into my bowl. Unlike the others we had visited, he seemed far warmer, though beneath a spiderweb of wrinkles, a flicker of unease and guilt lingered in his narrow dark eyes. Unaware of the source of that unfamiliar emotion and having no right to ask, I simply stood beside him at the sink afterward helping clear the dishes, watching the basin’s drain spin with a low hum as it carried water in and away.</p>
+
+      <p>The whirlpool kept shifting chaotically. Pointing out the erratic vortex to Shen Xinghui, I asked, "Have the magnetic fluctuations been this strange lately, or has it been like this since your squad officially launched its mission? Everything always felt so calm to me—how did so much happen all at once?"</p>
+
+      <p>Taking the dishcloth from my hand behind me, Shen Xinghui wrung it dry and hung it neatly on the rack beside the compost bin. "Even earlier than that," he said. "A lot of this has been building beneath the surface. Remember when we used to skip out to the academy roof at noon to chat? Philos started changing right around then."</p>
+
+      <p>The elder leaned over curiously to listen. Old as he was—even though appearances here were lightly touched by conventional time—he looked far older than when I had attended my very first knight-preparatory lesson as a child. Before passing away, the late King had promoted the senior instructor who taught inside the order; though many had perished during the interregnum of disordered time—often before their newly bestowed titles had even grown warm—this elder was one of the few survivors, his temples entirely silver, his thick eyebrows untamed and unpruned. In stark contrast to the stiff solemnity of the other elders, he insisted warmly past midnight that we stay the night.</p>
+
+      <p>Shen Xinghui had hung his sword in the entryway, its tassel swaying faintly. It reminded me of how our master’s wife used to comb my hair into a neat bun at dawn when I was little, calling my name and asking which senior brother in the order I liked best. Now my hair hung loose down my back, leaving an invisible distance between myself and the past, casting a long, solitary shadow.</p>
+
+      <p>Before we left, the elder called me aside, saying he had something to give me—something every new Queen ought to possess. Puzzled, I followed him forward; glancing back, I saw Shen Xinghui still seated with his hands on his knees, watching me with equal curiosity. Flashing him a sly smile, I hurried after the elder.</p>
+
+      <p>The dim bedroom smelled strongly of old age; perhaps due to disrepair or power rationing in this district, a single bulb shed weak amber light. Sitting on the edge of the bed, the elder let out a sigh, all trace of his earlier cheerfulness gone, his uncombed brows drooping with sorrow. From the nightstand he picked up a silver object; only when he placed it in my hand did I see it was a pocket watch, crafted like an heirloom from long ago. Lowering his voice deliberately as though keeping something from Shen Xinghui outside, he sighed again, rubbing his hands over his robe: "This belonged to you originally."</p>
+
+      <p>Not daring to say much, I accepted the watch. In the moonlight its silver casing looked pristine at first glance, yet closer inspection revealed countless fine scratches covering its surface like battle scars.</p>
+
+      <p>"Is this some kind of talisman?" I asked, unsure what it was or how to handle something so weighty.</p>
+
+      <p>"No. It’s just a pocket watch." Beneath the silver moon, the elder shook his head, the corners of his mouth curving into a rare, gentle smile. "I think it’s time they returned it to you."</p>
+
+      <p>When we stepped outside, the elder waved enthusiastically behind us, his somber expression having vanished as suddenly as it had appeared. A strong premonition made me hide the watch behind my back out of Shen Xinghui’s sight; seeing I said nothing, he merely bowed lightly to the elder. As the door opened, a chill night wind rushed in with a creak like an aging manor gate, rustling the low grass. Taking my hand, Shen Xinghui draped his coat over his own head and spread half of it across my shoulders, the heavy fabric drooping down to shield us from the wind.</p>
+
+      <p>Our escort had arrived early. Guided by dim roadside lamps, we boarded the shuttle we had come in. Walking ahead, I tried quietly to slip the watch into my pouch—only to be spotted by Shen Xinghui. Trying to force it inside, I discovered the mugwort we had gathered along the roadside that morning had stuffed the pouch plump beyond capacity. Flustered, I let the watch slip from my fingers; its hinged cover cracked open on impact, the mysterious silver sheen across its casing vanishing instantly. Just then the shuttle hit turbulence. Shen Xinghui caught me around the waist first before picking up the watch and setting it on the cabin table.</p>
+
+      <p>"It’s all right," he said first, a sudden ripple crossing his face and vanishing just as quickly. "Are you hurt?" In an instant his eyes brimmed with concern, yet frosted over with an unmistakable sorrow.</p>
+
+      <p>Outside the window, blocks of darkness swept past an indistinct landscape. On the table, several sharp shards gleamed coldly; brushing away a dust fine as nothingness left them dimmer still.</p>
+
+      <p>Inside was a photograph.</p>
+
+      <p>It was unmistakably a photograph of me.</p>
+
+      <p>I snatched it up first; across the table, Shen Xinghui’s eyes grew colder. In the picture stood a girl identical to me beside Shen Xinghui, his hand resting lightly on her shoulder, his sword tassel lifted as if by a spring breeze, his body leaning subtly toward her. It was clearly springtime—yet I had never taken this photograph with him.</p>
+
+      <p>For a long time neither of us spoke. He sat quietly opposite me with his head bowed and lips pressed together as if guilty of some wrong—offering no explanation, yet clearly knowing what the photograph held. Trembling and silent, I handed it back to him. I longed to ask who that girl was and why she wore my exact face, yet I never spoke, unable to find the right tone or voice. A blade of silence carved a cruel distance between us. Even more silently he took the photograph; from a cut on his right ring finger—inflicted when he gathered the broken watch shards—blood welled and ran down between his fingers. All I could do was hand him a tissue, watching as he bandaged the cut, slipped the small square photograph back inside the broken watch, and tucked it gently into his pocket.</p>
+
+      <p>The morning’s mugwort had already wilted where it leaned limp against the seatback beside me. When I was little, our master’s wife had told me mugwort was a spirited herb—soft yet hard to snap, retaining an unmistakable bitterness on the tongue even when ground into medicine. Though Philos’s pharmacology had advanced in recent years until synthetic tech replaced most botanicals, she always kept dried herbs around the house, mugwort above all.</p>
+
+      <p><em>This herb symbolizes peace, hope, and purity</em>, she used to tell me while dressing my wounds from knight training. Whenever the stinging made me wince and grimace, Shen Xinghui would hold up a camera beside us, snapping pictures while I scolded him and pretended to lunge at him, making me forget the smarting pain. Laughing at how solemn he acted in the order yet how playful he was in private, she would turn to me and say, <em>Those three meanings are the most precious things in the world: the first two are the future of Philos, and the last one is you.</em></p>
+
+      <p>Only when Shen Xinghui persuaded me to accept the throne left vacant for centuries did I finally grasp the hidden meaning of her words: only I could grant Philos lasting peace—and hope at the brink of annihilation. Though I had never experienced what they called rebirth, according to them, if I ascended the throne, even if my life force were drained dry inside the deep-space tunnel to sustain Philos, I could be reborn here again and again—the very nourishment Philos had sought for millennia so its people might be spared mutation into Wanderers, ending slaughter and war.</p>
+
+      <p>Thus when I saw that photograph, what cracked open was not merely an antique pocket watch, but a suspicion I had never been able to confirm until now.</p>
+
+      <p>At times I had wondered why Shen Xinghui treated me with such unprovoked devotion, saving me at all costs from every peril for as long as I could remember. Now countless rumors and guesses fell cleanly into place—leaving me unable, once confronted with the bare mast of reality, to calmly ask who that girl was. Not only did I fear having nothing to lean on once I became Queen; I could scarcely digest or accept all those years of kindness.</p>
+
+      <p>In the thick darkness outside the window, my gaze drifted back and forth between nameless hills and my own reflection in the glass, each arc falling like a shooting star. In the glass, Shen Xinghui sat silent too; meeting his intense, troubled eyes, our gazes tangled like suppressed anger before diluting and vanishing into the dark wilderness.</p>
+
+      <p>Neither of us mentioned that night again. Over the next several days I threw myself back into tedious statecraft and ceremony. Secretly signing and revising decrees as Queen-designate, I found myself thinking of him silently: during those days he barely slept—out of guilt or some reason unknown to me, breaking precedent to streamline rituals and drafting emergency safeguards to protect my safety and rights afterward. Passing the Backtrack Team’s headquarters late at night, I always saw his office lit till dawn; reading documents bearing his signature, I felt every line leaning tenderly toward me. Sometimes I wished I could pretend that photograph had never existed; at other times, slowly in my heart, I began trying to accept it.</p>
+
+      <p>The announcement of Philos’s new Queen was explosive. On coronation day, the capital’s central district overflowed with spectators, parades, vendors, and cheers. Standing high at the heart of the royal city as the crown descended at last, Shen Xinghui stood beside me not as Prince, but as Commander of the Backtrack Team, leading me in saluting the people of the entire planet.</p>
+
+      <p>The ceremony ended at dusk. After delivering my greeting to the native inhabitants, I stepped aside to rest. Beyond the city walls, sunset wrapped the planet softly while a giant dragon-fruit comet trailed a long plume across the horizon—reminding me abruptly of walking through such a season with Shen Xinghui long ago. During some festival back then, we had slipped out of knight evaluations; finding the avenues blocked for miles by crowds, Shen Xinghui had grabbed my hand and leaped right out of a public shuttle despite the driver’s shouting. Thrilled, I followed silently behind him as everything felt newly born, watching him part the crowds as Prince to lead me forward.</p>
+
+      <p>Turning around, I saw Shen Xinghui standing behind me holding a plate of the fruit we had loved as children, having clearly come looking for me after the commotion.</p>
+
+      <p>"I’m sorry," he said. "I just didn’t know how to tell you yet." Head bowed and eyes rimmed red, he still held himself with quiet resolve.</p>
+
+      <p>Neatly arranged melon slices sat beside a clumsy little star squeezed out of fruit jam, looking shy and woebegone. Instantly I thought of the star tassel hanging from his broadsword—also woven by that girl identical to me, kept all these years as living proof of our long entanglement. A sharp pang startled my chest, bitterness spreading through me.</p>
+
+      <p>"It’s all right, Shen Xinghui. In a few days I’ll enter the deep-space tunnel anyway—Philos’s life right now needs me, and it needs you." Blinking back tears, I forced myself to sound casual. "Sometimes I wonder if any of it really matters, when truth and illusion are harder to grasp than what’s right in front of us. Right after passing my evaluation, I asked if there was any senior sister in the Knights you liked. After everything we’ve been through, I know how much good you’ve done for me—whatever foundation it was built on, my willingness to take the throne and persuade the elders to keep funding your Backtrack Project is completely real. Maybe that’s enough. Remember how I originally wanted to study herbal medicine—the very field they’re about to abolish? People really can change each other."</p>
+
+      <p>I had no idea how I spoke all of that in a single breath, leaving no room for explanation now or ever.</p>
+
+      <p>Taking the fruit plate, I lightly took his hand and led him down the winding stone steps of the high city wall. Sunlight wheeled across our faces; just as the glare grew blinding, he raised a hand to shade the sun from my left side. Wordless, remembering how he had sheltered me just like this when we were younger, I tugged gently at the hem of his coat. Shen Xinghui looked down at me with a smile—sorrowful, yet luminous.</p>
+
+      <p>The Backtrack Team’s next departure fell just days before my first descent into the deep-space tunnel. On the way home I asked about his schedule and methods for detecting Wanderers; though his words offered warmth and reassurance as if everything between us were whole again, an irrepressible sadness lingered in the depths of his blue eyes, washed clean as if by long rain.</p>
+
+      <p>"Pretend I never said anything," I told him. "I forgive you."</p>
+
+      <p>"Hmm?" Looking up inside the shuttle, his bewildered expression was endearing.</p>
+
+      <p>Sighing softly to myself, I continued, "Then promise me you’ll take care of yourself on the Backtrack mission. If you run into temporal overlap or spatial collapse, turn back immediately—if Jeremiah doesn’t listen, tell him it’s the Queen’s order. And if a Wanderer exceeds your scanner’s threshold, turn around and walk away. Also—" I paused. "As for that girl, I’m letting the past go."</p>
+
+      <p>He smiled softly, his little finger brushing gently across the back of my hand. "All right. I promise."</p>
+
+      <p>We linked pinkies like children, watching our fingers twine together while twilight burned like silk threads around our fingertips before reluctantly parting. It was an Earth tradition for sealing promises—though neither of us knew why we both shared that obscure secret.</p>
+
+      <p>In the days before his departure, we both chose silence. Philos’s long interregnum had left mountains of state business unresolved, while conservatives relentlessly obstructed funding for the Backtrack Team despite its promise to reform planetary energy. Powerless as a figurehead Queen, I spent my days in council chambers enduring cold remarks from the elders.</p>
+
+      <p>Philos recognized only the bloodline of Shen Xinghui’s house—that much I had long understood, and his constant presence beside me was perhaps his quiet way of lending me legitimacy even after renouncing the crown years ago.</p>
+
+      <p>On the evening of his departure, I was scheduled to deliver a holographic address to the entire expedition squad. By dusk, ranks of media microphones pointed at the podium like artillery, black lenses projecting my image across the city while banners demanding the restoration of royal bloodlines were confiscated from the crowds—malice and morbid curiosity simmering in the hall until my knees felt weak.</p>
+
+      <p>Backstage I reviewed official answers, knowing Shen Xinghui, speaking as Squad Commander, would never deliberately corner me even if the Q&amp;A dragged on waiting for nebula stability. <em>Just don’t ramble off-script</em>, I thought silently. <em>I’m not an idiot.</em></p>
+
+      <p>Glancing out the window, I saw embers of the deep-space tunnel burning fiercely across a sky streaked with rapid celestial motion—reminding me of the first time Shen Xinghui and I had seen such a sky as students. He had found several glass marbles somewhere, calling them classic human toys that once belonged with a six-pointed star board matching the crest on his chest, lost to time.</p>
+
+      <p>Handing me a marble, he showed me how to hold the patterned glass sphere against my eyelid: instantly the sky exploded into swirling violet and rose clouds trapped inside a tiny glass orb. <em>It’s gorgeous!</em> I had told him as he lay on the lawn. <em>So this is what the world looks like inside here.</em> Hanging neon and horizon glow warped and stretched, the entire universe folded inside a weightless marble.</p>
+
+      <p>Suddenly the sky disappeared.</p>
+
+      <p>Lowering the marble, I saw Shen Xinghui standing in front of me grinning foolishly. Snatching his pale blue marble away, I laughed at how comical his face looked distorted through the crystal glass, refusing to give it back even when he sighed in mock defeat. Inside our marbles floated two nearly identical leaves—one purple, one the exact blue of his eyes—injected long ago in coarse watercolor, faded with age.</p>
+
+      <p><em>In a single flower lies a world; in a single leaf, enlightenment.</em> Long afterward I still remembered our master’s wife saying those words while dusting dried herbs. Barely understanding the archaic phrasing despite her patient explanations, I loved quoting it in front of Shen Xinghui to sound profound—making him blink earnestly in deep thought like me cramming for pharmacology exams—two small children sealed inside a glass marble from deeper space, preserving something precious where plants sprouted, grew, and vanished into nothingness.</p>
+
+      <p>"Still nervous?"</p>
+
+      <p>Turning around, I saw Shen Xinghui standing behind me, having waited who knew how long. Instinctively I gripped my cue cards tighter. "Not at all—you’re only going to exchange polite formalities anyway." Shaking my head free of memory, I drew a breath and put on a composed front.</p>
+
+      <p>"So confident in me? What if I ask something bizarre?" Spreading his hands with a smile, he took my script and read through my carefully rehearsed Q&amp;A with suppressed laughter: "'The Backtrack Team will return following the two-month core-stabilization window… Primary mission objective: locating a star system containing Protocore energy capable of replacing the Queen… Philos’s vanguard will continuously monitor space-weather anomalies and secondary magnetic reactions triggered by Wanderer activity…'" Setting the pages down, he grinned. "You memorized all that jargon? Sounds like you belong in our squad doing research."</p>
+
+      <p>Embarrassed at being teased, I aimed a mock punch at his chest, my fingers brushing the hard rivets and rigid plating of his mission suit. "Do you all wear this? Doesn’t it dig into you?" Touching a decorative rivet himself, he nodded: "Yeah. Without it, a spatial collapse does this—" holding up one finger and pretending to snap it with his other hand.</p>
+
+      <p>"Jeremiah wears this too?" Picturing petite Jeremiah encased in heavy armor made me laugh aloud.</p>
+
+      <p>"Do you like Jeremiah?" he asked, raising one eyebrow with an unreadable glint deep in his eyes.</p>
+
+      <p>Rolling my eyes, I poked a rivet into his stomach; he immediately put on an exaggerated wince of pain, clearly teasing me. "Give it a rest—I didn’t even bring up that girl again. Anyway, once you finish your mission and I come out of the deep-space tunnel, maybe neither of us will remember the other, and we’ll need Jeremiah to introduce us all over again." I laughed bitterly, though the thought made me smile despite myself.</p>
+
+      <p>Shen Xinghui froze, an unfamiliar expression crossing his face before he quietly drew me into his arms. The bitter, clean scent of mugwort and white soap rose around me; suddenly my nose stung with unshed tears as he rested his head lightly on my shoulder, careful not to put his weight on me. Wrapping my arms around his neck—warmer than usual—I felt his slow, steady heartbeat against my chest, unchanged after all these years.</p>
+
+      <p>After returning from Starfall Forest years ago, Shen Xinghui had convalesced at our master’s house for a long time. Only later did I learn the Wanderer he had slain was his own mother—the reason he renounced his princely title and later urged me to become Queen. Back then I used to sprawl on the sofa watching our master’s wife dress his wounds, mostly pestering him with a new dual-head stethoscope that let you listen simultaneously to a normal pulse and a patient’s. Compared to mine, Shen Xinghui’s heartbeat was always slow and irregular—murmurs rising from secret chambers of his left atrium, unspoken family history—which was why he needed long stretches of sleep to recover, calling sleep his most vulnerable state.</p>
+
+      <p><em>Except when I’m asleep, I can protect you anytime</em>, he had once said. <em>Of course, if you’re ever truly in danger, I won’t sleep at all.</em></p>
+
+      <p>After our embrace, he blotted my tears with a tissue and corrected a few habitual slips in my speech. By the time he headed for his ship, city lights were blooming below and stars flickered overhead; far in the city center, something pulsed rhythmically with light and strange, resonant chimes like the heartbeat of Philos itself.</p>
+
+      <p>"The Protocore Chimes," Shen Xinghui said, waving goodbye.</p>
+
+      <p>"I know," I answered. "They haven’t stopped once during the festival. Be safe out there."</p>
+
+      <p>"I will. I promise."</p>
+
+      <p>Just as we had rehearsed, our public holographic address went smoothly. Boarding his ship, Shen Xinghui waved and mouthed <em>Take care of yourself</em>, earning rare nods of approval from several senior ministers. Secretly pleased that I could actually carry off the dignity of a monarch, I still felt hollow—as if something vital had vanished, every pause in my duties tugging at tangled, half-forgotten memories like a neural web leading nowhere.</p>
+
+      <p>I had grown utterly weary of that groundless ache.</p>
+
+      <p>Fortunately, my first descent into the deep-space tunnel was imminent. According to the previous Queen’s journals, I would undergo a death-like renewal there, emerging unharmed thanks to my constitution. Remembering Shen Xinghui’s parting words—<em>Relax, treat it like a nap; when you wake up, I’ll be right beside you</em>—lightened the weight on my chest.</p>
+
+      <p>On the eve of departure, however, I tossed and turned sleeplessly. Since Shen Xinghui’s departure, weather on Philos’s dark hemisphere had turned violently chaotic, driving residents into overflowing shelters overnight while erratic lightning flashed along the horizon, searing my eyelids.</p>
+
+      <p>The rhythmic tolling of the Protocore Chimes echoed endlessly in my ears alongside faint pulses of light; from above, darkened Philos blinked like an SOS tapped in Morse code toward deep space. I did not sleep a wink.</p>
+
+      <p>Rising early to wash in the dark by a single small amber lamp, I avoided overhead lights so no one would see my haggard face and mistake exhaustion for cowardice. Tucking bundles of mugwort gathered from our master’s wife’s grave into my sash, I breathed in their bitter freshness, missing her deeply.</p>
+
+      <p>A knock sounded at the door. Thinking it was a military officer, I called out, "Come in."</p>
+
+      <p>The door opened—and in walked the elder who had given me the pocket watch.</p>
+
+      <p>In silence I seated him and poured tea, stopping my pretense of dusting the table only when he waved a hand.</p>
+
+      <p>"They scheduled your departure for this morning, didn’t they?" he asked word by word, fighting the slur of old age.</p>
+
+      <p>"Yes. Before opening the door, I thought they’d come to hurry me along." Smoothing my long sleeves, I kept my voice steady. "Did you come with urgent instructions?"</p>
+
+      <p>Instead of answering, he counted wooden prayer beads as though reading my fate before speaking slowly: "These things shouldn’t be told to you, because you were never meant to know them."</p>
+
+      <p>"Please speak, Elder." Truthfully, I had grown tired of court riddles.</p>
+
+      <p>"Did you open that pocket watch?"</p>
+
+      <p>"You mean the photograph of Shen Xinghui and that girl?" An uneasy dread rose in me, wishing I had never opened my door this morning.</p>
+
+      <p>"Yes. The person in that photograph is actually you."</p>
+
+      <p>"What?"</p>
+
+      <p>Vertigo crashed over me; gripping the table edge, my vision went black. I had never visited that place or taken such a photo with Shen Xinghui—it was impossible.</p>
+
+      <p>"Seeing you leave today for your first entry into the tunnel, not knowing what awaits you inside, I didn’t want to leave any regrets," the elder said, swallowing hard before continuing. "She may not be who you remember being, yet in truth she is you. No one ever told you."</p>
+
+      <p>The final sentence fell like a blunt blade finally piercing flesh.</p>
+
+      <p>"Did Master’s wife know too?" I asked, barely keeping my composure as I pictured her unmarked grave bordered with wild mugwort.</p>
+
+      <p>"She knew. And the Prince knew. It was he who forbade any of us from telling you."</p>
+
+      <p>That final sentence reduced my remaining hope to dust. Staring into the elder’s weathered umber eyes—knowing he gained nothing from lying—I forced the corners of my mouth upward after a long silence and asked, "Why would he do that?"</p>
+
+      <p>Meeting my gaze, his deep wrinkles seemed to carry the weight of years. "Because he didn’t want you to resent him."</p>
+
+      <p>The words burned like a red-hot brand. Every time I had deliberately teased him about that girl—and his awkward, stammering silence—came crashing back upon me. Before I could ask more, the elder took his leave, and sheer exhaustion pulled me into sleep—where I dreamed of shouting at Shen Xinghui over a communicator while Jeremiah and the squad looked away in helpless silence, until meteorites tore past a collapsing cosmos, erasing mugwort, laughter, and sweet fermented rice dumplings alike.</p>
+
+      <p>Waking inside the transport bound for the deep-space shuttle with an anxious female medic watching over me, I waved her back gently and looked out the window as we crossed the flat, bustling northern plain of the capital. <em>How is Shen Xinghui’s mission going?</em> I couldn’t help wondering as I passed the final security checkpoint.</p>
+
+      <p>Aboard the launch vessel, weightlessness tugged at my body as the round porthole framed a crisp yet subtly warped view of the city. Hanging my embroidered sachet of mugwort beside the oxygen vent filled the cabin with clean herbal fragrance, calming my nausea.</p>
+
+      <p>Five minutes to liftoff. Staring intently outside to memorize every inch of the planet that had nurtured me—and that I was now going to save, just as Shen Xinghui had done when he defied the King to join the Knights—I watched the city pulse rhythmically with light from the Protocore Chimes, recalling that summer afternoon when a boy in a white shirt ran hand in hand with me toward the city center, handmade bells chiming with every step.</p>
+
+      <p>Suddenly something felt wrong: the chimes were flashing faster.</p>
+
+      <p>Remembering our master’s wife explaining that the Protocore Chimes rang only upon a monarch’s ascension—drawing new Protocore energy across two full moons plus two days at an unalterable, fixed tempo—I knew something was terribly amiss.</p>
+
+      <p>Two minutes left. Panic gripped me as I tried to recall the ancient melody our master’s wife used to hum at dawn—and that Shen Xinghui used to sing off-key until I teased him that everyone had their own talents.</p>
+
+      <p>The rhythm shattered completely, flashes accelerating exponentially until the chimes blurred into continuous twilight radiance bathing all of Philos. Inside the soundproof cabin, that ancient melody began playing inexplicably; seconds before ignition, my head throbbed as if the entire world were an elaborate dream from which I might wake back beside our master’s wife with Shen Xinghui standing at the door carrying his broadsword to walk me to school.</p>
+
+      <p>Then the music cut off abruptly, and the ship lifted upward—accelerating like the chimes themselves. Suddenly, like a dam bursting, I remembered everything: dying of Protocore Syndrome with days left to live; Shen Xinghui leaving the Knights to search for an Aether Protocore; two hundred and fourteen years after Philos’s birth and Earth’s shattering, meeting him in sword class and wishing beneath a meteor shower for health and peace; taking that photograph in late spring with an IV needle taped to my hand while he whispered, <em>You’re beautiful to me no matter what</em>; linking pinkies on a mountaintop under falling stars; and in that final winter, him kneeling bloodied and bruised beside my hospital bed holding the Aether Protocore too late, wearing a heavy collar of bondage, hearing from Jeremiah that my last wish before dying was to be his junior sister again in the next life.</p>
+
+      <p>The ship punched through the upper atmosphere in a violent shudder. Closing my eyes with wet lashes, I felt my consciousness thinning as I entered the deep-space tunnel, understanding everything only in the final minutes of my life.</p>
+
+      <p>A warm orange-gold planet drifted slowly past my porthole. Standing upon its soil, Shen Xinghui was gently burying a sprig of mugwort in the planetary dust and tamping it down with his scanner. Backlit by starlight, he looked up and met my eyes—Planet Uluru, a promise kept across centuries. His lips parted slightly, trembling as streams of light thinned between us, severing the final thread. Closing my eyes, I let the flowing radiance swallow me whole.</p>
+
+      <div class="scene-break">⁂</div>
+
+      <p class="no-indent">I hadn’t drunk coffee in a long time.</p>
+
+      <p>Finishing a Wanderer patrol after being stood up by Tara, I ducked into a neighborhood café to catch a quick nap.</p>
+
+      <p>The door chime tinkled. Lifting my drowsy head from the table, I saw a young man with silver hair and blue eyes walk in—someone I had met once at an abandoned Protocore energy base, where he had helped me during a fight. Walking straight toward my table, he clearly remembered me.</p>
+
+      <p>"Hi," I said sluggishly, raising a hand still tingling from sleeping on my arm.</p>
+
+      <p>"Hello. I’m Shen Xinghui—we met last time." Smiling politely, he kept his eyes fixed on me as I self-consciously smoothed the bangs across my forehead.</p>
+
+      <p>"How have things been? Wanderer activity has been picking up lately," I said, flipping through the newspaper on the table to keep the conversation going.</p>
+
+      <p>"Not bad—you’ve all been working hard lately." Accepting his coffee from the server, he gave me a warm, sincere nod.</p>
+
+      <p>Something in his cadence sounded strangely familiar, though I couldn’t place it. Opening my mouth to ask, I thought better of it and let the impulse go.</p>
+
+      <p>The newspaper lay open to a historical column on ancient Philos—an old planet whose chronicles I remembered vividly from school, especially the chapter about a newly crowned Queen who vanished without a trace after a deep-space tunnel collapse disrupted a backtrack jump.</p>
+
+      <p>"You like reading old chronicles of Philos too?" the young man named Shen Xinghui asked.</p>
+
+      <p>"Not really—the café just subscribes to this paper. It’s not mine," I explained with a teasing smile.</p>
+
+      <p>Both of us looked down at the serialized biography of that Queen; pointing a finger at the page, he winked at me to read on. The excerpt read:</p>
+
+      <div class="chronicle-excerpt">
+        <p>That was my very first time entering the royal capital of Philos. Young as I was, I barely understood what any of it meant. Miles before reaching the center, our shuttle was blocked solid by crowds; being a knight of the Holy Light Order, he ignored the driver’s cursing and climbed straight out the window with me—earning his punishment afterward, of course. Holding my hand, he walked slowly toward the heart of the city as the Protocore Chimes rang out for the first time in years, heralding a new monarch. Trailing behind him through bustling streets and glowing lanterns, drifting light danced lightly across our shoulders.</p>
+        <p>The closer we drew to the center, the thicker the crowds grew. Everything felt like a beginning, budding and unfolding all around us—how could I have known that years later Philos would fall back into disorder? Filled with sweet dreams of that humid half-century, I walked beside him into those stories, his star-shaped sword tassel swaying behind us while the night trailed gently like wine not yet poured to the brim. Ahead, the chimes’ radiance gathered into a golden sea; shimmering within that current, he held my hand lightly and urged me to walk boldly wherever I pleased.</p>
+        <p>"Now it’s our turn to trade places," he told me. "I’ll stay right beside you, no matter where you go." Looking back into his bright, sparkling eyes as countless flecks of light danced lightly across our faces, I smiled and said, "Okay."</p>
+      </div>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF STORY · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
