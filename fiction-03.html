@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hesitation of the Room — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇小说阅读器容器 */
+    .story-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .story-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 小说题头 */
+    .story-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .story-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .story-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.26;
+      color: #161615;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+    .story-byline {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #7a7974;
+    }
+
+    /* 纸质书式正文排印：首段顶格，后续段落首行缩进 */
+    .story-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.84;
+      color: #20201e;
+      margin: 0 0 14px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .story-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .story-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .story-shell {
+        padding: 40px 20px 84px;
+      }
+      .story-title {
+        font-size: 26px;
+      }
+      .story-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .story-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html" class="active-link">FICTION</a>
+      <a href="index.html#essays">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 短篇小说正文 -->
+  <main class="story-shell">
+    <div class="story-top-bar">
+      <a href="fiction.html" class="back-link">← RETURN TO FICTION</a>
+      <span>SHORT FICTION · NO. 03 · 2020–2026</span>
+    </div>
+
+    <header class="story-header">
+      <span class="story-genre-tag">LITERARY FICTION</span>
+      <h1 class="story-title">The Hesitation of the Room</h1>
+      <div class="story-byline">By Luke Zuo</div>
+    </header>
+
+    <article class="story-prose">
+      <p class="no-indent opening-para">Hanging up the phone, she tried clearing her throat, only to realize she had already done the exact same thing twice in the minute before answering. There was no phlegm, yet something stubborn remained lodged in her windpipe. <em>I probably need to see a doctor</em>, Misha thought. Rising to her feet, she circled the wobbly wooden chair once, as if performing an anxious little dance. She had no time for such fancies, though—only to chew over the drawn-out trailing syllable of his final sentence, which seemed loaded with some enormous metaphor he wished to convey yet held back out of delicacy.</p>
+
+      <p><em>Homesick timidity—whatever words you can’t bring yourself to say, I’ll help you make sense of them.</em> Smiling at her roommate’s drooping pot of narcissus, she felt, for one brief instant, immeasurably happy.</p>
+
+      <p>Happiness is fleeting—Misha had known that truth since childhood. Like watering flowers, she thought as she twisted open the spray nozzle; the sound of running water climbed a natural musical scale. Prising her eyes open to a narrow slit, Misha screwed the cap back on and shook the water from her left hand—catching her palm sharply against the corner of the liquor cabinet in the motion. Solid wood awakened a sudden, living sting across her skin. Yet she did not blame that inch of cabinetry; though it claimed nearly a third of the room, she treasured it above almost anything else.</p>
+
+      <p>The liquor cabinet had stood there for as long as she could remember. Stuart had probably bought it, she figured—it certainly couldn’t have been her mother, even if her mother might have liked a drink.</p>
+
+      <p>Flipping open and shut the heavy lid, an unnatural light faintly illuminated her face. She switched on Airplane Mode; intricate icons blinked, then settled back into calm. Almost simultaneously, she bit down on her pitted fingernails, her brows compressing her forehead into sharp ridges—much like the bare incandescent bulb dangling overhead, trembling imperceptibly in its unconscious state and casting shadow after shadow, before the crease slackened and the remaining flesh smoothed back evenly into place. <em>Nothing at all. Go to hell, Dean.</em> Quickly burying her face into a sofa cushion, she felt an intense intimacy with everything around her. Pressing hard against one terraced row of keys on the little glowing box, she watched the screen go black. She felt close to tears. Roughly five seconds later, she lifted her head again, her eyes wide yet drained of spirit, her hair projected onto the wall by the dim table lamp beside her—allowing her to see her own silhouette clearly, or rather, to see clearly what was happening upon her wall, which amounted to the same thing. As she reached out to flip the device open again, the curtains billowed gently inward, tender as a woman’s fragile crook of the arm, though she noticed none of it.</p>
+
+      <p>Misha moved the cursor onto an icon; a crisp click followed. In her mind she read the words carefully, terrified they might scatter and lose the meaning she believed they held.</p>
+
+      <p>What did <em>"Doing okay"</em> mean? Frowning, she cross-examined the phrase while the room’s light turned pale and severe. She remembered Miss Claire saying flatly to Stuart, <em>Doing okay, I suppose.</em> And Gia raising an eyebrow inside <em>Jack’s Dimple</em> to appraise her new boyfriend: <em>He’s okay, Misha—that’s not the point. You should be looking around for high-schoolers visiting for the first time, smarten up like me.</em> And then her mother, walking back from the gas station, saying to her, <em>Doing okay.</em> Yet that tone felt furthest of all from the text message’s real intent; she could not pin down the exact meaning, only that her mother’s cadence back then didn’t match the words glowing on the screen—though what the difference actually was, Misha herself could not explain.</p>
+
+      <p>Whenever her mother spoke those words, Misha recalled the two cans of beer she always brought home from the station—cans clinking together in dark waves, foam surging again and again, all at Stuart’s demand. Back then, at the end of each month, the company distributed near-expiry groceries to lower-paid staff as compensation for recession wage cuts. Stuart always insisted on beer—specifically a brand printed with a black eagle that none of her mother’s coworkers wanted, even though it cost far more; the other women fought over cooking oil and waffle flour instead, so Misha rarely tasted those treats growing up, save for occasional leftovers those aunties slipped her. Her mother would stand quietly smiling behind the long fuel hoses. Misha’s sole impression of that beer was that its cans were remarkably soft—far less painful when smashed against a skull than anything else—so whenever she saw Stuart drinking the beer her mother brought home, she felt a secret surge of relief. Over time, she grew accustomed to tucking small mercies into the end of every month, and the room became noticeably brighter.</p>
+
+      <p><em>This isn’t Dean’s "doing okay" tone</em>, she concluded at last, checking repeatedly in her agitation to see if another call had come through.</p>
+
+      <p>Then what about this one? What did <em>"If you still don’t pick up, forget it"</em> mean? Misha stared at the timestamp on the missed call: 03:45 AM. <em>Wonderful—clearly I shouldn’t have been asleep and missed your call.</em> She had thought of replying just like that, yet hadn’t dared. Catching sight of her own hunched silhouette from the night before, she felt disgusted with herself for having sent back such a soft, hurried reply. The lamplight traced her features just as softly; glancing around the room and catching the faint shadows beneath her eyelids, she let out a sigh.</p>
+
+      <p>The doorbell rang. Instantly alert, Misha rose from a heap of books and her mother’s vinyl records—things her mother had loved in her youth that, after marriage, had become an unsealed archive inside this room. Nervous, she drew back the sigh she had just exhaled as her fingers closed over the doorknob.</p>
+
+      <p>Opening the door, she saw a man who looked like a courier.</p>
+
+      <p>She pulled the door partway shut behind her, unwilling to let anyone glimpse where she lived, even if it looked no different from countless other refuges of unemployed young people.</p>
+
+      <p>"Excuse me, packages are supposed to be left at the front gate. How did you get up here?" Before the man could speak, Misha cut him off sharply.</p>
+
+      <p>"The guard downstairs let me in."</p>
+
+      <p>"Did he?"</p>
+
+      <p>"I believe so. The gentleman at the entrance said you rarely come downstairs, so he asked me to bring these up to you."</p>
+
+      <p>A flicker of guilt crossed Misha, though she kept the door shielded tightly behind her—even as she felt unexpectedly at ease; this exchange was infinitely easier to bear than replying to those damned text messages.</p>
+
+      <p>"All right then, thank you." Letting out a breath, she gathered several parcels into her arms and pulled a ballpoint pen from atop the shoe cabinet to cross off her name. The pen had rusted; ink smeared across her fingers and bled onto the black wrapping. Misha didn’t even know what lay inside, remembering only how her mother had worn so many dark clothes out of fear of stains that not a single plain light garment could be found among them. Yesterday afternoon, her aunt had called to ask if she still wanted them—if shipped, Misha would have to cover the fifty-dollar postage herself, sent in separate batches. On the phone, Misha had thought that half her mother’s clothes hadn’t even cost that much. Still, she had said yes, even though her aunt’s tone sounded as if Misha were asking a favor. She simply could not bear the alternative—a life vanishing without warning, even its garments burned to ash, dissolving into millions of smaller particles that drifted straight into her lungs. Like the Barbie doll her mother had secretly bought her when she was small, for which Misha had pilfered coins to buy a little dollhouse with a translucent pink slide; back then, Misha had often wished she could live inside that plastic house rather than amid Stuart’s curses, leaving her unsure whether she or the doll resembled a living being more.</p>
+
+      <p>Holding the delivery slip steady with her left hand, Misha kept puncturing the paper with the stiff nib; her wrist lacked strength, leaving her signature uneven as swollen veins, fat drops of red ink—like beads of blood—dripping onto the page and smudging as her thumb brushed across them. Still, she crooked her fingers and finished signing. The courier said nothing, simply watching her, her guarded handwriting, and her half-hidden figure.</p>
+
+      <p>"That should be everything. Sorry to hold you up." Handing back the slip, Misha noticed him staring at her and suddenly realized neither of them was wearing a mask; raising the back of her hand instinctively to cover her nose and mouth, she smeared ink straight across her face.</p>
+
+      <p>Unsure whether to point it out, the man took the slip in silence. Misha was clearly lost too deep in thought—desperate to figure out how to answer <em>"Doing okay"</em> in a way that sounded sincere without looking pathetic—until a sudden coolness on her cheeks alerted her to tears flowing uncontrollably, warm and alive.</p>
+
+      <p>Shutting the door with a heavy thud, she turned right back to check the locks again: deadbolt, night latch, security chain, and then a sharp tug on the handle that let out a metallic squeal. <em>Good.</em></p>
+
+      <p>Abruptly exhausted, Misha had no idea who would knock next. Let the clothes her aunt sent stay in the corner of the guardhouse; she had no desire to open the glowing little box again either. Caught between one hesitation and the next, she realized she had no way to choose—only to accept whatever stories lay beyond hesitation.</p>
+
+      <p>Gently she lay down among the stacks of vinyl records, curling up just as she used to after baths in childhood, when Stuart was forced to stay in another corner and her mother would say, <em>Here comes Yubaba</em>, tucking a squat little metal hot-water bottle beneath her feet until warmth wrapped her from head to toe—the warmest moments their room had ever known. Misha thought that perhaps her mother still didn’t know the roommate she spoke of didn’t actually exist, and that without that extra rent money, she had never gone back to school. Her body felt weightless, like countless conflicted women—and perhaps men too—fragile and hesitant. All at once she stopped worrying about what ambiguous words Dean might send from the other end of that little box. <em>After all, this is my room alone</em>, she thought. <em>It’s what my mother left me.</em> Her mother used to say it was always better to live sensitively— attuned to humidity, temperature, even formaldehyde—bearing both the sorrows and the happiness that others could never perceive. She felt herself flowing alongside her mother’s young life, as though hibernating inside a long, narrow corridor opening toward somewhere brighter, and sharper.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="story-footer-nav">
+      <span>END OF STORY · LUKERATURE ARCHIVE</span>
+      <a href="fiction.html" class="back-link">BACK TO FICTION INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
