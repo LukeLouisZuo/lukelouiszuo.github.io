@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Manner of Possibilities — LUKE ZUO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4v24c6-2 14-2 20 0V8c-6-2-14-2-20 0' fill='none' stroke='%231c1c1a' stroke-width='2.2'/%3E%3Cpath d='M11 6v12l3-2.5 3 2.5V6' fill='%232b463c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    /* 保持与全站 100% 一致的顶部排版 */
+    .site-title {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 50px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.16em !important;
+      text-indent: 0.16em !important;
+    }
+    .site-nav a {
+      font-family: "Montserrat", "Inter", sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 300 !important;
+      letter-spacing: 0.16em !important;
+    }
+    .site-nav a.active-link {
+      color: #161615;
+      border-bottom: 1px solid #161615;
+    }
+
+    /* 单篇散文阅读容器 */
+    .essay-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 64px 26px 120px;
+    }
+
+    /* 顶部返回与卷宗编号 */
+    .essay-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid #e6e4dd;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+    .back-link {
+      color: #1c1c1a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .back-link:hover {
+      color: #2b463c;
+    }
+
+    /* 散文题头 */
+    .essay-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #eceae2;
+    }
+    .essay-genre-tag {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #2b463c;
+      margin-bottom: 18px;
+    }
+    .essay-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #161615;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .essay-deck {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6e6d68;
+      margin-bottom: 16px;
+    }
+    .essay-byline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #8c8b84;
+    }
+
+    /* 纸质书式散文正文排印 */
+    .essay-prose p {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: #20201e;
+      margin: 0 0 15px 0;
+      text-indent: 1.65em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-prose p.no-indent {
+      text-indent: 0;
+    }
+
+    /* 首字下沉：仅作用于开篇第一段首字母 */
+    .essay-prose p.opening-para::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 3.35em;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      color: #161615;
+    }
+
+    /* 文末刊记与翻页导航 */
+    .essay-footer-nav {
+      margin-top: 76px;
+      padding-top: 26px;
+      border-top: 1px solid #e6e4dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #8c8b84;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        padding: 40px 20px 84px;
+      }
+      .essay-title {
+        font-size: 28px;
+      }
+      .essay-prose p {
+        font-size: 17px;
+        text-align: left;
+      }
+      .essay-footer-nav {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站统一顶部导航 -->
+  <header class="site-header">
+    <div class="header-meta">
+      <span>INDEX / NON-FICTION</span>
+      <span>ED. 2026</span>
+    </div>
+    <div class="header-top">
+      <h1 class="site-title"><a href="index.html">LUKE ZUO</a></h1>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html#lukerature">LUKERATURE</a>
+      <a href="fiction.html">FICTION</a>
+      <a href="essays.html" class="active-link">ESSAYS</a>
+      <a href="index.html#photography">PHOTOGRAPHY</a>
+      <a href="index.html#academia">ACADEMIA</a>
+      <a href="index.html#miscellanea">MISCELLANEA</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- 散文正文 -->
+  <main class="essay-shell">
+    <div class="essay-top-bar">
+      <a href="essays.html" class="back-link">← RETURN TO ESSAYS</a>
+      <span>ESSAY VII · MEMOIR &amp; KINSHIP · 2020–2026</span>
+    </div>
+
+    <header class="essay-header">
+      <span class="essay-genre-tag">PERSONAL ESSAY</span>
+      <h1 class="essay-title">All Manner of Possibilities</h1>
+      <p class="essay-deck">Quarantine nights, maternal memory, and the blue world of "Sober"</p>
+      <div class="essay-byline">BY LUKE ZUO</div>
+    </header>
+
+    <article class="essay-prose">
+      <p class="no-indent opening-para">When my mother folded the sweatshirt into a neat little square, I was certain she was folding something else altogether. Its fleece fibers yielded obediently beneath her hands into crisp right angles, the teddy-bear print creased in half into an indistinct half-face. Scolding me lightly, she asked why she hadn’t seen me wear it all winter. I started to object, yet her fingers moved too swiftly onto the next garment, knuckles clicking faintly now and then—reminding me of seasons ruled by chilblains, when cold seemed to crystallize straight through the bones. Standing beside her, I watched her turn a sweater inside out to inspect loose threads, smooth away every wrinkle where dust might hide, and lay it at the very top of my suitcase. She always knew how to pack away every trace of unease: every garment in the trunk looked immobilized by a spell, even the camphor balls staying dutifully inside their sealed pouch without crossing half a step out of bounds. Three months later, shaking that sweatshirt open in my dorm room, a single long strand of hair drifted softly down—as though a compressed winter had abruptly been set free, escaping from between the fibers into the sunlight.</p>
+
+      <p>A few days ago on a vocabulary app, I learned that <em>sober</em> can also mean steady and composed. I was washing up at the time, split-screened beside a single man vlogging about relocating to New York. Water droplets splashing onto the glass split into prismatic specks of light, as if exposing the truth of another world behind the screen, flickering and wheeling without rest.</p>
+
+      <p>On a night much like this two years earlier, I had dragged an almost bursting suitcase into a hotel, wearing a mask whose elastic bit bright red into the rims of my ears—bought for me by my mother. Before I left, she had pressed down hard on the suitcase with both hands, slender and graceful, her winter chilblains long healed, her fair skin betraying almost nothing of a woman nearing fifty. <em>"Whenever you walk through high-risk zones on the map, make sure you wear this kind of mask,"</em> she had said, folding a long-sleeved knit sweater in half as effortlessly as magic into a crisp square atop a pile of clothes waiting to be shipped—printed with a cute little bear that reminded me of leaning against her chest after baths in childhood, when the two of us wore matching bear-print pajamas. I agreed readily; later, digging it out from a heap of half-washed laundry in my dorm, I couldn’t resist burying my face inside and breathing deeply. By the same token, only on that day when campus went abruptly into lockdown and, homeless, I had to spend quarantine inside a five-star hotel run by relatives, did I choose to put on that exact style of mask.</p>
+
+      <p>The hotel stood inside a well-known industrial park in Fengtai—a term I assumed belonged uniquely to that district until my university later turned out to sit inside one too, bringing a belated flash of recognition. Back then, earnestly typing the address into food-delivery apps, I watched a glowing blue pin pulse endlessly on the map without ever matching a courier—like a lighthouse keeper awaiting rescue before a tsunami, the towering wave arriving before any vessel ever caught the signal. Giving up, I stepped out of my room to stand face to face with the front-desk clerk in the lobby.</p>
+
+      <p>"We’re under lockdown right now. Your health code will turn yellow if you go out—we can’t guarantee anything," he said.</p>
+
+      <p>"I’m just taking the trash out to the entrance. You didn’t send housekeeping up yesterday," I replied.</p>
+
+      <p>He looked ready to argue—being under eighteen, I had only been permitted to check in after lengthy persuasion from my relatives—yet he held his tongue, sensing perhaps that I had nowhere else to go, or knowing none of us could truly escape anywhere.</p>
+
+      <p>Long afterward I kept recalling that damp, feverish night as the entire city gradually lost body heat at the threshold of twelfth-month winter; someone had once told me that in the final instant before freezing to death, a human body feels overwhelmingly warm. Granted permission to step out into the cold wave wearing a coat that nearly swept the concrete, I walked into a biting headwind toward an orange-yellow sign glowing faintly at the far edge of the hotel compound—a bee logo blinking weakly like a deflating balloon over a convenience store called <em>Bianlifeng</em>. Midway across the lot, gusts nearly lifted me off my feet; crouching down to curl myself into a ball, I tried to shrink my surface area against the world. In my mind I rose above the city: if someone plotted a real-time thermal map right then, the decaying machine would teem with dense digits and molten red dots creeping slowly along. Was this truly hypothermia? Already I could foresee a death-scented humid heat sweeping every body, turning us into oviparous creatures incubating a colossal black machine with our own warmth—one plague prescribing itself as remedy for another—shivering in the icy wind even as fine sweat broke out across my skin, each tremor between my teeth dissolving into an invisible gust.</p>
+
+      <p>Remarkably, I spent nearly six hundred yuan in that convenience store that night. Though for my later self—who would casually pay four-figure fees for online courses without blinking—my sixteen- and seventeen-year-old self looked pitifully strapped, the receipt spooling out of the register felt astronomical at the time. My shopping basket bulged with crackling foil bags of spicy, sticky snacks, bottled drinks, even store souvenirs I snatched up bright-eyed. To this day I remember pacing back and forth down those two narrow aisles: it was the first time I had ever bought so much at once. Inside a cramped dorm room where every inch was gold, hoarding was forbidden—even extra winter padded coats had to be folded square into vacuum bags, air carefully pressed out, stacked in unobtrusive corners. Land-hungry Beijing was no different: even out in Fengtai beyond the Fourth Ring, unable to afford a single contiguous plot, our school split classrooms from dormitories across a wide, gritty asphalt avenue hemmed in by apartment blocks. Before transferring there, touring the ninth floor, I had been cornered and interrogated by a cluster of elderly women whose wrinkled faces fired sharp, merciless questions until they suddenly barked at the window—at noon, students shuttling between cafeteria and classrooms had to cross that asphalt road, their clamor dying down beneath the old women’s curses yet echoing persistently like stubborn resistance settling gray across those neat square blocks. On that night of brief escape, pacing endlessly, I believed seventeen’s bleakness could be sidestepped this way—and in truth I pulled it off. When the security guard asked to see my green code, envy flickered visibly in his eyes as he stared at my shopping bags: surely he wanted them too, wanted to tear open foil wrappers scattering crisp snacks across a table to make the small hours easier to bear.</p>
+
+      <p>Before heading back, a counter named <em>Sleepless Sea</em> inside the store was preparing to close. If the convenience store served as dowry to the industrial-park hotel—its warm yellow sign proving the pitch-black complex wasn’t wholly deserted—this coffee bar was the decorative pendant tucked neatly into one corner, marble counter crowded with espresso machines puffing steam as if refusing to be outshone by the simmering oden pots beside them. I asked the barista pulling off his apron whether I could still place an order.</p>
+
+      <p>"No, we’re closed," he said, pausing mid-motion with one arm half-drawn from his sleeve.</p>
+
+      <p>"Your mini-program still lets me order."</p>
+
+      <p>"Still no." I could practically feel him rolling his eyes.</p>
+
+      <p>"One iced Americano," I said steadily, though my arms were already straining under two heavy shopping bags. "Otherwise I’ll have to file a complaint—it’s not past closing hours yet."</p>
+
+      <p>"Fine." Reluctantly he pulled his oversleeves back on without bothering with his uniform jacket, fingers tapping briskly across the screen, ochre coffee stains dotting his shirt while I stood squarely in front of him unafraid.</p>
+
+      <p>Night after night afterward I slipped out the same way. Lax pandemic oversight made it easy: sometimes I claimed I had left something in the gym and exited through an unlocked rear door; more often, past midnight, the receptionist slept soundly on the lobby sofa while I walked straight past. Soon the barista stopped resenting me—who quarrels with a customer bringing in an order nearly every night? Occasionally he asked when my school would reopen, and I answered as if we had never sparred at all: <em>"Who knows? I’d rather things never get better."</em></p>
+
+      <p><em>Swish-swish, the right ear trots into the wind.</em></p>
+
+      <p>On the walk back, cold wind pricked steadily at my ears. Protruding ears had always been my mother’s fondest teasing point. Even earlier, in scattered childhood snapshots, I would nestle beside her while she rubbed my red, swollen ears gently with a hot washcloth before setting her laptop on the bed—where ghostly shrieks from late-night thrillers would jolt me awake after midnight. Screenlight illuminated her calm face: <em>"Awake again?"</em> she would ask like a steady reassurance. Sometimes I climbed out of bed into the bathroom’s orange heat-lamp glow while tiny screams still leaked from that flickering iron box behind me. In the mirror I looked tiny, my ears covered in red chilblain sores that burned furiously at the lightest scratch. Before my mother could reach me, I would scrub my ears hard, fill a toothbrush cup with cold tap water, tilt my head sideways, and dunk one scalding ear straight into the icy water—the shock making me shudder violently and nearly topple off my tip-toe stool.</p>
+
+      <p>Hearing the commotion, my mother would hurry in looking rattled herself—though nothing monstrous could crawl out of a cold laptop screen, I never knew what had frightened her. <em>"You can’t do that,"</em> she sighed, inspecting my ear burning hotter still after its ice-water plunge, leading me by the hand to the thermos flask. Back then I had only ever seen push-button electric kettles on television, gleaming shells surrounded by smiling families—something I dismissed as silly, mostly because we didn’t own one. Watching my mother lift the heavy thermos carefully with both hands into my washbasin—the very basin she washed her own face in—I saw boiling water pour out unevenly because her hands were trembling.</p>
+
+      <p><em>"All because of my useless ears,"</em> I heard her murmur in the dark—thinking, most likely, of my father’s hangovers—rubbing gently above my earlobes with two fingers dipped again and again in hot water until the fierce heat began receding from my cartilage, reluctant to stop until she hung the towel back and corked the steaming flask with its wooden stopper.</p>
+
+      <p>Only after we moved houses did she tell me that story. She always claimed I had inherited every one of my father’s flaws without a single virtue of hers—pinching my ear affectionately as she added, <em>"Protruding ears—no wonder you got so many chilblains every winter."</em></p>
+
+      <p>Only then did those midnight mysteries unravel through her younger retelling. Those ghosts and ghouls hadn’t been imaginary: in her youth she had adored horror films—a genre word I hadn’t learned yet, remembering only how she answered my questions about the unknown world with scary movies. Because of work, my father often stayed out all night, occasionally returning past midnight to have my mother walk down to the compound garage with a flashlight to fetch him. I still remember those rare bustling nights: hurrying ahead with a bobbing beam while gripping my hand tightly, checking behind every basement trash bin because once my father had actually slumped unconscious beside one. Before each blue lid she lifted, I held my breath, unsure whether we would find my drunken father, a blood-dripping monster from her movies, or a bottomless black abyss. Sometimes she stood helplessly over my father parked crookedly beneath dim headlights, saliva trickling from the corner of his mouth—the source, no doubt, of the sour liquor stench clinging to us all the way upstairs.</p>
+
+      <p>"Who were you drinking with this time?" Her tone sounded exasperated yet carried the exact tenderness she reserved for me dunking my ears in ice water. More than once I pondered that, terrified of losing the tense woman lying beside me in the dark. In a way I needed her, yet she needed me even more—no boast on my part, for when she stood me on the edge of the bed holding a chamber pot and calling softly, amid the dull patter I whispered, <em>"I’m scared of ghosts too."</em></p>
+
+      <p>"What, you’re scared of ghosts?" Laughter warmed her voice, stripping away all terror. "Ghosts are terrified of a little boy’s pee!" And she giggled softly in the dark.</p>
+
+      <p>At that age I couldn’t make sense of it all. A little girl in my preschool class had informed me that mothers and fathers share no blood relation; I still remember my shock, and how polite and self-conscious I acted toward my mother for months afterward, confronted with the brutal thought that perhaps she treated me so kindly only because she loved him and I happened to wear his ears. Under bronze lamplight, studying my childish face and oversized ears, my skin seemed translucent enough to glimpse my father’s likeness underneath.</p>
+
+      <p>Yet my father never carried my guilt or worry. Leaning on us up the stairs, he slurred out names I had occasionally heard—ciphers my mother decoded effortlessly along the way.</p>
+
+      <p>"They let you get this drunk without driving you home, and you still dare drive yourself back every time?" Helping him onto his bed, she carefully unbuttoned his coat and shirt, baring his hair-dusted chest.</p>
+
+      <p>"Mm-hmm," my father grinned foolishly with eyes shut—yet this time I understood him.</p>
+
+      <p>"You’ve got a death wish, honestly."</p>
+
+      <p>That fond reproach always slipped from her lips, just as when she explained away those ghostly movie scenes. Once pregnant with me, she had given up late-night thrillers after doctors warned that sudden shocks might affect the fetus, resuming the habit only years later. On freezing nights with little me tucked beside her, she explained that whenever my father traveled for business, only the two of us remained at home: <em>"So you became the only man in the house,"</em> she laughed teasingly years later, though in her umber eyes I could still glimpse her former fright—<em>"so you slept beside me for company while I watched a couple of movies every night."</em></p>
+
+      <p>That fleeting flash of fear vanished; rubbing my grown ears now free of chilblains, I stopped short for fear of making them burn again—half-understanding, yet wholly mystified by those sleepless winter nights.</p>
+
+      <p><em>Rumble-rumble, the left ear catches the wind and bolts away.</em></p>
+
+      <p>Later, on the laptop relatives placed in my hotel room for online classes, I watched Éric Rohmer’s <em>A Tale of Winter</em>—the polar opposite of my mother’s taste, a difference that had once worried me because even nearing adulthood I couldn’t stomach frantic animation or melodrama, preferring near-austere quietude. Spending nights alone in private screening rooms, weeping silently over plotless azure landscapes, I would picture my mother’s face; whenever I recommended my favorite series, she watched dutifully like homework before declaring them unbearably boring and sleep-inducing. To soothe my anxiety I invented a grandiloquent theory for my roommates: perhaps our shallow cerebral cortex deserves grooves carved only by meaningful things, so when memory replays itself I refuse to recall cheap, startling gimmicks—a theory I found deeply comforting, even profound.</p>
+
+      <p>Stepping out alone into the biting night wind, I watched film after film, having made peace with my difference from my mother even while knowing what our shared titles as mother and son signified. Carrying my laptop to the bathroom mirror, I saw my still-large ears—well-protected all these years by my mother, free of scabs at last—while scenes turned slowly on screen and I groaned inwardly at having bought coffee right after brushing my teeth, my mother’s nagging ringing in my ears: <em>"Go ahead and drink it—soon your teeth will grow black spots just like mine, and not even a hygienist will save you."</em></p>
+
+      <p>Yet coffee was my sole lifeline through those nights. The barista who had once snapped at me grew accustomed to my visits, reading my order off my twitching mask before I even spoke. Perhaps we had forgiven each other long before—beneath that English word <em>Sober</em> whose meaning I never bothered checking, just as my mother had watched me cool my ears in ice water, bound as fellow inmates long ago. My mother and I, alongside strangers I had yet to meet and people I despised, stood together upon our village’s ancestral hill watching a single sun rise, awaiting cycles of spontaneous combustion like white phosphorus upon our bodies—needing no guesses from parted lips, because everything had been laid bare long ago.</p>
+
+      <p>None of this was idle fantasy. Through endless all-nighters, my grueling senior year grew no easier under lockdown. On New Year’s Eve, carrying takeout, I ordered an iced Americano in the final minute before closing—already past midnight. Staring blankly as the register display reset to zero and the digit <em>2</em> stepped resolutely forward, I realized I had crossed into a new year. Yet I had no time to dwell on it: still connected on a voice call with a friend, neither of us having noticed the turn of the hour, just as I hesitated over wishing the barista <em>Happy New Year</em>, the convenience store door chime rang. Both of us turned toward the woman struggling to lift the security shutter—the receptionist who delivered meals to my door each day. Night after night I had slipped past her sleeping soundly on the lobby sofa without ever waking her; were it not for her heavy sleep, I would never have escaped once. For one frozen second the three of us stared at one another on the first day of the year, none of us knowing what to say.</p>
+
+      <p>Strictly speaking, counting my friend on the line, she made four. Glancing guiltily at them, sensing something weightier hanging between us, I found New Year’s wishes stuck in my throat—ironic in a season where none of us had solid ground beneath our feet—until my friend’s voice calling from the phone gave me an opening to pretend I was speaking solely into the receiver, wishing my friend a happy new year and slipping cleanly out of the impasse.</p>
+
+      <p>Perhaps I had overthought everything. Afterward my midnight outings continued unimpeded, and passing her sleeping in the lobby I stopped tiptoeing so cautiously, as though we had struck a silent pact. Only days later, overhearing the hotel manager scold her loudly during buffet breakfast—<em>"Everyone walking past saw you—what kind of behavior is that?"</em>—did I realize we had both broken the rules, which explained our mutual silence. After that I never saw her on night shift again, replaced by a brisk, alert young man who made midnight escapes far trickier; unable to go downstairs freely, I guessed she had been transferred to mornings, housekeeping, or dismissed altogether—unsure whether that counted as the worst outcome.</p>
+
+      <p>Later, once I entered university, the word <em>sober</em> kept resurfacing. A friend joined a research project on coffee, and joining his discussions with several international students, I heard the word revive in my memory until pride finally yielded to looking it up in my phone dictionary. That winter had vanished in a blink, followed by a steadily humming world none of us had foreseen, stretching ten or twenty years ahead with scarcely anyone asking what had improved—or whether anything had changed at all. On those nights standing beneath the <em>Sleepless Sea</em> sign, staring entranced at that decaying machine, I had heard heavy rasping in the dark—my own near-choking breaths behind a mask, sounding uncannily like a cry for help. Nightly visits had been a plea for rescue: watching snacks dwindle in my room while counting pennies toward term’s start, I sacrificed sleep as my sole weapon, leaning on that little shop to survive the small hours. Its giant serpentine <em>S</em> coiling amid cursive script looked almost eerie against a silver-blue signboard; never questioning its literal meaning, only years later did I press my lips taut to hiss out that consonant before nodding listeners who took my fluency at face value.</p>
+
+      <p>Yet for me the word pointed in the exact opposite direction: whenever I uttered <em>sober</em>, I hated admitting what flashed across my mind was that modest little café tucked inside an industrial park like a dowry trinket attached to my temporary hotel—a boy sneaking out to crouch in the freezing wind, a reprimanded receptionist, and a dozing guard in his booth who let me pass.</p>
+
+      <p>Only much later, amid friends’ laughter, did I learn the phrase <em>caffeine intolerance</em>, making those wired, anxious nights look doubly absurd. In college, after downing too much coffee at once, I searched online tutorials to press an acupressure point fiercely with my thumbnail—feeling no thrill at the familiar physical reaction, since everything had shifted: now I pressed hoping for a switch to bring back sleep, whereas at sixteen or seventeen those jolts had been survival tonics spiking adrenaline until I woke sticky with sweat the next afternoon, living day by day with tireless devotion.</p>
+
+      <p>Similar sensations recurred like jump-cuts later on. Teaching a Linguistics Olympiad prep course this past summer, I recorded lectures on African languages—less lectures than clever code-breaking. I told students how linguists had discovered an African community whose language lacked exact numerals, using only quantifiers like <em>a pile</em> or <em>a little</em>. Emojis flooded the chat off-camera—born of arrogant ignorance, perhaps, though I couldn’t condemn them harshly when I myself had once been blind and tolerant before learning that speakers of languages rich in color terms literally perceive a different world.</p>
+
+      <p>Truthfully, I resented pre-existing definitions I hadn’t been allowed to test firsthand. Remembering my first visit to the foot of a snow mountain, thrilled by meltwater along the road without ever imagining I would one day live alone in that northern city taking snow for granted, I told my students that polar communities possess far more words for snow and ice than we do, inhabiting a different visual world altogether. Knowing chatter would erupt through their headsets, I wanted to add that all of it had happened to me too—rigid concepts defined in advance, correcting my angle without my consent. Did that not count as a form of violence? Once I had bound grueling dawns, flooding adrenaline, and my half-suffocated self wrapped in wind and mask directly to that serpentine café sign—mistaking it perhaps for <em>drowsy</em> or <em>delicious</em>—its harmless ambiguity carrying me for years as that silver-blue sign filled my eyes with a blue moon from another world, brimming and luminous as if locking eyes with someone. Sleep deprivation may have bred hallucinations, yet that exhausted, forced-awake fervor kept me whole; I knew only that I had lived inside that new world born of mistranslation, hovering fiercely overhead and walking ahead of me until every memory felt like gentle mockery—<em>It doesn’t exist</em>, that blue world told me, though I refused to believe it, insisting stubbornly that I truly came from there. <em>That is a fact</em>, I said.</p>
+
+      <p>I do not know whether my mother still lives inside that blue semantic world—as when she watched horror films in secret holding my hand lightly while tiny me lay so still beside her it was as if I had never been born. Beneath an indigo sky outlining her tense, arched back, bloody scenes flickered softly across the screen. Later, after we moved into a new house, rummaging for coffee capsules one day and finding two large empty boxes, I realized perhaps she had visited that world too—made plausible by the same blood running through our veins. Yet decades older than me, standing beside me she let me glimpse her younger self walking a few steps ahead, casting a pale blue shadow that sheltered my childhood self within it. Farther ahead lay the edge of her world, though I could keep walking; the sudden roar of urban waves at midnight would echo proudly in our ears for decades to come—sleepless and sleeping alike—while I squeezed a small place for myself in between, its booming voice conversing with us like a mother’s arms wrapping around me so I might slip into whatever hour comes next.</p>
+    </article>
+
+    <!-- 文末导航 -->
+    <div class="essay-footer-nav">
+      <span>END OF ESSAY · LUKERATURE ARCHIVE</span>
+      <a href="essays.html" class="back-link">BACK TO ESSAYS INDEX →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 LUKE ZUO</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+</body>
+</html>
